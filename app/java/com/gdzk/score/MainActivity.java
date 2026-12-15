@@ -254,13 +254,18 @@ public class MainActivity extends Activity {
                     public void run() {
                         String res = "";
                         int bestCode = -1;
+                        int maxForceBelow = 0;
+                        boolean anyForce = false;
                         for (int i = 0; i < VER_URLS.length; i++) {
                             HttpURLConnection c = null;
                             try {
-                                c = (HttpURLConnection) new URL(VER_URLS[i]).openConnection();
+                                String vurl = VER_URLS[i];
+                                vurl = vurl + (vurl.indexOf('?') >= 0 ? "&" : "?") + "_t=" + System.currentTimeMillis();
+                                c = (HttpURLConnection) new URL(vurl).openConnection();
                                 c.setConnectTimeout(8000);
                                 c.setReadTimeout(8000);
                                 c.setRequestProperty("User-Agent", "gdzk-android");
+                                c.setRequestProperty("Cache-Control", "no-cache");
                                 c.setInstanceFollowRedirects(true);
                                 if (c.getResponseCode() == 200) {
                                     InputStream in = c.getInputStream();
@@ -277,6 +282,14 @@ public class MainActivity extends Activity {
                                                     .compile("\"versionCode\"\\s*:\\s*(\\d+)").matcher(got);
                                             if (mm.find()) vc = Integer.parseInt(mm.group(1));
                                         } catch (Throwable ignored2) {}
+                                        int fb = 0;
+                                        try {
+                                            java.util.regex.Matcher mf = java.util.regex.Pattern
+                                                    .compile("\"forceBelow\"\\s*:\\s*(\\d+)").matcher(got);
+                                            if (mf.find()) fb = Integer.parseInt(mf.group(1));
+                                        } catch (Throwable ignored3) {}
+                                        if (fb > maxForceBelow) maxForceBelow = fb;
+                                        if (got.indexOf("\"force\"") >= 0 && got.matches("(?s).*\"force\"\\s*:\\s*true.*")) anyForce = true;
                                         if (vc > bestCode) { bestCode = vc; res = got; }
                                     }
                                 }
@@ -285,6 +298,24 @@ public class MainActivity extends Activity {
                                 if (c != null) c.disconnect();
                             }
                         }
+                        /* 多个源里旧缓存可能缺少 forceBelow：合并取最严，避免该强制却成了可选 */
+                        if (res.length() > 0) {
+                            if (maxForceBelow > 0) {
+                                if (res.indexOf("\"forceBelow\"") >= 0) {
+                                    res = res.replaceAll("\"forceBelow\"\\s*:\\s*\\d+", "\"forceBelow\":" + maxForceBelow);
+                                } else {
+                                    res = res.replaceFirst("\\{", "{\"forceBelow\":" + maxForceBelow + ",");
+                                }
+                            }
+                            if (anyForce && res.indexOf("\"force\":true") < 0) {
+                                if (res.indexOf("\"force\"") >= 0) {
+                                    res = res.replaceAll("\"force\"\\s*:\\s*false", "\"force\":true");
+                                } else {
+                                    res = res.replaceFirst("\\{", "{\"force\":true,");
+                                }
+                            }
+                        }
+
                         // GitHub API 的 tag 更可信：API 无 CDN 缓存
                         String tag = "", apkDirect = "";
                         HttpURLConnection ac = null;

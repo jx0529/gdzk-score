@@ -168,6 +168,31 @@ public class MainActivity extends Activity {
             }
 
             @JavascriptInterface
+            public String httpGet(final String url) {
+                HttpURLConnection c = null;
+                try {
+                    c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setConnectTimeout(8000);
+                    c.setReadTimeout(8000);
+                    c.setRequestProperty("User-Agent", "gdzk-app");
+                    c.setRequestProperty("Accept", "application/json,*/*");
+                    int code = c.getResponseCode();
+                    if (code < 200 || code >= 300) return "";
+                    InputStream in = c.getInputStream();
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    int n;
+                    while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                    in.close();
+                    return new String(bo.toByteArray(), "UTF-8");
+                } catch (Exception e) {
+                    return "";
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+            }
+
+            @JavascriptInterface
             public void copy(final String text) {
                 runOnUiThread(new Runnable() {
                     @Override

@@ -438,6 +438,8 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .devv{display:flex;align-items:center;gap:10px;margin-top:5px}
 .devv b{font-size:19px;letter-spacing:2px;color:#1B3F8F;font-family:ui-monospace,Menlo,monospace}
 .minibtn{border:1px solid #c8d6f0;background:#fff;color:#2f5cf6;font-size:11.5px;padding:4px 10px;border-radius:8px}
+.ftag{display:inline-block;margin-left:6px;font-size:10.5px;padding:1px 6px;border-radius:6px;background:#fdecec;color:#d9534f;vertical-align:1px}
+.ftag.soft{background:#eef7ee;color:#2e8b57}
 .freetip{text-align:center;padding:7px 10px;font-size:11.5px;color:#5b6b85;background:#eef3fd;border:1px solid #dbe6fb;border-radius:9px;margin:8px 0 6px}
 .planline.blurme{pointer-events:none}
 .planline.blurme .idx,
@@ -807,17 +809,21 @@ function resHTML(){
 }
 function sec(key,color,title,arr,tip){
   if(!arr.length) return '';
-  var pro=LIC.isPro(), freeLim=pro?0:3;
+  var pro=LIC.isPro();
+  /* 免费额度：只有「稳妥」给前 3 所清晰，冲/保/参考整组模糊 */
+  var clr = pro ? arr.length : (key==='稳' ? Math.min(3,arr.length) : 0);
   var LIM=pro?(key==='bao'?16:30):arr.length;
   var open=!!st.open[key];
   var show=open?arr:arr.slice(0,LIM);
   var h='<div class="sechead"><span class="dot" style="background:'+color+'"></span><h3>'+title+'</h3><span class="cnt">'+arr.length+' 所'+((dirActive()||st.major)?'（已确认 '+arr.filter(function(x){return x.ms==='ok';}).length+'）':'')+'</span></div>'
     +show.map(function(x,i){
       var pre='';
-      if(freeLim && i===freeLim) pre='<div class="freetip">🔒 下面 '+Math.max(0,arr.length-freeLim)+' 所已锁定，输入授权码全部解锁</div>';
-      return pre+rowHTML(x, freeLim&&i>=freeLim);
+      if(!pro && i===clr){
+        pre='<div class="freetip">🔒 '+(key==='稳'?('下面 '+Math.max(0,arr.length-clr)+' 所已锁定'):('本组 '+arr.length+' 所全部锁定'))+' · 输入授权码解锁</div>';
+      }
+      return pre+rowHTML(x, !pro && i>=clr);
     }).join('');
-  if(!(freeLim && arr.length>freeLim) && arr.length>LIM){
+  if((pro || clr>=arr.length) && arr.length>LIM){
     h+='<button class="morebtn" data-more="'+key+'">'+(open?'收起':'展开全部 '+arr.length+' 所')+'</button>';
   }else if(tip){
     h+='<div class="muted" style="text-align:center;padding:6px 0 2px">'+tip+'</div>';
@@ -1719,7 +1725,10 @@ function updCardHTML(){
   }else if(UPD.err){
     h+='<div class="uvstat err">'+esc(UPD.err)+'</div>';
   }else if(newerEx()){
-    h+='<div class="uvstat new"><b>发现新版本 v'+esc(latest.versionName||'')+'</b><br>'+esc(latest.note||'')+((latest.size||0)>0?'<br>体积 '+Math.round(latest.size/1024)+' KB':'')+'，覆盖安装即可，已填的分数和收藏都会保留。</div>';
+    h+='<div class="uvstat new"><b>发现新版本 v'+esc(latest.versionName||'')+'</b>'
+     +(mustForce()?'<span class="ftag">必须更新</span>':'<span class="ftag soft">可选更新</span>')
+     +'<br>'+esc(latest.note||'')+((latest.size||0)>0?'<br>体积 '+Math.round(latest.size/1024)+' KB':'')
+     +'，覆盖安装即可，已填的分数和收藏都会保留。</div>';
   }else if(UPD.checked){
     h+='<div class="uvstat new">'+(latest&&curCode()>(parseInt(latest.versionCode,10)||0)?'服务器上还是旧包（CDN 缓存），你装的这版已比它新，不用更新。':'已是最新版本，不用更新。')+'</div>';
   }else{
@@ -1776,11 +1785,25 @@ function showForceMask(){
   document.getElementById('fmRe').onclick=function(){ checkUpdate(false); };
   if(document.body){ document.body.style.overflow='hidden'; }
 }
+/* 什么时候必须强制更新：
+   ① version.json 里 force=true（数据有误、口径修正等紧急情况）
+   ② 本机版本号低于 forceBelow（下界以下一概强制，比如卡密版之前的旧版）
+   ③ 落后线上 versionCode 达到 4 个及以上（版本跨度太大）
+   其余情况只做普通提示，用户想更就更。 */
+function mustForce(){
+  if(!hasNative()) return false;
+  if(!UPD.latest) return false;
+  if(!newerEx()) return false;
+  var L=UPD.latest;
+  if(L.force===true) return true;
+  var fb=parseInt(L.forceBelow,10)||0;
+  if(fb>0 && curCode()<fb) return true;
+  var rc=parseInt(L.versionCode,10)||0;
+  if(rc>0 && (rc-curCode())>=4) return true;
+  return false;
+}
 function checkForce(){
-  if(!hasNative()) return;
-  if(!UPD.latest) return;
-  if(!newerEx()) return;
-  /* 只在线上确实更新时才锁 */
+  if(!mustForce()) return;
   showForceMask();
 }
 
@@ -1788,10 +1811,14 @@ function updRender(){
   var box=document.getElementById('updbox');
   if(box){ var y=window.scrollY; box.parentNode.outerHTML=updCardHTML(); window.scrollTo(0,y); }
   var bd=document.getElementById('upbadge'); if(bd){ bd.classList.toggle('on',!!newerEx()); bd.hidden=false; }
-  if(newerEx() && hasNative()) {
+  if(mustForce()) {
     var fm=document.getElementById('forcemask');
     if(fm){ var fmb=document.getElementById('fmBtn'); if(fmb && UPD.latest) fmb.textContent='下载并安装 v'+(UPD.latest.versionName||''); }
     else showForceMask();
+  }
+  if(!mustForce()){
+    var fm2=document.getElementById('forcemask');
+    if(fm2){ fm2.remove(); document.body.style.overflow=''; }
   }
   var ub=document.getElementById('upbtn'); if(ub) ub.classList.toggle('spinning',!!UPD.busy);
 }
@@ -1845,6 +1872,17 @@ function applyPay(c){
 }
 function loadPay(){
   try{ var cached=localStorage.getItem('gdzk_pay'); if(cached) applyPay(JSON.parse(cached)); }catch(e){}
+  /* 原生 httpGet 优先：WebView 里 file:// 页面不能跨域 XHR */
+  if(window.Android && Android.httpGet){
+    for(var k=0;k<PAY_CONF.length;k++){
+      var txt='';
+      try{ txt=Android.httpGet(PAY_CONF[k]); }catch(e){ txt=''; }
+      if(txt && txt.charAt(0)==='{'){
+        try{ applyPay(JSON.parse(txt)); localStorage.setItem('gdzk_pay', txt); return; }catch(e){}
+      }
+    }
+    return;
+  }
   var i=0;
   function next(){
     if(i>=PAY_CONF.length) return;

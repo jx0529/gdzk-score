@@ -43,6 +43,26 @@ public class MainActivity extends Activity {
             "https://github.com/jx0529/gdzk-score/releases/latest/download/version.json",
             "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/version.json"
     };
+    /* GitHub API 不经过 CDN 缓存，用来判定最新 tag */
+    private static final String API_URL =
+            "https://api.github.com/repos/jx0529/gdzk-score/releases/latest";
+    private static final String APK_ALIAS =
+            "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk";
+
+    private long verNum(String v) {
+        if (v == null) return -1;
+        String[] a = v.trim().split("\\.");
+        long n = 0;
+        try {
+            for (int i = 0; i < 3; i++) {
+                long p = (i < a.length) ? Long.parseLong(a[i].replaceAll("[^0-9]", "")) : 0;
+                n = n * 1000 + p;
+            }
+        } catch (Throwable e) {
+            return -1;
+        }
+        return n;
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -188,6 +208,46 @@ public class MainActivity extends Activity {
                             } catch (Throwable ignored) {
                             } finally {
                                 if (c != null) c.disconnect();
+                            }
+                        }
+                        // GitHub API 的 tag 更可信：API 无 CDN 缓存
+                        String tag = "";
+                        HttpURLConnection ac = null;
+                        try {
+                            ac = (HttpURLConnection) new URL(API_URL).openConnection();
+                            ac.setConnectTimeout(8000);
+                            ac.setReadTimeout(8000);
+                            ac.setRequestProperty("User-Agent", "gdzk-android");
+                            ac.setRequestProperty("Accept", "application/vnd.github+json");
+                            ac.setInstanceFollowRedirects(true);
+                            if (ac.getResponseCode() == 200) {
+                                InputStream in2 = ac.getInputStream();
+                                ByteArrayOutputStream bo2 = new ByteArrayOutputStream();
+                                byte[] b2 = new byte[4096];
+                                int n2;
+                                while ((n2 = in2.read(b2)) > 0) bo2.write(b2, 0, n2);
+                                in2.close();
+                                String api = bo2.toString("UTF-8");
+                                java.util.regex.Matcher mm = java.util.regex.Pattern
+                                        .compile("\"tag_name\"\\s*:\\s*\"v?([0-9][0-9.]*)\"").matcher(api);
+                                if (mm.find()) tag = mm.group(1);
+                            }
+                        } catch (Throwable ignored3) {
+                        } finally {
+                            if (ac != null) ac.disconnect();
+                        }
+                        if (tag.length() > 0) {
+                            String jsonVer = "";
+                            try {
+                                java.util.regex.Matcher mv = java.util.regex.Pattern
+                                        .compile("\"versionName\"\\s*:\\s*\"([0-9.]+)\"").matcher(res);
+                                if (mv.find()) jsonVer = mv.group(1);
+                            } catch (Throwable ignored4) {}
+                            long a = verNum(tag), b = verNum(jsonVer);
+                            if (a > b) {
+                                res = "{\"versionName\":\"" + tag + "\",\"versionCode\":0,"
+                                        + "\"apk\":\"gdzk-score-latest.apk\",\"apkUrl\":\"" + APK_ALIAS + "\","
+                                        + "\"size\":0,\"note\":\"GitHub 已发布 v" + tag + "\"}";
                             }
                         }
                         final String out = res.replace("\\", "\\\\")

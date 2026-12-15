@@ -4,7 +4,7 @@
 数据全部来自广东省教育考试院公开公告，装到手机后**完全离线可用**，不联网、不采集任何信息。
 
 - 包名：`com.gdzk.score`
-- 当前版本：**v2.7**（versionCode 21）
+- 当前版本：**v2.8**（versionCode 22）
 - 最低系统：Android 5.0（API 21）
 
 ## 下载安装
@@ -105,6 +105,7 @@ cp /path/to/your.jks app/build/release.jks
 
 ## 更新记录
 
+- **v2.8** 检测更新改为先问 GitHub API（`releases/latest` 的 tag_name，不经 CDN 缓存），再与 version.json 比版本号，API 更新则直接走 Release 固定别名下载；版本比较改成按版本号（2.8 > 2.7）而非 versionCode
 - **v2.7** 检测更新同时请求 GitHub 与 jsDelivr 并取 versionCode 最大的一份（原来先到先得，被 jsDelivr 旧缓存误导成「已是最新」）；更新卡去掉裸链接，改为「下载失败了点这里」直接走 DownloadManager
 - **v2.6** 新增「官网招生计划表」抓取流水线（`data/plan_batch.py`），逐校解析专业组↔专业并用官方投档计划数校验，通过的才入库；专业行标注来源（学校官网 / 征集志愿）
 - **v2.5** 专业组每行下方显示组名（如深信息 809=体育艺术组）与已知专业；详情页新增黄色提示条，说明最低分只来自某一个组

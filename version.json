@@ -1,13 +1,13 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "2.6",
-  "versionCode": 20,
+  "versionName": "2.7",
+  "versionCode": 21,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 119625,
   "updatedAt": "2026-12-15",
-  "note": "从各校官网抓招生计划表，组内专业逐条列出并标注来源；已覆盖东莞、广机电、顺德、深信息等",
+  "note": "修复版本检测把旧缓存当成最新；更新卡不再显示长链接，改为下载失败点此重试",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }

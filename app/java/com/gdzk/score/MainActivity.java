@@ -158,7 +158,8 @@ public class MainActivity extends Activity {
                     @Override
                     public void run() {
                         String res = "";
-                        for (int i = 0; i < VER_URLS.length && res.length() == 0; i++) {
+                        int bestCode = -1;
+                        for (int i = 0; i < VER_URLS.length; i++) {
                             HttpURLConnection c = null;
                             try {
                                 c = (HttpURLConnection) new URL(VER_URLS[i]).openConnection();
@@ -174,7 +175,15 @@ public class MainActivity extends Activity {
                                     while ((n = in.read(b)) > 0) bo.write(b, 0, n);
                                     in.close();
                                     String got = bo.toString("UTF-8");
-                                    if (got.indexOf("versionCode") >= 0) res = got;
+                                    if (got.indexOf("versionCode") >= 0) {
+                                        int vc = 0;
+                                        try {
+                                            java.util.regex.Matcher mm = java.util.regex.Pattern
+                                                    .compile("\"versionCode\"\\s*:\\s*(\\d+)").matcher(got);
+                                            if (mm.find()) vc = Integer.parseInt(mm.group(1));
+                                        } catch (Throwable ignored2) {}
+                                        if (vc > bestCode) { bestCode = vc; res = got; }
+                                    }
                                 }
                             } catch (Throwable ignored) {
                             } finally {

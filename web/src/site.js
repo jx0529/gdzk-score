@@ -391,7 +391,11 @@
       apiGet('/api/me?token=' + encodeURIComponent(tk))
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (!d || !d.ok) { clearLogin(); showMask(); paintUser(); return; }
+          if (!d || !d.ok) {
+            clearLogin(); showMask(); paintUser();
+            if (W.toastMsg) { try { W.toastMsg('这个账号已在另一台设备登录，这里已退出'); } catch (e) {} }
+            return;
+          }
           var u = getUser() || {};
           u.name = d.user.name; u.phone = d.user.phone;
           try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}

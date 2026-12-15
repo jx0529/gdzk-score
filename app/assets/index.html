@@ -1911,6 +1911,8 @@ app.addEventListener('click',function(e){
   if(udl){
     if(!hasNative()){ toastMsg('预览模式不能装，装 App 后可直接升级'); return; }
     var dl=(UPD.latest&&UPD.latest.apkUrl)||UPDATE_URL;
+    var vtag=(UPD.latest&&UPD.latest.versionName)||'';
+    if(dl.indexOf('?')<0 && vtag) dl=dl+'?v='+encodeURIComponent(vtag);
     try{ Android.downloadApk(dl, (UPD.latest&&UPD.latest.versionName)||''); UPD.dl=true; updRender(); }
     catch(e){ toastMsg('调起下载失败'); }
     return;

@@ -211,7 +211,7 @@ public class MainActivity extends Activity {
                             }
                         }
                         // GitHub API 的 tag 更可信：API 无 CDN 缓存
-                        String tag = "";
+                        String tag = "", apkDirect = "";
                         HttpURLConnection ac = null;
                         try {
                             ac = (HttpURLConnection) new URL(API_URL).openConnection();
@@ -231,6 +231,9 @@ public class MainActivity extends Activity {
                                 java.util.regex.Matcher mm = java.util.regex.Pattern
                                         .compile("\"tag_name\"\\s*:\\s*\"v?([0-9][0-9.]*)\"").matcher(api);
                                 if (mm.find()) tag = mm.group(1);
+                                java.util.regex.Matcher ma = java.util.regex.Pattern
+                                        .compile("\"browser_download_url\"\\s*:\\s*\"([^\"]*\\.apk[^\"]*)\"").matcher(api);
+                                if (ma.find()) apkDirect = ma.group(1);
                             }
                         } catch (Throwable ignored3) {
                         } finally {
@@ -245,8 +248,9 @@ public class MainActivity extends Activity {
                             } catch (Throwable ignored4) {}
                             long a = verNum(tag), b = verNum(jsonVer);
                             if (a > b) {
+                                String dl = apkDirect.length() > 0 ? apkDirect : (APK_ALIAS + "?v=" + tag);
                                 res = "{\"versionName\":\"" + tag + "\",\"versionCode\":0,"
-                                        + "\"apk\":\"gdzk-score-latest.apk\",\"apkUrl\":\"" + APK_ALIAS + "\","
+                                        + "\"apk\":\"gdzk-score-latest.apk\",\"apkUrl\":\"" + dl + "\","
                                         + "\"size\":0,\"note\":\"GitHub 已发布 v" + tag + "\"}";
                             }
                         }
@@ -326,6 +330,34 @@ public class MainActivity extends Activity {
                     if (dm == null) return;
                     Uri u = dm.getUriForDownloadedFile(id);
                     if (u == null) { toast("下载失败，请重试"); return; }
+                    // 核对下载到的包版本，防止装成旧文件
+                    try {
+                        String path = null;
+                        android.database.Cursor q = dm.query(new DownloadManager.Query().setFilterById(id));
+                        if (q != null) {
+                            if (q.moveToFirst()) {
+                                String lu = q.getString(q.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI));
+                                if (lu != null) {
+                                    if (lu.startsWith("file://")) path = lu.substring(7);
+                                    else path = lu;
+                                }
+                            }
+                            q.close();
+                        }
+                        if (path != null) {
+                            android.content.pm.PackageInfo pi = getPackageManager()
+                                    .getPackageArchiveInfo(path, 0);
+                            if (pi != null) {
+                                int cur = 0;
+                                try { cur = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
+                                catch (Throwable ignored) {}
+                                if (pi.versionCode <= cur) {
+                                    toast("下到的还不是新版本（v" + pi.versionName + "），请重新检测更新");
+                                    return;
+                                }
+                            }
+                        }
+                    } catch (Throwable ignored) {}
                     Intent it = new Intent(Intent.ACTION_VIEW);
                     it.setDataAndType(u, "application/vnd.android.package-archive");
                     it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);

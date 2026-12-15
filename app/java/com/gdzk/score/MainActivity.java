@@ -40,7 +40,17 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.FileInputStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.security.MessageDigest;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -508,6 +518,11 @@ public class MainActivity extends Activity {
             }
 
             @JavascriptInterface
+            public String patchVer() {
+                return patchVerStr;
+            }
+
+            @JavascriptInterface
             public void downloadApk(final String url, final String verName) {
                 runOnUiThread(new Runnable() {
                     @Override
@@ -520,8 +535,11 @@ public class MainActivity extends Activity {
 
         registerDlReceiver();
 
-        web.loadUrl("file:///android_asset/index.html");
+        String patchUrl = patchEntry();
+        web.loadUrl(patchUrl != null ? patchUrl : "file:///android_asset/index.html");
         setContentView(web);
+        if (patchUrl != null) patchReady = true;
+        new Thread(new Runnable() { public void run() { checkPatch(); } }).start();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             getWindow().setStatusBarColor(Color.parseColor("#1B3F8F"));
@@ -659,6 +677,147 @@ public class MainActivity extends Activity {
         } catch (Throwable e) {
             toast("无法调起打印：" + e.getClass().getSimpleName());
         }
+    }
+
+    /* ================= 云端热更新（界面补丁） =================
+       站点目录 app/patch/ 下放 current.json 与 patch.zip：
+       current.json = {"v":6601,"base":66,"zip":"v6601.zip","hash":"<sha256>","note":"..."}
+       base 必须等于本机 versionCode，避免大版本错配；v 单调递增。 */
+    private static final String PATCH_HOST = "https://xinyu828.asia/app/patch/";
+    private boolean patchReady = false;
+    private String patchVerStr = "内置";
+
+    private File patchRoot() { return new File(getFilesDir(), "patch"); }
+
+    private File patchStateFile() { return new File(patchRoot(), "state.json"); }
+
+    private String readTxt(File f) {
+        try {
+            FileInputStream in = new FileInputStream(f);
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            byte[] b = new byte[8192]; int n;
+            while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+            in.close();
+            return new String(bo.toByteArray(), "UTF-8");
+        } catch (Throwable t) { return ""; }
+    }
+
+    private int myCode() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; }
+        catch (Throwable t) { return -1; }
+    }
+
+    /* 返回可用的补丁入口，没有就 null（回退内置） */
+    private String patchEntry() {
+        try {
+            JSONObject o = new JSONObject(readTxt(patchStateFile()));
+            if (o.optInt("base", -1) != myCode()) return null;
+            File idx = new File(new File(patchRoot(), o.optString("dir", "")), "index.html");
+            if (!idx.exists() || idx.length() < 20000) return null;
+            patchVerStr = "补丁 " + (o.optInt("v", 0) / 100) + "." + (o.optInt("v", 0) % 100);
+            return "file://" + idx.getAbsolutePath();
+        } catch (Throwable t) { return null; }
+    }
+
+    private int localPatchV() {
+        try { return new JSONObject(readTxt(patchStateFile())).optInt("v", 0); }
+        catch (Throwable t) { return 0; }
+    }
+
+    private static String sha256(File f) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        FileInputStream in = new FileInputStream(f);
+        byte[] b = new byte[8192]; int n;
+        while ((n = in.read(b)) > 0) md.update(b, 0, n);
+        in.close();
+        StringBuilder sb = new StringBuilder();
+        for (byte x : md.digest()) sb.append(String.format("%02x", x));
+        return sb.toString();
+    }
+
+    private void checkPatch() {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(PATCH_HOST + "current.json?t=" + System.currentTimeMillis()).openConnection();
+            c.setConnectTimeout(8000);
+            c.setReadTimeout(8000);
+            c.setRequestProperty("Cache-Control", "no-cache");
+            if (c.getResponseCode() != 200) return;
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            InputStream in = c.getInputStream();
+            byte[] b = new byte[8192]; int n;
+            while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+            in.close();
+            JSONObject o = new JSONObject(new String(bo.toByteArray(), "UTF-8"));
+            int v = o.optInt("v", 0), base = o.optInt("base", -1);
+            if (base != myCode() || v <= localPatchV()) return;
+            String zipName = o.optString("zip", "");
+            String hash = o.optString("hash", "");
+            if (zipName.length() == 0) return;
+
+            File tmp = new File(getCacheDir(), "patch.zip");
+            HttpURLConnection d = (HttpURLConnection) new URL(PATCH_HOST + zipName).openConnection();
+            d.setConnectTimeout(12000);
+            d.setReadTimeout(20000);
+            if (d.getResponseCode() != 200) return;
+            InputStream di = d.getInputStream();
+            OutputStream out = new FileOutputStream(tmp);
+            byte[] buf = new byte[16384]; int r;
+            while ((r = di.read(buf)) > 0) out.write(buf, 0, r);
+            out.close(); di.close();
+            if (hash.length() > 0 && !hash.equalsIgnoreCase(sha256(tmp))) return;
+
+            File dir = new File(patchRoot(), "v" + v);
+            deleteTree(dir);
+            if (!dir.mkdirs()) return;
+            ZipInputStream zi = new ZipInputStream(new FileInputStream(tmp));
+            ZipEntry e;
+            byte[] zb = new byte[16384];
+            while ((e = zi.getNextEntry()) != null) {
+                String nm = e.getName();
+                if (nm.contains("..") || nm.startsWith("/")) continue;
+                File target = new File(dir, nm);
+                if (e.isDirectory()) { target.mkdirs(); continue; }
+                File parent = target.getParentFile();
+                if (parent != null) parent.mkdirs();
+                FileOutputStream fo = new FileOutputStream(target);
+                int z;
+                while ((z = zi.read(zb)) > 0) fo.write(zb, 0, z);
+                fo.close();
+                zi.closeEntry();
+            }
+            zi.close();
+
+            JSONObject stt = new JSONObject();
+            stt.put("v", v);
+            stt.put("base", base);
+            stt.put("dir", "v" + v);
+            stt.put("note", o.optString("note", ""));
+            FileOutputStream so = new FileOutputStream(patchStateFile());
+            so.write(stt.toString().getBytes("UTF-8"));
+            so.close();
+            // 清掉旧补丁目录
+            File[] all = patchRoot().listFiles();
+            if (all != null) for (File f : all) if (f.isDirectory() && !f.getName().equals("v" + v)) deleteTree(f);
+
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    toast(patchReady ? "界面已更新，下次打开会生效" : "界面已更新到最新");
+                }
+            });
+        } catch (Throwable t) {
+            // 静默失败，继续用当前界面
+        }
+    }
+
+    private void deleteTree(File f) {
+        try {
+            if (f == null || !f.exists()) return;
+            if (f.isDirectory()) {
+                File[] cs = f.listFiles();
+                if (cs != null) for (File c : cs) deleteTree(c);
+            }
+            f.delete();
+        } catch (Throwable t) {}
     }
 
     private void toast(String msg) {

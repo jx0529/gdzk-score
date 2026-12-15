@@ -722,23 +722,33 @@ function scoreOfRank(y,rk){
 /* ---------- 迷你走势 ---------- */
 var SPC={};
 function spark(vals,w,h,color){
-  var ck=(vals||[]).join(',');
+  var ck=(vals||[]).join(',')+'|'+(w||0)+'x'+(h||0);
   var hit=SPC[ck]; if(hit!==undefined) return hit;
-  w=w||84;h=h||24;color=color||'#9db9ff';
-  var pad=3, idx=[], nums=[];
+  w=w||100;h=h||42;color=color||'#9db9ff';
+  var ax=11, ayTop=3, ayBot=h-12, axR=w-2;
+  var idx=[], nums=[];
   vals.forEach(function(v,i){ if(v!=null){ nums.push(v); idx.push(i); } });
   if(nums.length<2){ SPC[ck]=''; return ''; }
   var lo=Math.min.apply(null,nums), hi=Math.max.apply(null,nums);
+  var loD=lo, hiD=hi;
   if(hi===lo) hi=lo+1;
-  var step=(w-pad*2)/Math.max(1,(vals.length-1));
+  var step=(axR-ax-2)/Math.max(1,(vals.length-1));
   var pts=[],dots=[];
   vals.forEach(function(v,i){
     if(v==null) return;
-    var x=pad+i*step, y=h-pad-(v-lo)/(hi-lo)*(h-pad*2);
+    var x=ax+1+i*step, y=ayBot-(v-lo)/(hi-lo)*(ayBot-ayTop-2);
     pts.push(x.toFixed(1)+','+y.toFixed(1));
   });
   var last=pts[pts.length-1].split(',');
+  var yr=Y.slice().reverse();  /* 旧 -> 新 */
   var out='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;overflow:visible">'
+    +'<line x1="'+ax+'" y1="'+ayTop+'" x2="'+ax+'" y2="'+ayBot+'" stroke="#e6ebf5" stroke-width="1"/>'
+    +'<line x1="'+ax+'" y1="'+ayBot+'" x2="'+axR+'" y2="'+ayBot+'" stroke="#e6ebf5" stroke-width="1"/>'
+    +'<text x="0" y="'+(ayTop+5)+'" font-size="7" fill="#b6c0d0">'+hiD+'</text>'
+    +'<text x="0" y="'+(ayBot+1)+'" font-size="7" fill="#b6c0d0">'+loD+'</text>'
+    +'<text x="'+ax+'" y="'+(h-2)+'" font-size="7" fill="#b6c0d0">'+yr[0].slice(2)+'年</text>'
+    +'<text x="'+axR+'" y="'+(h-2)+'" font-size="7" fill="#b6c0d0" text-anchor="end">'+yr[yr.length-1].slice(2)+'年</text>'
+    +'<text x="'+((ax+axR)/2)+'" y="'+(h-2)+'" font-size="6.5" fill="#cbd3e0" text-anchor="middle">最低投档分</text>'
     +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
     +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
   SPC[ck]=out; return out;
@@ -934,7 +944,7 @@ function sec(key,color,title,arr,tip){
 function majLine(code){
   if(!dirActive() && !st.major) return '';
   var ms=majState(code);
-  if(ms==='noData') return '<div class="mjt nn">该校专业名单未收录，须查当年《专业目录》</div>';
+  if(ms==='noData') return '<div class="mjt nn">该校专业名单未收录，请查 '+st.year+' 年《专业目录》</div>';
   if(ms==='miss') return '<div class="mjt nn">名单中未见'+(dirActive()?esc(dirLabel())+'类':'该')+'专业（名单可能不全，需自行核实）</div>';
   var arr=st.major?[st.major]:(dirMajors(code)||[]);
   var show=arr.slice(0,3).join('、')+(arr.length>3?' 等 '+arr.length+' 个':'');
@@ -954,7 +964,7 @@ function rowHTML(x, bl){
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
         +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
       +majLine(x.code)
-      +'<div style="margin-top:5px">'+spark(trend(x.code))+'</div>'
+      +'<div style="margin-top:5px">'+spark(trend(x.code),108,42)+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright">'
@@ -1050,7 +1060,7 @@ function planRowsHTML(D, mode, freeLimit){
       var mt=MT[x.code]||{};
       var majs=(MJ[x.code]||[]);
       var majTxt='';
-      if(!majs.length){ majTxt='<span class="pwarn">该校专业名单未收录，须查当年《专业目录》</span>'; }
+      if(!majs.length){ majTxt='<span class="pwarn">该校专业名单未收录，请查 '+st.year+' 年《专业目录》</span>'; }
       else{
         var dm=dirMajors(x.code)||[];
         majTxt='<span class="pmj">'+majs.map(esc).join(' · ')+'</span>';
@@ -1229,7 +1239,7 @@ function _wmFoot(cv){
     ng.fillStyle='#8a94a8';
     ng.font=Math.round(cv.width*0.026)+'px "PingFang SC","Microsoft YaHei",sans-serif';
     ng.textAlign='center';
-    ng.fillText('仅供参考 · 实际以当年《广东省普通高校春季高考统一招生专业目录》及院校公布为准',nc.width/2,cv.height+h*0.62,nc.width*0.94);
+    ng.fillText('仅供参考 · 详见 '+st.year+' 年《广东省普通高校春季高考统一招生专业目录》',nc.width/2,cv.height+h*0.62,nc.width*0.94);
     return nc;
   }catch(e){ return cv; }
 }
@@ -1385,7 +1395,7 @@ function rankRows(){
       +'<div class="rowmain"><div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 排位 '+fmt(x.rank)+'</div></div>'
       +'<div class="rowright"><div class="sc" style="font-size:19px">'+x.min+'</div>'
-      +'<div style="margin-top:2px">'+spark(trend(x.code),60,18)+'</div></div>'
+      +'<div style="margin-top:2px">'+spark(trend(x.code),92,34)+'</div></div>'
     +'</div>';
   }).join('');
 }
@@ -1711,7 +1721,7 @@ function bkRowHTML(r,comp,noName){
   return '<div class="row" data-bk="'+esc(r.s)+'|'+esc(r.m)+'">'
     +'<div class="rowmain">'+(noName?'':'<div class="n">'+esc(r.s)+'<span class="tag '+(r.t==='公办'?'g':'m')+'">'+r.t+'</span></div>')
     +'<div class="m"'+(noName?' style="font-size:14px;font-weight:700;color:#1a2333;margin-top:0"':'')+'>'+esc(r.m)+'</div>'+tags
-    +'<div style="margin-top:5px">'+spark(r.y,84,22,'#c4b1f0')+'</div></div>'
+    +'<div style="margin-top:5px">'+spark(r.y,100,38,'#c4b1f0')+'</div></div>'
     +'<div class="rowright"><div class="sc" style="color:#5a35b0">'+(r.v==null?'—':r.v)+'</div>'
     +'<div class="rk">合成总分</div><div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
@@ -1884,7 +1894,7 @@ function viewData(){
    +'</div></div>';
 
   h+='<div class="card"><h2>分数 ↔ 排位 换算</h2>'
-   +'<div class="muted" style="margin-bottom:8px">按 '+st.year+' 年全部专业组投档数据拟合（当年的位次表）</div>'
+   +'<div class="muted" style="margin-bottom:8px">按 '+st.year+' 年全部专业组投档数据拟合（按 '+st.year+' 年一分一段表换算）</div>'
    +'<div class="searchbox" style="margin-top:0"><span class="si">分</span><input id="cvScore" type="text" inputmode="numeric" maxlength="3" placeholder="输入分数，查大致排位" value=""></div>'
    +'<div class="searchbox"><span class="si">#</span><input id="cvRank" type="text" inputmode="numeric" maxlength="6" placeholder="输入排位，查大致分数" value=""></div>'
    +'<div id="cvOut" style="margin-top:12px"></div>'
@@ -1911,7 +1921,14 @@ function lineChart(vals,label){
     dots.push('<circle class="chartdot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="#2f5cf6"/>'
       +'<text class="chartdot" x="'+x.toFixed(1)+'" y="'+(y-10).toFixed(1)+'" font-size="11" fill="#6b7688" text-anchor="middle">'+v+'</text>');
   });
-  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto"><polyline class="chartline" fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'+dots.join('')+'</svg>'
+  var axX=14, axR=w-8, axT=16, axB=h-pad;
+  var axis='<line x1="'+axX+'" y1="'+axT+'" x2="'+axX+'" y2="'+axB+'" stroke="#e6ebf5" stroke-width="1"/>'
+    +'<line x1="'+axX+'" y1="'+axB+'" x2="'+axR+'" y2="'+axB+'" stroke="#e6ebf5" stroke-width="1"/>'
+    +'<text x="1" y="'+(axT+5)+'" font-size="10" fill="#a9b3c4">'+hi+'</text>'
+    +'<text x="1" y="'+(axB+1)+'" font-size="10" fill="#a9b3c4">'+lo+'</text>'
+    +'<text x="'+w/2+'" y="'+(h-2)+'" font-size="10" fill="#b7c0ce" text-anchor="middle">图为该校最低投档分（纵轴）随年份（横轴）的变化</text>';
+  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto">'+axis
+    +'<polyline class="chartline" fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'+dots.join('')+'</svg>'
     +'<div class="glab" style="margin-top:2px">'+Y.slice().reverse().map(function(y){return '<span>'+y.slice(2)+'年</span>';}).join('')+'</div>';
 }
 
@@ -2686,9 +2703,9 @@ function gmLine(code,grp){
   var GN=yearGN()[code]||{}, GM=yearGM()[code]||{};
   var gn=GN[k], gm=GM[k];
   var SRC=yearGSRC()[code]||{}, src=String(SRC[k]||'');
-  if(!gn && (!gm||!gm.length)) return '<span class="pmj">该组专业明细暂未收录 · 以当年《招生专业目录》为准</span>';
+  if(!gn && (!gm||!gm.length)) return '<span class="pmj">该组专业明细暂未收录 · 请查看 '+st.year+' 年《招生专业目录》</span>';
   var pre = gn?('<b style="color:#2f5cf6">'+esc(gn)+'</b>'+(gm&&gm.length?'　':'') ) : '';
-  if(!gm||!gm.length){ return (pre||'') + '<span class="pmj">该组专业明细暂未收录 · 以当年《招生专业目录》为准</span>'; }
+  if(!gm||!gm.length){ return (pre||'') + '<span class="pmj">该组专业明细暂未收录 · 请查看 '+st.year+' 年《招生专业目录》</span>'; }
   var max=8;
   var t=gm.slice(0,max).map(esc).join('、');
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
@@ -2747,7 +2764,7 @@ function openSchool(code, hl, from){
   h+='<table><tr>'+Y.slice().reverse().map(function(y){return '<th>'+y.slice(2)+'年</th>';}).join('')+'</tr><tr>'
     +tr.map(function(v){return '<td><b>'+(v==null?'—':v)+'</b></td>';}).join('')+'</tr></table>';
   h+='<div class="btnline"><button class="'+(faved?'':'pri')+'" data-favcode="'+code+'">'+(faved?'★ 已收藏':'☆ 收藏这所学校')+'</button></div>';
-  h+='<div class="note" style="margin-top:14px">最低分是该年该校<b>最低的一个专业组</b>，组内不同专业实际录取分可能更高；招生专业名单取自该校官方招生计划表，具体分到哪个组以当年《招生专业目录》为准。</div>';
+  h+='<div class="note" style="margin-top:14px">最低分是 '+st.year+' 年该校<b>最低的一个专业组</b>，组内不同专业实际录取分可能更高；招生专业名单取自该校官方招生计划表，具体分到哪个组，请查看 '+st.year+' 年《招生专业目录》。</div>';
   sheet.dataset.code=code; sheet.dataset.hl=(hl||''); sheet.dataset.from=(from||'');
   openSheet(h);
 }

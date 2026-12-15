@@ -863,6 +863,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
     paintUser();
     syncLicFromUrl();
     try { if (window.LIC && LIC.loadRemote) LIC.loadRemote(); } catch (e) {}
+    try { if (window.LIC && LIC.checkRevoked) setTimeout(LIC.checkRevoked, 800); } catch (e) {}
     var tk = getToken();
     if (API_BASE && tk && tk !== 'local' && tk !== 'guest') {
       apiGet('/api/me?token=' + encodeURIComponent(tk))
@@ -1053,6 +1054,30 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
         .catch(function () { rmReady = true; });
     } catch (e) { rmReady = true; }
   }
+  /* 吊销清单：作者作废的卡，激活时挡住；已经激活的拉到之后自动失效 */
+  var REV = [], revReady = false;
+  function loadRevoked(cb) {
+    try {
+      if (typeof fetch !== 'function') { revReady = true; if (cb) cb(); return; }
+      fetch('/gdzk/revoked.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          REV = ((d && d.list) || []).map(function (x) { return x.h; });
+          revReady = true; if (cb) cb();
+        })
+        .catch(function () { revReady = true; if (cb) cb(); });
+    } catch (e) { revReady = true; if (cb) cb(); }
+  }
+  function checkRevoked() {
+    var r0 = proRec();
+    if (!r0 || !r0.h) return;
+    loadRevoked(function () {
+      if (REV.indexOf(r0.h) < 0) return;
+      try { _rm(PRO_KEY); } catch (e) {}
+      try { if (window.toastMsg) window.toastMsg('这张授权码已被作废，已退回免费版'); } catch (e) {}
+      try { if (window.render) window.render(); } catch (e) {}
+    });
+  }
   function cardMeta(code) { return null; }
 
   /* 上报使用记录：谁用了哪张卡（存云端 usage.json，失败不影响激活） */
@@ -1088,6 +1113,7 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
     var n = norm(code);
     if (n.length !== 20) return { ok: false, reason: '授权码是 20 位（4 组 × 5 位）' };
     var h = sha256hex(n);
+    if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废，不能使用' };
     if (H.indexOf(h) < 0) {
       if (!rmReady) { loadRemote(); return { ok: false, reason: '正在下载卡密清单，暂停 2 秒再点一次' }; }
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
@@ -1110,7 +1136,7 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
     trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd,
     activate: activate, status: status, clear: clear,
     norm: norm, sha256hex: sha256hex,
-    loadRemote: loadRemote, cardMeta: cardMeta,
+    loadRemote: loadRemote, checkRevoked: checkRevoked, cardMeta: cardMeta,
     parse: function (code) { return activate(code); },
     makeCode: function () { return ''; },
     sign: function () { return ''; }

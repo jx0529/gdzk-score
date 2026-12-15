@@ -386,6 +386,7 @@
     paintUser();
     syncLicFromUrl();
     try { if (window.LIC && LIC.loadRemote) LIC.loadRemote(); } catch (e) {}
+    try { if (window.LIC && LIC.checkRevoked) setTimeout(LIC.checkRevoked, 800); } catch (e) {}
     var tk = getToken();
     if (API_BASE && tk && tk !== 'local' && tk !== 'guest') {
       apiGet('/api/me?token=' + encodeURIComponent(tk))

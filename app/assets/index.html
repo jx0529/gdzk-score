@@ -2789,6 +2789,8 @@ document.getElementById('nav').addEventListener('click',function(e){
   st.view=b.dataset.v; render();
   if(st.view==='about' && !UPD.checked && !UPD.busy) checkUpdate(false);
 });
+/* 启动后核对吊销清单：这张卡要是被作废了，自动退回免费版 */
+setTimeout(function(){ try{ if(window.LIC && LIC.checkRevoked) LIC.checkRevoked(); }catch(e){} }, 1200);
 var upb=document.getElementById('upbtn');
 if(upb) upb.onclick=function(){
   st.view='about'; render();

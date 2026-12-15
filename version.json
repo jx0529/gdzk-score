@@ -1,15 +1,15 @@
 {
  "name": "广东3+证书分数线定位",
  "package": "com.gdzk.score",
- "versionName": "6.0",
- "versionCode": 54,
+ "versionName": "6.1",
+ "versionCode": 55,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 156615,
  "updatedAt": "2026-12-16",
- "note": "一张卡绑定一台手机（网页版不受限）；网页同一账号同时只能一台设备在线",
- "apkUrl": "https://aka.doubaocdn.com/s/LIOWSUwhrf",
+ "note": "新增卡密吊销：被作废的卡会自动退回免费版，可在生成器里一键恢复",
+ "apkUrl": "https://aka.doubaocdn.com/s/s82UB8K1G3",
  "force": false,
  "forceBelow": 40
 }

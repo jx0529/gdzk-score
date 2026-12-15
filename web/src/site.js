@@ -59,14 +59,28 @@
    * 留空 = 本机模式（账号只存这台手机，不联网）
    * 填服务器地址 = 云端模式（调 /api/reg、/api/auth、/api/me，账号在云库）
    */
-  var API_BASE = 'https://gdzk-cloud.qx13715318557.workers.dev';
-  try { window.__GDZK_API = API_BASE; } catch (e) {}
+  var API_BASE = 'https://api.xinyu828.asia';
+  var API_ALT = 'https://gdzk-cloud.qx13715318557.workers.dev';
+  try { window.__GDZK_API = API_BASE; window.__GDZK_API_ALT = API_ALT; } catch (e) {}
+  function apiGet(path) {
+    return fetch(API_BASE + path, { cache: 'no-store' })
+      .catch(function () { return fetch(API_ALT + path, { cache: 'no-store' }); });
+  }
+
   function post(path, body) {
     return fetch(API_BASE + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body || {})
-    }).then(function (r) { return r.json(); });
+    }).then(function (r) { return r.json(); })
+      .catch(function () {
+        /* 主接口不通就自动换备用通道 */
+        return fetch(API_ALT + path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body || {})
+        }).then(function (r) { return r.json(); });
+      });
   }
 
   /* ---------------- 3. 登录态 ---------------- */
@@ -341,14 +355,11 @@
     try {
       var st = LIC.status();
       if (st && st.active && st.code) {
-        fetch(API_BASE + '/api/activate', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60) })
-        }).catch(function () {});
+        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60) }).catch(function () {});
         return;
       }
     } catch (e) {}
-    fetch(API_BASE + '/api/mylic?token=' + encodeURIComponent(tk))
+    apiGet('/api/mylic?token=' + encodeURIComponent(tk))
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok || !d.list || !d.list.length) return;
@@ -377,7 +388,7 @@
     try { if (window.LIC && LIC.loadRemote) LIC.loadRemote(); } catch (e) {}
     var tk = getToken();
     if (API_BASE && tk && tk !== 'local' && tk !== 'guest') {
-      fetch(API_BASE + '/api/me?token=' + encodeURIComponent(tk))
+      apiGet('/api/me?token=' + encodeURIComponent(tk))
         .then(function (r) { return r.json(); })
         .then(function (d) {
           if (!d || !d.ok) { clearLogin(); showMask(); paintUser(); return; }

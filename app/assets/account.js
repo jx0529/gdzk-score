@@ -6,8 +6,9 @@
 (function () {
   'use strict';
 
-  var API = 'https://gdzk-cloud.qx13715318557.workers.dev';
-  try { window.__GDZK_API = window.__GDZK_API || API; } catch (e) {}
+  var API = 'https://api.xinyu828.asia';
+  var API_ALT = 'https://gdzk-cloud.qx13715318557.workers.dev';
+  try { window.__GDZK_API = window.__GDZK_API || API; window.__GDZK_API_ALT = API_ALT; } catch (e) {}
 
   var TK = 'gdzk_token', UK = 'gdzk_user';
   function getToken() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
@@ -42,7 +43,7 @@
   /* 请求：App 内走原生 POST（不受 CORS 限制），网页走 fetch */
   var _cbSeq = 0;
   window.__acctCb = window.__acctCb || {};
-  function nativePost(path, body) {
+  function nativePost(path, body, base) {
     return new Promise(function (resolve, reject) {
       var id = 'a' + (++_cbSeq);
       var t = setTimeout(function () {
@@ -55,7 +56,7 @@
         try { resolve(JSON.parse(text)); } catch (e) { reject(new Error('bad json')); }
       };
       try {
-        bridge().post(API + path, JSON.stringify(body || {}), id);
+        bridge().post((base || API) + path, JSON.stringify(body || {}), id);
       } catch (e) {
         clearTimeout(t);
         delete window.__acctCb[id];
@@ -71,8 +72,15 @@
     }).then(function (r) { return r.json(); });
   }
   function post(path, body) {
-    if (bridge()) return nativePost(path, body);
-    return webPost(path, body);
+    if (bridge()) {
+      return nativePost(path, body, API).catch(function () { return nativePost(path, body, API_ALT); });
+    }
+    return webPost(path, body).catch(function () {
+      return fetch(API_ALT + path, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {})
+      }).then(function (r) { return r.json(); });
+    });
   }
 
   function get(path) {

@@ -83,7 +83,7 @@
   function reportUse(code) {
     try {
       if (typeof fetch !== 'function') return;
-      var api = window.__GDZK_API || 'https://gdzk-cloud.qx13715318557.workers.dev';
+      var api = window.__GDZK_API || 'https://api.xinyu828.asia';
       var tk = ''; try { tk = localStorage.getItem('gdzk_token') || ''; } catch (e) {}
       var u = null; try { u = JSON.parse(localStorage.getItem('gdzk_user') || 'null'); } catch (e) {}
       fetch(api + '/api/activate', {

@@ -1662,7 +1662,7 @@ function sheetPaint(html){
   sb.innerHTML=html;
   sb.scrollTop=y;
 }
-function closeSheet(){ mask.classList.remove('on'); sheet.classList.remove('on'); }
+function closeSheet(){ mask.classList.remove('on'); sheet.classList.remove('on'); sheet.dataset.hl=''; }
 mask.onclick=closeSheet; document.getElementById('sheetClose').onclick=closeSheet;
 
 function avgOf(arr){ var v=arr.filter(function(x){return x!=null&&!isNaN(x);}); if(!v.length) return null; return Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10; }
@@ -1754,7 +1754,7 @@ function openSchool(code, hl){
     +tr.map(function(v){return '<td><b>'+(v==null?'—':v)+'</b></td>';}).join('')+'</tr></table>';
   h+='<div class="btnline"><button class="'+(faved?'':'pri')+'" data-favcode="'+code+'">'+(faved?'★ 已收藏':'☆ 收藏这所学校')+'</button></div>';
   h+='<div class="note" style="margin-top:14px">最低分是该年该校<b>最低的一个专业组</b>，组内不同专业实际录取分可能更高；招生专业名单取自该校官方招生计划表，具体分到哪个组以当年《招生专业目录》为准。</div>';
-  sheet.dataset.code=code;
+  sheet.dataset.code=code; sheet.dataset.hl=(hl||'');
   openSheet(h);
 }
 function openMajor(major){
@@ -2060,7 +2060,7 @@ sheet.addEventListener('click',function(e){
     if(fi>=0) st.fav.splice(fi,1); else st.fav.push(fc);
     saveFav();
     render();
-    openSchool(fc);
+    openSchool(fc, sheet.dataset.hl||null);
     return;
   }
   var pm2=t.closest('[data-pickmajor]');
@@ -2075,7 +2075,11 @@ sheet.addEventListener('click',function(e){
     return;
   }
   var gl=t.closest('[data-code]');
-  if(gl){ openSchool(gl.dataset.code); return; }
+  if(gl){
+    if(gl===sheet) return;                       /* 点详情页内的组行/空白：保持当前页与高亮，不重开 */
+    openSchool(gl.dataset.code, gl.dataset.hl||null);
+    return;
+  }
 });
 document.getElementById('years').addEventListener('click',function(e){
   var b=e.target.closest('button[data-y]'); if(!b) return;

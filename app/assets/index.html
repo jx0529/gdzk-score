@@ -433,6 +433,11 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .mrow.blurme{pointer-events:none}
 .mrow.blurme .nm,.mrow.blurme .sc,
 .row.blurme .rowmain .dft{filter:blur(4px);-webkit-filter:blur(4px);opacity:.7}
+.devbox{margin-top:14px;padding:11px 13px;background:#f4f7fd;border:1px solid #e2eaf8;border-radius:12px}
+.devk{font-size:11.5px;color:#7a879c;line-height:1.5}
+.devv{display:flex;align-items:center;gap:10px;margin-top:5px}
+.devv b{font-size:19px;letter-spacing:2px;color:#1B3F8F;font-family:ui-monospace,Menlo,monospace}
+.minibtn{border:1px solid #c8d6f0;background:#fff;color:#2f5cf6;font-size:11.5px;padding:4px 10px;border-radius:8px}
 .freetip{text-align:center;padding:7px 10px;font-size:11.5px;color:#5b6b85;background:#eef3fd;border:1px solid #dbe6fb;border-radius:9px;margin:8px 0 6px}
 .planline.blurme{pointer-events:none}
 .planline.blurme .idx,
@@ -506,9 +511,16 @@ var PAY = {
   wx:  { w1:'', m1:'', m3:'', pm:'' },
   ali: { w1:'', m1:'', m3:'', pm:'' },
   contact: '微信联系卖家领取授权码',
+  wxid: '',
   qrWx: '',
-  qrAli: ''
+  qrAli: '',
+  notice: ''
 };
+/* 付款配置远程地址：改 GitHub 仓库根目录的 pay.json 即可，App 下次启动自动生效，不用重新打包 */
+var PAY_CONF = [
+  'https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/pay.json',
+  'https://raw.githubusercontent.com/jx0529/gdzk-score/main/pay.json'
+];
 </script>
 <script src="data.js"></script>
 <script src="license.js"></script>
@@ -1824,6 +1836,34 @@ function devId(){
   }
   return id;
 }
+function applyPay(c){
+  if(!c) return;
+  ['wx','ali'].forEach(function(k){
+    if(c[k] && typeof c[k]==='object'){ for(var p in c[k]){ if(c[k][p]) PAY[k][p]=c[k][p]; } }
+  });
+  ['qrWx','qrAli','contact','wxid','notice'].forEach(function(k){ if(c[k]) PAY[k]=c[k]; });
+}
+function loadPay(){
+  try{ var cached=localStorage.getItem('gdzk_pay'); if(cached) applyPay(JSON.parse(cached)); }catch(e){}
+  var i=0;
+  function next(){
+    if(i>=PAY_CONF.length) return;
+    var u=PAY_CONF[i++], x=new XMLHttpRequest();
+    try{
+      x.open('GET', u+(u.indexOf('?')>=0?'&':'?')+'_='+Date.now(), true);
+      x.timeout=9000;
+      x.onload=function(){
+        if(x.status>=200 && x.status<300){
+          try{ applyPay(JSON.parse(x.responseText)); localStorage.setItem('gdzk_pay', x.responseText); }
+          catch(e){ next(); }
+        }else{ next(); }
+      };
+      x.onerror=next; x.ontimeout=next;
+      x.send();
+    }catch(e){ next(); }
+  }
+  next();
+}
 function apiPost(path,data,cb){
   if(!SERVER){ cb({offline:true}); return; }
   var ts=String(Date.now());
@@ -1862,10 +1902,30 @@ function setPlan(id){
   try{ localStorage.setItem('gdzk_buy_plan', id); }catch(e){}
   openBuy();
 }
+function shortId(){
+  var d='';
+  try{ d=devId()||''; }catch(e){}
+  if(!d) return '—';
+  return d.slice(-6).toUpperCase();
+}
+function copyText(t){
+  try{ if(window.Android&&Android.copy){ Android.copy(t); return; } }catch(e){}
+  try{
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    toastMsg('已复制');
+  }catch(e){ toastMsg('复制失败，请手动记下'); }
+}
 function openBuy(){
   var act=false;
   try{ var r=LIC.status(); act=!!(r&&r.active); }catch(e){}
+  if(act){
+    var r0=LIC.status();
+    openSheet('<h3>你已经激活</h3><div class="note" style="margin-top:10px">'+(r0.forever?'永久授权，无需再买。':('有效期至 '+r0.exp+'。'))+'</div>');
+    return;
+  }
   var h='<h3>获取授权码</h3>';
+  if(PAY.notice) h+='<div class="note" style="margin-top:8px">'+esc(PAY.notice)+'</div>';
   h+='<div class="note" style="margin-top:8px">选一个套餐，付款后拿到授权码，回到「说明 → 授权码」粘贴激活即可。</div>';
   h+='<div class="buygrid">';
   PLANS.forEach(function(p){
@@ -1889,14 +1949,28 @@ function openBuy(){
     if(PAY.qrAli) h+='<div class="qrbox"><img src="'+PAY.qrAli+'"><div>支付宝收款码</div></div>';
     h+='</div>';
   }
-  h+='<div class="note" style="margin-top:12px;font-size:12.5px">付款后请把<b>付款截图</b>发给我：'+esc(PAY.contact)+'</div>';
+  h+='<div class="devbox"><div class="devk">本机设备号（付款时备注它，方便发对应授权码）</div>'
+   +'<div class="devv"><b id="devCode">'+shortId()+'</b>'
+   +'<button class="minibtn" data-copy="'+shortId()+'">复制</button></div></div>';
+  if(PAY.wxid) h+='<div class="note" style="margin-top:10px;font-size:12.5px">付款/领码微信：<b>'+esc(PAY.wxid)+'</b> <button class="minibtn" data-copy="'+esc(PAY.wxid)+'">复制</button></div>';
+  h+='<div class="note" style="margin-top:10px;font-size:12.5px;line-height:1.75">'
+   +'付款时在<b>备注</b>里写上设备号，付款后把截图发给卖家，几分钟内会回你一张授权码。</div>';
+  if(PAY.qrWx||PAY.qrAli){
+    h+='<div class="qrs">';
+    if(PAY.qrWx) h+='<div class="qrbox"><img src="'+PAY.qrWx+'"><div>微信收款码</div></div>';
+    if(PAY.qrAli) h+='<div class="qrbox"><img src="'+PAY.qrAli+'"><div>支付宝收款码</div></div>';
+    h+='</div><div class="muted" style="text-align:center;font-size:11.5px;margin-top:6px">长按二维码可保存到相册，再扫码付款</div>';
+  }
+  h+='<div class="note" style="margin-top:12px;font-size:12.5px">联系方式：'+esc(PAY.contact)+'</div>';
   openSheet(h);
 }
 function doPay(ch){
   var map = ch==='wx' ? (PAY.wx||{}) : (PAY.ali||{});
   var url = map[BUY.plan] || '';
   if(!url){
-    toastMsg('这个套餐的收款链接还没配置，请先联系卖家');
+    var qr=(ch==='wx'?PAY.qrWx:PAY.qrAli)||PAY.qrWx||PAY.qrAli;
+    if(qr){ var q=document.querySelector('.qrs'); if(q) q.scrollIntoView({block:'center'}); toastMsg('扫下面的收款码付款，备注里写上你的设备号'); return; }
+    toastMsg('收款方式还没配置，请先联系卖家：'+(PAY.contact||''));
     return;
   }
   try{
@@ -2234,6 +2308,8 @@ function bindView(){
 app.addEventListener('click',function(e){
   var t=e.target;
   /* 锁定条目：任何列表里的模糊行一律拦住，不能点进详情 */
+  var cp0=t.closest('[data-copy]');
+  if(cp0){ copyText(cp0.dataset.copy); return; }
   var lock0=t.closest('.blurme');
   if(lock0){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
   var qb=t.closest('[data-q]');
@@ -2371,6 +2447,8 @@ app.addEventListener('click',function(e){
 });
 sheet.addEventListener('click',function(e){
   var t=e.target;
+  var cp1=t.closest('[data-copy]');
+  if(cp1){ copyText(cp1.dataset.copy); return; }
   /* 授权相关：弹层里的按钮（清除确认 / 再想想 / 去输入授权码 / 激活） */
   var sdo=t.closest('[data-licdo]');
   if(sdo){ try{ LIC.clear(); }catch(err){} closeSheet(); st.view='about'; render(); return; }
@@ -2484,6 +2562,7 @@ if(upb) upb.onclick=function(){
 };
 
 render();
+loadPay();
 updRender();
 setTimeout(function(){ if(!UPD.checked && !UPD.busy) checkUpdate(true); }, 1800);
 })();

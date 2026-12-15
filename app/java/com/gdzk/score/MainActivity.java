@@ -168,6 +168,20 @@ public class MainActivity extends Activity {
             }
 
             @JavascriptInterface
+            public void copy(final String text) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                            cm.setPrimaryClip(android.content.ClipData.newPlainText("gdzk", text));
+                            Toast.makeText(MainActivity.this, "已复制", Toast.LENGTH_SHORT).show();
+                        } catch (Exception e) {}
+                    }
+                });
+            }
+
+            @JavascriptInterface
             public void openUrl(final String url) {
                 runOnUiThread(new Runnable() {
                     @Override

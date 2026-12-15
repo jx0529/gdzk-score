@@ -313,9 +313,11 @@
     }
     var nm = String(u.name || '').replace(/[<>&]/g, '');
     el.style.display = 'flex';
-    el.className = '';
+    el.className = 'wide';
     el.title = nm;
-    el.innerHTML = (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
+    var hello = nm ? (nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好') : '';
+    el.innerHTML = (hello ? '<em>' + escH(hello) + '</em>' : '')
+      + (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
     el.onclick = openProfile;
     paintGreet();
   }
@@ -331,12 +333,7 @@
       el.className = 'gzgreet';
       h1.parentNode.insertBefore(el, h1.nextSibling);
     }
-    if (!isLogged()) { el.style.display = 'none'; return; }
-    var nm = String((getUser() || {}).name || '').trim();
-    if (!nm) { el.style.display = 'none'; return; }
-    if (!/同学$/.test(nm)) nm += '同学';
-    el.textContent = nm + '，你好';
-    el.style.display = '';
+    el.style.display = 'none';
   }
 
   /* 头像压缩到 192×192 的 JPEG */

@@ -810,9 +810,11 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
     }
     var nm = String(u.name || '').replace(/[<>&]/g, '');
     el.style.display = 'flex';
-    el.className = '';
+    el.className = 'wide';
     el.title = nm;
-    el.innerHTML = (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
+    var hello = nm ? (nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好') : '';
+    el.innerHTML = (hello ? '<em>' + escH(hello) + '</em>' : '')
+      + (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
     el.onclick = openProfile;
     paintGreet();
   }
@@ -828,12 +830,7 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
       el.className = 'gzgreet';
       h1.parentNode.insertBefore(el, h1.nextSibling);
     }
-    if (!isLogged()) { el.style.display = 'none'; return; }
-    var nm = String((getUser() || {}).name || '').trim();
-    if (!nm) { el.style.display = 'none'; return; }
-    if (!/同学$/.test(nm)) nm += '同学';
-    el.textContent = nm + '，你好';
-    el.style.display = '';
+    el.style.display = 'none';
   }
 
   /* 头像压缩到 192×192 的 JPEG */
@@ -2994,8 +2991,23 @@ function webEntryOpen(u){
   location.href=u;
 }
 
+/* 网页版：提供安卓安装包下载，并说明苹果不支持 */
+function dlCardHTML(){
+  var url='https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk';
+  return '<div class="card"><h2>下载安卓版 App</h2>'
+    +'<a href="'+url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;'
+    +'background:linear-gradient(135deg,#2f5cf6,#4a7cff);color:#fff;padding:13px 0;border-radius:12px;'
+    +'font-size:15px;font-weight:800;margin:2px 0 12px;box-shadow:0 8px 20px rgba(47,92,246,.28)">下载安卓安装包</a>'
+    +'<div class="note" style="line-height:1.85">'
+    +'<b>安卓手机 / 平板</b>：下载后点开安装即可（系统可能提示「未知来源」，允许一次就行）。'
+    +'App 能离线查数据、卡密存在本机、可导出 PDF，比网页版稳。<br><br>'
+    +'<b style="color:#c0392b">苹果不支持</b>：iPhone、iPad 装不了这个包。苹果系统只认 App Store 上架的软件，'
+    +'个人开发者上架需要企业资质和审核，目前不做 iOS 版。<br>'
+    +'苹果设备请直接用本网页版，功能完全一样：查院校、看方案、输卡密都能用，加到主屏幕还能当 App 用。'
+    +'</div></div>';
+}
 function viewAbout(){
-  return updCardHTML()+licCardHTML()
+  return dlCardHTML()+updCardHTML()+licCardHTML()
   +'<div class="card"><h2>数据来源</h2><div class="note">'
   +'<b>专科投档分</b>：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》官方公告表，2022–2026 共 5 年，合计 1819 条院校专业组记录。<br><br>'
   +'<b>本科录取分</b>：2026 年各院校录取最低分汇总 + 2022–2025 年本科院校录取分数线汇总（满分 450 的合成总分）。<br><br>'

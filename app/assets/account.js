@@ -106,8 +106,11 @@
     + 'border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;'
     + 'font:inherit;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;'
     + 'cursor:pointer;z-index:5;overflow:hidden;padding:0}'
-    + '#acPill.wide{width:auto;padding:0 13px;border-radius:17px;font-size:12.5px}'
-    + '#acPill img{width:100%;height:100%;object-fit:cover;display:block}'
+    + '#acPill.wide{width:auto;padding:2px 3px 2px 12px;border-radius:19px;font-size:12px;gap:7px;max-width:78vw}'
+    + '#acPill.wide em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}'
+    + '#acPill img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;flex:0 0 auto}'
+    + '#acPill .acini{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;'
+    + 'align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:0 0 auto}'
     + '#acPill:active{background:rgba(255,255,255,.3)}'
     + '.acav{width:64px;height:64px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#3f6fff,#6a8dff);'
     + 'color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;flex:0 0 auto}'
@@ -172,13 +175,15 @@
     var el = pill();
     var u = getUser() || {};
     if (isReal()) {
-      el.className = '';
-      el.title = u.name || '';
-      el.innerHTML = u.avatar ? ('<img src="' + u.avatar + '">') : esc(initial(u.name));
-      el.style.fontSize = '13px';
+      var nm = String(u.name || '').trim();
+      var hello = nm ? (nm + (/同学$/.test(nm) ? '' : '同学') + '，你好') : '';
+      el.className = 'wide';
+      el.title = nm;
+      el.innerHTML = (hello ? '<em class="acg">' + esc(hello) + '</em>' : '')
+        + (u.avatar ? ('<img src="' + u.avatar + '">') : '<span class="acini">' + esc(initial(nm)) + '</span>');
     } else {
       el.className = 'wide';
-      el.innerHTML = '登录';
+      el.innerHTML = '<em class="acg">登录</em>';
     }
     paintGreet();
   }
@@ -193,13 +198,7 @@
       el.className = 'acgreet';
       h.parentNode.insertBefore(el, h.nextSibling);
     }
-    var u = getUser() || {};
-    if (!isReal()) { el.style.display = 'none'; return; }
-    var nm = String(u.name || '').trim();
-    if (!nm) { el.style.display = 'none'; return; }
-    if (!/同学$/.test(nm)) nm += '同学';
-    el.textContent = nm + '，你好';
-    el.style.display = '';
+    el.style.display = 'none';
   }
 
   /* ---------------- 浮层 ---------------- */

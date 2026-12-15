@@ -637,8 +637,12 @@ function buildList(){
     var ms=majState(code);
     if(dirActive() && st.onlyKnown && ms!=='ok') return;
     var gmins=d.groups.map(function(g){return g[4];}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;});
+    var eq0=(st.rank?scoreOfRank(st.year,st.rank):st.score);
+    var best=null;
+    d.groups.forEach(function(g){ if(g[4]==null) return; var dd=Math.abs(g[4]-eq0); if(!best||dd<best.dd) best={g:g,dd:dd}; });
     out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms,
       gmin:gmins, g2:gmins.length>1?gmins[1]:null, gmax:gmins.length?gmins[gmins.length-1]:null,
+      bg:best?best.g[1]:null, bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank,
       lowGroup:(d.groups.filter(function(g){return g[4]===d.min;})[0]||[])[1]||null});
   });
   return out;
@@ -652,37 +656,37 @@ function resHTML(){
   var list=buildList();
   if(!list.length) return '<div class="card empty">没有符合筛选条件的院校</div>';
 
-  var mode=rk?'排位':'分数';
-  var chong=[],wen=[],bao=[],miss=[];
+  var chong=[],wen=[],bao=[],miss=[],far=[];
+  var eq=rk?scoreOfRank(st.year,rk):s;
   list.forEach(function(x){
-    if(rk){
-      var rel=(x.rank-rk)/rk; // >0 该校排位靠后（更好考）
-      x.rel=rel;
-      if(rel<-0.18) miss.push(x);
-      else if(rel<0) chong.push(x);
-      else if(rel<0.25) wen.push(x);
-      else bao.push(x);
-    }else{
-      var df=s-x.min; x.diff=df;
-      if(df<-15) miss.push(x);
-      else if(df<0) chong.push(x);
-      else if(df<=15) wen.push(x);
-      else bao.push(x);
-    }
+    var d=(x.bmin!=null?x.bmin:x.min)-eq;
+    x.diff=d;
+    if(d>18) miss.push(x);
+    else if(d>0) chong.push(x);
+    else if(d>=-18) wen.push(x);
+    else if(d>=-50) bao.push(x);
+    else far.push(x);
   });
   function mrank(x){ return x.ms==='ok'?0:(x.ms==='noData'?1:2); }
-  function msort(a,b){ if((dirActive()||st.major)){ var A=mrank(a), B=mrank(b); if(A!==B) return A-B; } return b.min-a.min; }
+  function msort(a,b){ if((dirActive()||st.major)){ var A=mrank(a), B=mrank(b); if(A!==B) return A-B; } return (b.bmin!=null?b.bmin:b.min)-(a.bmin!=null?a.bmin:a.min); }
   chong.sort(msort); wen.sort(msort); bao.sort(msort); miss.sort(msort);
-  var h='<div class="muted" style="margin:14px 2px 0">判定依据：<b>'+(rk?'全省排位（更稳定）':'文化课分数')+'</b>'+(rk?'':'，填排位可切换')+'</div>';
+  // 保底只留最接近的 25 个：再往下排位差一倍以上，填了也浪费志愿位
+  var baoAll=bao.length, seniorCut=0;
+  if(bao.length>25){ bao=bao.slice(0,25); seniorCut=baoAll-25; }
+  var h='<div class="muted" style="margin:14px 2px 0">判定依据：<b>'+(rk?'全省排位（更稳定）':'文化课分数')+'</b>'
+    +'　冲＝线高你 0～18 分；稳＝你高 0～18 分；保＝你高 18～50 分'
+    +'<br><span style="font-size:11.5px">按每所院校「最贴合你的那个专业组」定档：一所学校有好几个组，只要有一个组够得着就算。</span></div>';
   h+=sec('冲','#e8890c','冲刺 · 往年线略高于你',chong,'按往年线从高到低');
   h+=sec('稳','#0f9d58','稳妥 · 与你的位置相当',wen,'');
   h+=sec('保','#2f5cf6','保底 · 明显低于你',bao,'按往年线从高到低');
+  if(seniorCut||far.length) h+='<div class="muted" style="padding:8px 2px 0;font-size:11.5px">另有 '+(seniorCut+far.length)+' 所院校的所有组都比你低 50 分以上，填了纯浪费志愿位，已省略</div>';
   if(miss.length) h+=sec('miss','#98a2b3','高于你 · 仅供参考',miss,'这些院校往年线明显高于你的位置');
+  if(!bao.length) h+='<div class="muted" style="padding:10px 2px 0;font-size:11.5px">你的位置已在收录院校的最末，没有更“保”的组可选，重点看上面的稳和冲。</div>';
   return h;
 }
 function sec(key,color,title,arr,tip){
   if(!arr.length) return '';
-  var LIM=30;
+  var LIM=(key==='bao'?16:30);
   var open=!!st.open[key];
   var show=open?arr:arr.slice(0,LIM);
   var h='<div class="sechead"><span class="dot" style="background:'+color+'"></span><h3>'+title+'</h3><span class="cnt">'+arr.length+' 所'+((dirActive()||st.major)?'（已确认 '+arr.filter(function(x){return x.ms==='ok';}).length+'）':'')+'</span></div>'
@@ -705,29 +709,22 @@ function majLine(code){
 }
 function rowHTML(x){
   var dtxt, dcls;
-  if(st.rank){
-    var gap=Math.round(x.rank-st.rank);
-    dcls=gap<=0?'dn':'up';
-    dtxt=gap<=0?('领先'+fmt(-gap)):('落后'+fmt(gap));
-  }else{
-    var d=st.score-x.min;
-    dcls=d>=0?'dn':'up';
-    dtxt=(d>=0?'+':'')+d+' 分';
-  }
+  var d=(x.bmin!=null?x.bmin:x.min)-(st.rank?scoreOfRank(st.year,st.rank):st.score);
+  d=Math.round(d);
+  dcls=d>0?'up':'dn';
+  dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
   var faved=st.fav.indexOf(x.code)>=0;
   return '<div class="row" data-code="'+x.code+'">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
         +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
-      +((x.g2!=null && x.min!=null && (x.g2-x.min)>=12)
-        ? '<div class="mjt nn">⚠ 只有 '+x.gt+' 个组里的 <b>'+(x.lowGroup||'')+'</b> 组是 '+x.min+' 分，其余 '+x.g2+' 分起</div>' : '')
       +majLine(x.code)
       +'<div style="margin-top:5px">'+spark(trend(x.code))+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
-    +'<div class="rowright"><div class="sc">'+x.min+'</div>'
-      +'<div class="rk">'+(x.lowGroup?('最低组 '+x.lowGroup+' · '):'')+'排位 '+fmt(x.rank)+'</div>'
+    +'<div class="rowright"><div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
+      +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>'
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
 }

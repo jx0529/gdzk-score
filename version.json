@@ -1,13 +1,13 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "2.9",
-  "versionCode": 23,
+  "versionName": "3.0",
+  "versionCode": 24,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 119625,
+  "size": 123721,
   "updatedAt": "2026-12-15",
-  "note": "修「按专业选学校」列表校名被挤成竖排",
+  "note": "冲稳保改为按“最贴合你的专业组”判定，排位会自动换算成分数；低你 50 分以上的院校不再列出",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }

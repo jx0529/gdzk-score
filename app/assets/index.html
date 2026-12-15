@@ -419,6 +419,21 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .qrbox img{width:132px;height:132px;object-fit:contain;border:1px solid #e2e8f5;border-radius:10px;background:#fff;display:block;margin-bottom:5px}
 
 /* ---------- 免费版模糊 ---------- */
+.row.blurme{cursor:default}
+.row.blurme .rowmain,
+.row.blurme .rowright{
+  filter:blur(4px);
+  -webkit-filter:blur(4px);
+  opacity:.7;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.row.blurme .star{opacity:.25;pointer-events:none}
+.mrow.blurme{pointer-events:none}
+.mrow.blurme .nm,.mrow.blurme .sc,
+.row.blurme .rowmain .dft{filter:blur(4px);-webkit-filter:blur(4px);opacity:.7}
+.freetip{text-align:center;padding:7px 10px;font-size:11.5px;color:#5b6b85;background:#eef3fd;border:1px solid #dbe6fb;border-radius:9px;margin:8px 0 6px}
 .planline.blurme{pointer-events:none}
 .planline.blurme .idx,
 .planline.blurme .nm,
@@ -780,12 +795,17 @@ function resHTML(){
 }
 function sec(key,color,title,arr,tip){
   if(!arr.length) return '';
-  var LIM=(key==='bao'?16:30);
+  var pro=LIC.isPro(), freeLim=pro?0:3;
+  var LIM=pro?(key==='bao'?16:30):arr.length;
   var open=!!st.open[key];
   var show=open?arr:arr.slice(0,LIM);
   var h='<div class="sechead"><span class="dot" style="background:'+color+'"></span><h3>'+title+'</h3><span class="cnt">'+arr.length+' 所'+((dirActive()||st.major)?'（已确认 '+arr.filter(function(x){return x.ms==='ok';}).length+'）':'')+'</span></div>'
-    +show.map(function(x){return rowHTML(x);}).join('');
-  if(arr.length>LIM){
+    +show.map(function(x,i){
+      var pre='';
+      if(freeLim && i===freeLim) pre='<div class="freetip">🔒 下面 '+Math.max(0,arr.length-freeLim)+' 所已锁定，输入授权码全部解锁</div>';
+      return pre+rowHTML(x, freeLim&&i>=freeLim);
+    }).join('');
+  if(!(freeLim && arr.length>freeLim) && arr.length>LIM){
     h+='<button class="morebtn" data-more="'+key+'">'+(open?'收起':'展开全部 '+arr.length+' 所')+'</button>';
   }else if(tip){
     h+='<div class="muted" style="text-align:center;padding:6px 0 2px">'+tip+'</div>';
@@ -801,7 +821,7 @@ function majLine(code){
   var show=arr.slice(0,3).join('、')+(arr.length>3?' 等 '+arr.length+' 个':'');
   return '<div class="mjt">✔ '+esc(show)+'</div>';
 }
-function rowHTML(x){
+function rowHTML(x, bl){
   var dtxt, dcls;
   var d=(x.diff!=null? x.diff : ((x.bmin!=null?x.bmin:x.min)-(st.rank?scoreOfRank(st.year,st.rank):st.score)));
   d=Math.round(d);
@@ -809,7 +829,7 @@ function rowHTML(x){
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
   if((st.major||dirActive()) && x.noGrp && x.ms==='miss'){ dcls='none'; dtxt='该校该年无此大类'; }
   var faved=st.fav.indexOf(x.code)>=0;
-  return '<div class="row" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+  return '<div class="row'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
@@ -2089,8 +2109,9 @@ function openMajor(major){
   var h='<h3>'+esc(major)+'</h3><div class="muted">'+mcat+' · '+st.year+' 年开设该专业的专科院校 · 共 '+arr.length+' 所（按最低投档分从低到高）</div>'
    +(mcert?'<div class="muted" style="margin-top:8px"><span class="certtag">需对口证书</span> 该专业属'+mcat+'，报考一般要求 '+mcert+'，以当年专业目录中该专业组的证书要求为准。</div>':'');
   if(!arr.length) h+='<div class="note" style="margin-top:14px">当前已收录院校中暂无该专业，可在更多院校数据补充后查看。</div>';
-  arr.forEach(function(x){
-    h+='<div class="mrow" data-code="'+x.code+'">'
+  var proM=LIC.isPro(), flm=proM?0:3;
+  arr.forEach(function(x,i){
+    h+='<div class="mrow'+(flm&&i>=flm?' blurme':'')+'" data-code="'+x.code+'">'
       +'<span class="nm">'+esc(x.name)+' <span class="tag '+(x.t==='公办'?'g':'m')+'" style="font-size:10px;padding:1px 5px">'+esc(x.t)+'</span></span>'
       +'<span class="sc" style="color:#2f5cf6">'+x.min+'</span></div>';
   });
@@ -2212,6 +2233,9 @@ function bindView(){
 /* 委托点击 */
 app.addEventListener('click',function(e){
   var t=e.target;
+  /* 锁定条目：任何列表里的模糊行一律拦住，不能点进详情 */
+  var lock0=t.closest('.blurme');
+  if(lock0){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
   var qb=t.closest('[data-q]');
   if(qb){ st.score=parseInt(qb.dataset.q,10); render(); return; }
   var nb=t.closest('[data-n]');

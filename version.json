@@ -8,8 +8,8 @@
   "apk": "gdzk-score-latest.apk",
   "size": 144264,
   "updatedAt": "2026-12-15",
-  "note": "普通更新：购买页新增「订单号自动领码」，付款后粘贴订单号即可自动出码激活。",
+  "note": "必须更新：低于 v4.5 的版本已停止服务。这一版购买页支持「粘贴面包多订单号自动领码」，旧版没有入口，付款后无法自助领取。",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
   "force": false,
-  "forceBelow": 34
+  "forceBelow": 39
 }

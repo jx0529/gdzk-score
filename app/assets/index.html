@@ -212,9 +212,14 @@ td.l,th.l{text-align:left;padding-left:6px}
 .drn{font-size:12.5px;font-weight:700;color:#3c4a63}
 .drm{display:flex;align-items:center;gap:7px;margin-top:4px;flex-wrap:wrap}
 .dreq{font-size:10.5px;color:#93a0b5;line-height:1.5}
+.creq{display:block;color:#9aa5b7;font-weight:500;margin-top:2px;font-size:10.5px}
 .upbtn{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
 .upbtn svg{width:17px;height:17px}
-.upbtn i{position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#ff4d4f;border:2px solid #23489b;display:block}
+.upbtn i{position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:#ff4d4f;border:2px solid #23489b;display:none}
+.upbtn i.on{display:block}
+.upbtn.spinning svg{animation:spin 1s linear infinite}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.upbtn.done svg{transition:transform .5s}
 header{position:relative}
 .uvrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #eef1f7;font-size:13px}
 .uvrow:last-of-type{border-bottom:0}
@@ -1137,6 +1142,21 @@ function certPickHTML(){
    +'<button class="chip" data-certdone="1" style="margin-top:12px;width:100%;background:#1B3F8F;color:#fff;border-color:#1B3F8F;padding:12px">完成</button>';
   return h;
 }
+function ruleIdxOf(sch){
+  if(/深圳职业技术大学/.test(sch)) return 2;
+  if(/广东工商职业技术大学/.test(sch)) return 3;
+  if(/岭南师范|韩山师范/.test(sch)) return 1;
+  return 0;
+}
+/* 某校口径下我这张证的折算分；未选证书时返回手动填的 cert */
+function certScoreSchool(sch){
+  if(!(st.certs||[]).length) return st.cert||0;
+  return myBestCert(BKRULES[ruleIdxOf(sch)]).score||0;
+}
+function compOf(sch){
+  var cul=st.score||0;
+  return Math.round((cul*0.5+st.skill*1.8+certScoreSchool(sch))*10)/10;
+}
 function bkComps(majName, schoolName){
   var r=majCertRule(majName);
   if(!r) return [];
@@ -1222,8 +1242,11 @@ function bkRows(comp){
   pass.forEach(function(r){ if(!grp[r.s]){ grp[r.s]={t:r.t,items:[]}; order.push(r.s); } grp[r.s].items.push(r); });
   order.forEach(function(sn){
     var g=grp[sn];
-    h+='<div class="bkgrp"><div class="bkgrph"><b>'+esc(sn)+'</b><span class="tag '+(g.t==='公办'?'g':'m')+'">'+g.t+'</span><span class="bkgrpn">'+g.items.length+' 个专业</span></div>';
-    h+=g.items.map(function(r){ return bkRowHTML(r,comp,true); }).join('');
+    var cs=certScoreSchool(sn), cc=compOf(sn);
+    var meta = (st.certs||[]).length ? ('证书 '+cs+' 分 · 合成 '+cc) : (g.items.length+' 个专业');
+    h+='<div class="bkgrp"><div class="bkgrph"><b>'+esc(sn)+'</b><span class="tag '+(g.t==='公办'?'g':'m')+'">'+g.t+'</span>'
+      +'<span class="bkgrpn">'+meta+'</span></div>';
+    h+=g.items.map(function(r){ return bkRowHTML(r,cc,true); }).join('');
     h+='</div>';
   });
 
@@ -1263,7 +1286,7 @@ function bkRowHTML(r,comp,noName){
   var tags='';
   if((st.certs||[]).length){
     var hits=bkComps(r.m,r.s);
-    if(r.cm==='ok') tags='<div class="cmt ok">✔ 证书对口'+(hits.length?'：'+esc(hits.slice(0,2).join('、')):'')+'</div>';
+    if(r.cm==='ok') tags='<div class="cmt ok">✔ 证书对口'+(hits.length?'：'+esc(hits.slice(0,2).join('、')):'')+'<span class="creq">可接受：'+esc(certReqText(r.m))+'</span></div>';
     else if(r.cm==='maybe') tags='<div class="cmt mb">? 持省考试院证书，科目请自行核对</div>';
     else if(r.cm==='unknown') tags='<div class="cmt un">· 该校证书要求未收录，需查简章</div>';
   }
@@ -1461,6 +1484,7 @@ function newerEx(){ return UPD.latest && (parseInt(UPD.latest.versionCode,10)||0
 function checkUpdate(auto){
   if(!hasNative()){ UPD.checked=true; UPD.err='网页预览模式无法检测，装 App 后才能用'; updRender(); return; }
   UPD.busy=true; UPD.err=''; UPD.auto=!!auto; updRender();
+  var ub0=document.getElementById('upbtn'); if(ub0) ub0.classList.add('spinning');
   try{ Android.checkUpdate(); }catch(e){ UPD.busy=false; UPD.err='调用失败'; updRender(); }
 }
 window.__updateInfo=function(raw){
@@ -1470,7 +1494,7 @@ window.__updateInfo=function(raw){
     try{ UPD.latest=JSON.parse(raw); UPD.err=''; }catch(e){ UPD.err='返回内容解析失败'; UPD.latest=null; }
   }
   updRender();
-  var bd=document.getElementById('upbadge'); if(bd) bd.hidden=!newerEx();
+  var bd2=document.getElementById('upbadge'); if(bd2){ bd2.classList.toggle('on',!!newerEx()); bd2.hidden=false; }
   if(newerEx() && UPD.auto) notifyUpdate();
 };
 window.__dlStarted=function(){ UPD.dl=true; updRender(); };
@@ -1524,7 +1548,8 @@ function updCardHTML(){
 function updRender(){
   var box=document.getElementById('updbox');
   if(box){ var y=window.scrollY; box.parentNode.outerHTML=updCardHTML(); window.scrollTo(0,y); }
-  var bd=document.getElementById('upbadge'); if(bd) bd.hidden=!newerEx();
+  var bd=document.getElementById('upbadge'); if(bd){ bd.classList.toggle('on',!!newerEx()); bd.hidden=false; }
+  var ub=document.getElementById('upbtn'); if(ub) ub.classList.toggle('spinning',!!UPD.busy);
 }
 function viewAbout(){
   return updCardHTML()
@@ -1687,6 +1712,7 @@ function render(keepY){
   else h=viewAbout();
   app.innerHTML=h;
   document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===st.view); });
+  var bdn=document.getElementById('upbadge'); if(bdn) bdn.classList.toggle('on',!!newerEx());
   if(st.view==='zk') refreshRes();
   if(st.view==='major'){ var mq=document.getElementById('mqIn'); if(mq) mq.addEventListener('input',function(){ st.mq=this.value; render(); setTimeout(function(){ var e=document.getElementById('mqIn'); if(e){ e.focus(); e.setSelectionRange(e.value.length,e.value.length);} },0); }); }
   bindView();
@@ -1965,6 +1991,7 @@ if(upb) upb.onclick=function(){
 };
 
 render();
+updRender();
 setTimeout(function(){ if(!UPD.checked && !UPD.busy) checkUpdate(true); }, 1800);
 })();
 </script>

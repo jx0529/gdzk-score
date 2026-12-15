@@ -1,12 +1,12 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "2.2",
-  "versionCode": 15,
+  "versionName": "2.3",
+  "versionCode": 16,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 115529,
   "updatedAt": "2026-12-15",
-  "note": "新增版本更新：启动自动检测 + 右上角 ⟳ 手动检测，App 内直接下载安装；修复证书页出现 undefined"
+  "note": "修复右上角红点常亮（只在有更新时显示）、检测时图标旋转；本科按各校口径分别折算；数据核查并修正 2022 两处计划数错位"
 }

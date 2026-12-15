@@ -434,6 +434,10 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .mrow.blurme .nm,.mrow.blurme .sc,
 .row.blurme .rowmain .dft{filter:blur(4px);-webkit-filter:blur(4px);opacity:.7}
 .redeem{margin-top:16px;padding:12px 13px;background:#fffaf0;border:1px solid #f3e2c4;border-radius:12px}
+.srvbox{margin-top:10px;display:flex;align-items:center;gap:8px;background:#f7f8fa;border:1px solid #e8eaef;border-radius:10px;padding:8px 10px}
+.srvbox .srvk{font-size:12px;color:#8a8f99;flex:0 0 auto}
+.srvbox .licinput{flex:1 1 auto;margin:0;font-size:12px;padding:8px 10px}
+.srvbox .minibtn{flex:0 0 auto}
 .rdt{font-size:12px;color:#8a6b35;line-height:1.6}
 .rdrow{display:flex;gap:9px;align-items:center;margin-top:9px}
 .rdrow .licinput{margin-top:0;flex:1}
@@ -511,6 +515,7 @@ body.printing #printview{display:block;background:#fff;padding:14px}
            例：'http://47.100.12.34:8899'   （安卓 App 不需要备案域名）
    ============================================================ */
 var SERVER = '';
+try { var _sv0 = localStorage.getItem('gdzk_server'); if (_sv0) SERVER = _sv0; } catch (e) {}
 
 var PAY = {
   /* 每个套餐一个付款链接；用第三方发卡平台时，把该套餐的商品链接填进来 */
@@ -1969,8 +1974,8 @@ function orderSave(o){
 function redeemOrder(){
   var el=document.getElementById('ordIn');
   var v=el?(el.value||'').trim():'';
-  if(!v){ toastMsg('请先粘贴面包多订单号'); return; }
-  if(!/^[0-9a-f]{16,40}$/i.test(v)){ toastMsg('订单号格式不对，是一串英文数字'); return; }
+  if(!v){ toastMsg('请先粘贴订单号'); return; }
+  if(!/^[0-9a-f]{16,40}$/i.test(v)){ toastMsg('订单号格式不对，是一串字母数字'); return; }
   var done=orderStore();
   if(done[v] && done[v].code){
     applyRedeem(done[v].code, done[v].plan, true);
@@ -1978,6 +1983,21 @@ function redeemOrder(){
   }
   if(SERVER){
     toastMsg('正在核对订单…');
+    /* 先用原生 GET（WebView 里 XHR 跨域会被拦），失败再退回 XHR */
+    var rawG='';
+    try{
+      if(window.Android && Android.httpGet) rawG=Android.httpGet(SERVER.replace(/\/+$/,'')+'/api/redeem?deviceId='+encodeURIComponent(devId())+'&orderId='+encodeURIComponent(v));
+    }catch(e){ rawG=''; }
+    if(rawG){
+      var dg=null; try{ dg=JSON.parse(rawG); }catch(e){ dg=null; }
+      if(dg && dg.ok && dg.code){
+        var og=orderStore(); og[v]={code:dg.code,plan:dg.plan||'',ts:Date.now()}; orderSave(og);
+        applyRedeem(dg.code, dg.plan||'', false);
+        return;
+      }
+      toastMsg((dg&&dg.msg)||'领取失败，请把订单号发给卖家');
+      return;
+    }
     apiPost('/api/redeem',{ orderId:v, deviceId:devId() }, function(d){
       if(d && d.ok && d.code){
         var o2=orderStore(); o2[v]={code:d.code,plan:d.plan||'',ts:Date.now()}; orderSave(o2);
@@ -2102,9 +2122,10 @@ function openBuy(){
     h+='</div><div class="muted" style="text-align:center;font-size:11.5px;margin-top:6px">长按二维码可保存到相册，再扫码付款</div>';
   }
   h+='<div class="note" style="margin-top:12px;font-size:12.5px">联系方式：'+esc(PAY.contact)+'</div>';
-  h+='<div class="redeem"><div class="rdt">已经付过款了？粘贴面包多订单号，自动领取授权码</div>'
+  h+='<div class="redeem"><div class="rdt">已经付过款了？粘贴订单号，自动领取授权码</div>'
    +'<div class="rdrow"><input id="ordIn" class="licinput" placeholder="粘贴订单号（一串英文数字）" autocomplete="off" spellcheck="false" autocapitalize="none">'
-   +'<button class="licbtn" data-redeem="1" style="width:auto;padding:11px 18px;margin-top:0">领取</button></div></div>';
+   +'<button class="licbtn" data-redeem="1" style="width:auto;padding:11px 18px;margin-top:0">领取</button></div>'
+   +'<div class="srvbox"><span class="srvk">服务器</span><input id="srvIn" class="licinput" placeholder="留空=离线模式" value="'+esc(SERVER||'')+'" autocomplete="off" spellcheck="false" autocapitalize="none"><button class="minibtn" data-srvset="1">保存</button></div></div>';
   openSheet(h);
 }
 function doPay(ch){
@@ -2592,6 +2613,17 @@ sheet.addEventListener('click',function(e){
   var t=e.target;
   var cp1=t.closest('[data-copy]');
   if(cp1){ copyText(cp1.dataset.copy); return; }
+  var ssv=t.closest('[data-srvset]');
+  if(ssv){
+    var si=document.getElementById('srvIn');
+    var sv=si?(si.value||'').trim():'';
+    if(sv && !/^https?:\/\//i.test(sv)) sv='http://'+sv;
+    sv=sv.replace(/\/+$/,'');
+    SERVER=sv;
+    try{ localStorage.setItem('gdzk_server',sv); }catch(e){}
+    toastMsg(sv?('服务器已保存：'+sv):'已切回离线模式');
+    return;
+  }
   var rd1=t.closest('[data-redeem]');
   if(rd1){ redeemOrder(); return; }
   /* 授权相关：弹层里的按钮（清除确认 / 再想想 / 去输入授权码 / 激活） */

@@ -20,6 +20,9 @@ import android.os.Build;
 import android.os.Bundle;
 import java.util.UUID;
 import android.os.Environment;
+import android.content.ContentValues;
+import android.provider.MediaStore;
+import java.io.FileOutputStream;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
@@ -201,6 +204,33 @@ public class MainActivity extends Activity {
                         }
                     }
                 });
+            }
+
+            @JavascriptInterface
+            public void saveImage(final String url, final String cbId) {
+                new Thread(new Runnable() {
+                    @Override public void run() {
+                        String res = "err";
+                        try {
+                            Bitmap bm = null;
+                            if (url.startsWith("data:image")) {
+                                /* 前端已合成水印图，直接解码 base64 */
+                                int comma = url.indexOf(',');
+                                byte[] raw = Base64.decode(url.substring(comma + 1), Base64.DEFAULT);
+                                bm = BitmapFactory.decodeByteArray(raw, 0, raw.length);
+                            } else {
+                                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                                c.setConnectTimeout(15000); c.setReadTimeout(20000);
+                                c.setRequestProperty("User-Agent", "gdzk/1.0");
+                                java.io.InputStream in = c.getInputStream();
+                                bm = BitmapFactory.decodeStream(in);
+                                if (in != null) in.close();
+                            }
+                            if (bm != null && saveToGallery(bm)) res = "ok";
+                        } catch (Exception e) { }
+                        replySave(cbId, res);
+                    }
+                }).start();
             }
 
             @JavascriptInterface
@@ -681,6 +711,54 @@ public class MainActivity extends Activity {
             web = null;
         }
         super.onDestroy();
+    }
+
+
+    /* ---------- 保存图片到系统相册（校情照片用） ---------- */
+    private boolean saveToGallery(Bitmap bm) {
+        try {
+            String name = "gdzk_" + System.currentTimeMillis() + ".jpg";
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                ContentValues v = new ContentValues();
+                v.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/gdzk");
+                v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+                v.put(MediaStore.Images.Media.IS_PENDING, 1);
+                android.net.Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                if (uri == null) return false;
+                java.io.OutputStream os = getContentResolver().openOutputStream(uri);
+                bm.compress(Bitmap.CompressFormat.JPEG, 92, os);
+                if (os != null) os.close();
+                v.clear();
+                v.put(MediaStore.Images.Media.IS_PENDING, 0);
+                getContentResolver().update(uri, v, null, null);
+                return true;
+            }
+            java.io.File dir = new java.io.File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "gdzk");
+            if (!dir.exists()) dir.mkdirs();
+            java.io.File f = new java.io.File(dir, name);
+            FileOutputStream fo = new FileOutputStream(f);
+            bm.compress(Bitmap.CompressFormat.JPEG, 92, fo);
+            fo.close();
+            ContentValues v2 = new ContentValues();
+            v2.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+            v2.put(MediaStore.Images.Media.DATA, f.getAbsolutePath());
+            getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v2);
+            sendBroadcast(new Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE, android.net.Uri.fromFile(f)));
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
+    private void replySave(final String cbId, final String res) {
+        if (cbId == null || cbId.length() == 0) return;
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try {
+                    web.evaluateJavascript("window.__clbSaved&&window.__clbSaved("
+                        + org.json.JSONObject.quote(cbId) + "," + org.json.JSONObject.quote(res) + ")", null);
+                } catch (Exception e) { }
+            }
+        });
     }
 
     /* ---------- 选头像：相册取图 → 裁成 192 方图 → base64 回传前端 ---------- */

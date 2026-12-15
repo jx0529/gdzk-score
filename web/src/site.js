@@ -116,15 +116,16 @@
     + '.gzbtn[disabled]{opacity:.6;cursor:default}'
     + '.gzerr{min-height:18px;font-size:12.5px;color:#d93f3f;margin-top:10px;text-align:center}'
     + '.gzfoot{font-size:11px;color:#9aa4b5;text-align:center;margin-top:12px;line-height:1.7}'
-    + '#gzUser{position:fixed;right:54px;top:11px;z-index:45;background:#fff;border:1px solid #dde5f3;'
-    + 'border-radius:999px;padding:3px;font-size:11.5px;color:#1b3f8f;font-weight:700;display:none;align-items:center;gap:6px;'
-    + 'box-shadow:0 4px 14px rgba(20,40,90,.12);cursor:pointer;overflow:hidden}'
-    + '#gzUser img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}'
-    + '#gzUser span{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
+    + 'body.printing #gzUser,body.printing #gzDl,body.printing #expbar{display:none!important}'
+    + '#gzUser{position:fixed;right:12px;top:12px;z-index:46;width:34px;height:34px;padding:0;'
+    + 'border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.55);display:none;'
+    + 'align-items:center;justify-content:center;overflow:hidden;cursor:pointer;'
+    + 'box-shadow:0 3px 10px rgba(16,34,72,.16)}'
+    + '#gzUser img{width:34px;height:34px;object-fit:cover;display:block}'
+    + '#gzUser span{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
     + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}'
-    + '#gzUser.wide{padding:3px 12px 3px 3px}'
-    + '#gzUser em{font-style:normal;font-size:12.5px;color:#1b3f8f;padding-right:2px}'
-    + '.gzgreet{font-size:13px;color:#2a6ad6;font-weight:700;margin:2px 0 0;letter-spacing:.2px}'
+    + '#gzUser em{display:none!important}'
+    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px;letter-spacing:.1px}'
     + '#gzProf{position:fixed;inset:0;z-index:80;background:rgba(12,26,52,.42);display:flex;align-items:center;'
     + 'justify-content:center;padding:18px;backdrop-filter:blur(2px)}'
     + '.gzpbox{width:100%;max-width:340px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:18px 18px 16px;'
@@ -305,35 +306,37 @@
     }
     if (!isLogged()) {
       el.style.display = 'flex';
-      el.className = 'wide';
-      el.innerHTML = '<em>登录</em>';
+      el.className = '';
+      el.innerHTML = '<span>登</span>';
       el.onclick = function () { showMask(); };
       paintGreet();
       return;
     }
     var nm = String(u.name || '').replace(/[<>&]/g, '');
     el.style.display = 'flex';
-    el.className = 'wide';
+    el.className = '';
     el.title = nm;
-    var hello = nm ? (nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好') : '';
-    el.innerHTML = (hello ? '<em>' + escH(hello) + '</em>' : '')
-      + (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
+    el.innerHTML = (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
     el.onclick = openProfile;
     paintGreet();
   }
 
   /* 问候语：某某某同学，你好 */
   function paintGreet() {
+    var app = document.getElementById('app');
+    if (!app) return;
     var el = document.getElementById('gzGreet');
     if (!el) {
-      var h1 = document.querySelector('header h1');
-      if (!h1) return;
       el = document.createElement('div');
       el.id = 'gzGreet';
       el.className = 'gzgreet';
-      h1.parentNode.insertBefore(el, h1.nextSibling);
+      app.insertBefore(el, app.firstChild);
     }
-    el.style.display = 'none';
+    var u = getUser() || {};
+    var nm = String(u.name || '').replace(/[<>&]/g, '');
+    if (!isLogged() || !nm) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.textContent = nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好';
   }
 
   /* 头像压缩到 192×192 的 JPEG */
@@ -514,25 +517,35 @@
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
   function syncLic(tk) {
-    /* 本机已有授权：先把它绑到你账号上，换设备才能带过去 */
+    /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
     try {
-      var st = LIC.status();
-      if (st && st.active && st.code) {
-        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
-        return;
+      var st0 = LIC.status();
+      if (st0 && st0.active && st0.code) {
+        post('/api/activate', { code: LIC.norm(st0.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
       }
     } catch (e) {}
+    /* 以账号为准：账号名下只要有一张能用的卡，直接授权，不用再输卡密 */
     apiGet('/api/mylic?token=' + encodeURIComponent(tk))
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok || !d.list || !d.list.length) return;
-        for (var i = 0; i < d.list.length; i++) {
-          var res = null;
-          try { res = LIC.activate(d.list[i].code); } catch (e) { res = null; }
-          if (res && res.ok) {
-            try { if (W.refresh) W.refresh(); } catch (e) {}
-            return;
-          }
+        if (!d || !d.ok) return;
+        var list = d.list || [];
+        if (!list.length) return;
+        var already = false;
+        try { var s1 = LIC.status(); already = !!(s1 && s1.active); } catch (e) {}
+        var pick = d.best && d.best.code ? d.best.code : list[0].code;
+        if (already) {
+          /* 本机已经能用就不打扰，只补一次上报 */
+          return;
+        }
+        var res = null;
+        try { res = LIC.activate(pick); } catch (e) { res = null; }
+        if (!res || !res.ok) {
+          try { res = LIC.acctActivate ? LIC.acctActivate(pick) : null; } catch (e2) { res = null; }
+        }
+        if (res && res.ok) {
+          try { if (W.refresh) W.refresh(); else render(); } catch (e3) {}
+          try { if (W.toastMsg) W.toastMsg('已恢复你账号下的授权：' + pick.slice(-4)); } catch (e4) {}
         }
       })
       .catch(function () {});

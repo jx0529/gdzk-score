@@ -512,6 +512,35 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .ck{flex:0 0 62px;color:#8a94a8;font-size:12px;font-weight:600;padding-top:1px}
 .cv{flex:1;color:#28324a}
 .csrc{font-size:10.5px;color:#98a2b6;line-height:1.65;margin-top:8px;padding-top:8px;border-top:1px dashed #e6ebf4}
+.uvlog{margin-top:9px;padding-top:9px;border-top:1px dashed #cfd9ea;text-align:left}
+.uvlogt{font-size:11.5px;font-weight:800;color:#3157c8;margin-bottom:4px}
+.uvlogi{font-size:12px;color:#3c4a63;line-height:1.75}
+.uvdate{font-size:11px;color:#8a94a8;margin-top:6px;line-height:1.6}
+/* 照片查看器 */
+.cph{position:relative;cursor:pointer}
+.czoom{position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;background:rgba(16,26,48,.56);color:#fff;font-size:12px;line-height:22px;text-align:center;pointer-events:none}
+#clb{position:fixed;inset:0;z-index:99999;background:#0b0f18;display:flex;flex-direction:column;animation:clbIn .22s ease}
+@keyframes clbIn{from{opacity:0}to{opacity:1}}
+.clbbar{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff}
+.clbt{flex:1;font-size:12.5px;color:#c9d2e4;line-height:1.5}
+.clbx{width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:19px;line-height:1}
+.clbwrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 8px}
+.clbwrap img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.clbbot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 22px}
+.clbidx{color:#7f8aa3;font-size:12px}
+.clbbtn{padding:11px 22px;border:0;border-radius:11px;background:#2f5cf6;color:#fff;font-size:14px;font-weight:700}
+.clbbtn:active{opacity:.85}
+/* 方案页常驻导出条 */
+.expbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e6ebf5;backdrop-filter:blur(8px)}
+.expb{flex:1;padding:12px 0;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:700}
+.expb.pri{background:#1B3F8F;color:#fff;border-color:#1B3F8F}
+.expb:active{opacity:.86}
+/* 排名/列表迷你走势：画线动画 */
+polyline.spk{stroke-dasharray:1;stroke-dashoffset:1;animation:spkDraw 1.05s cubic-bezier(.4,.1,.2,1) .1s forwards}
+circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
+@keyframes spkDraw{to{stroke-dashoffset:0}}
+@keyframes spkDot{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){polyline.spk{animation:none;stroke-dashoffset:0}circle.spkd{animation:none;opacity:1}}
 </style>
 <script>
 /* ============================================================
@@ -632,15 +661,16 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
     + '.gzbtn[disabled]{opacity:.6;cursor:default}'
     + '.gzerr{min-height:18px;font-size:12.5px;color:#d93f3f;margin-top:10px;text-align:center}'
     + '.gzfoot{font-size:11px;color:#9aa4b5;text-align:center;margin-top:12px;line-height:1.7}'
-    + '#gzUser{position:fixed;right:54px;top:11px;z-index:45;background:#fff;border:1px solid #dde5f3;'
-    + 'border-radius:999px;padding:3px;font-size:11.5px;color:#1b3f8f;font-weight:700;display:none;align-items:center;gap:6px;'
-    + 'box-shadow:0 4px 14px rgba(20,40,90,.12);cursor:pointer;overflow:hidden}'
-    + '#gzUser img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}'
-    + '#gzUser span{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
+    + 'body.printing #gzUser,body.printing #gzDl,body.printing #expbar{display:none!important}'
+    + '#gzUser{position:fixed;right:12px;top:12px;z-index:46;width:34px;height:34px;padding:0;'
+    + 'border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.55);display:none;'
+    + 'align-items:center;justify-content:center;overflow:hidden;cursor:pointer;'
+    + 'box-shadow:0 3px 10px rgba(16,34,72,.16)}'
+    + '#gzUser img{width:34px;height:34px;object-fit:cover;display:block}'
+    + '#gzUser span{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
     + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}'
-    + '#gzUser.wide{padding:3px 12px 3px 3px}'
-    + '#gzUser em{font-style:normal;font-size:12.5px;color:#1b3f8f;padding-right:2px}'
-    + '.gzgreet{font-size:13px;color:#2a6ad6;font-weight:700;margin:2px 0 0;letter-spacing:.2px}'
+    + '#gzUser em{display:none!important}'
+    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px;letter-spacing:.1px}'
     + '#gzProf{position:fixed;inset:0;z-index:80;background:rgba(12,26,52,.42);display:flex;align-items:center;'
     + 'justify-content:center;padding:18px;backdrop-filter:blur(2px)}'
     + '.gzpbox{width:100%;max-width:340px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:18px 18px 16px;'
@@ -821,35 +851,37 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
     }
     if (!isLogged()) {
       el.style.display = 'flex';
-      el.className = 'wide';
-      el.innerHTML = '<em>登录</em>';
+      el.className = '';
+      el.innerHTML = '<span>登</span>';
       el.onclick = function () { showMask(); };
       paintGreet();
       return;
     }
     var nm = String(u.name || '').replace(/[<>&]/g, '');
     el.style.display = 'flex';
-    el.className = 'wide';
+    el.className = '';
     el.title = nm;
-    var hello = nm ? (nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好') : '';
-    el.innerHTML = (hello ? '<em>' + escH(hello) + '</em>' : '')
-      + (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
+    el.innerHTML = (u.avatar ? '<img src="' + u.avatar + '" alt="">' : '<span>' + escH(shortName(nm)) + '</span>');
     el.onclick = openProfile;
     paintGreet();
   }
 
   /* 问候语：某某某同学，你好 */
   function paintGreet() {
+    var app = document.getElementById('app');
+    if (!app) return;
     var el = document.getElementById('gzGreet');
     if (!el) {
-      var h1 = document.querySelector('header h1');
-      if (!h1) return;
       el = document.createElement('div');
       el.id = 'gzGreet';
       el.className = 'gzgreet';
-      h1.parentNode.insertBefore(el, h1.nextSibling);
+      app.insertBefore(el, app.firstChild);
     }
-    el.style.display = 'none';
+    var u = getUser() || {};
+    var nm = String(u.name || '').replace(/[<>&]/g, '');
+    if (!isLogged() || !nm) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.textContent = nm + (/(同学)$/.test(nm) ? '' : '同学') + '，你好';
   }
 
   /* 头像压缩到 192×192 的 JPEG */
@@ -1030,25 +1062,35 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
   function syncLic(tk) {
-    /* 本机已有授权：先把它绑到你账号上，换设备才能带过去 */
+    /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
     try {
-      var st = LIC.status();
-      if (st && st.active && st.code) {
-        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
-        return;
+      var st0 = LIC.status();
+      if (st0 && st0.active && st0.code) {
+        post('/api/activate', { code: LIC.norm(st0.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
       }
     } catch (e) {}
+    /* 以账号为准：账号名下只要有一张能用的卡，直接授权，不用再输卡密 */
     apiGet('/api/mylic?token=' + encodeURIComponent(tk))
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (!d || !d.ok || !d.list || !d.list.length) return;
-        for (var i = 0; i < d.list.length; i++) {
-          var res = null;
-          try { res = LIC.activate(d.list[i].code); } catch (e) { res = null; }
-          if (res && res.ok) {
-            try { if (W.refresh) W.refresh(); } catch (e) {}
-            return;
-          }
+        if (!d || !d.ok) return;
+        var list = d.list || [];
+        if (!list.length) return;
+        var already = false;
+        try { var s1 = LIC.status(); already = !!(s1 && s1.active); } catch (e) {}
+        var pick = d.best && d.best.code ? d.best.code : list[0].code;
+        if (already) {
+          /* 本机已经能用就不打扰，只补一次上报 */
+          return;
+        }
+        var res = null;
+        try { res = LIC.activate(pick); } catch (e) { res = null; }
+        if (!res || !res.ok) {
+          try { res = LIC.acctActivate ? LIC.acctActivate(pick) : null; } catch (e2) { res = null; }
+        }
+        if (res && res.ok) {
+          try { if (W.refresh) W.refresh(); else render(); } catch (e3) {}
+          try { if (W.toastMsg) W.toastMsg('已恢复你账号下的授权：' + pick.slice(-4)); } catch (e4) {}
         }
       })
       .catch(function () {});
@@ -1195,7 +1237,9 @@ window.CAMPUS = {
   '12743': {
     bg: '12743_lib.jpg',
     photos: [
-      { u: '12743_dorm.jpg', t: '北校区六人间（上床下桌 + 上下床）' },
+      { u: '12743_dorm.jpg', t: '北校区六人间（上床下桌 + 上下床）' }
+    ],
+    env: [
       { u: '12743_lib.jpg', t: '北校区图文信息楼' },
       { u: '12743_train.jpg', t: '数控实训楼' },
       { u: '12743_elec.jpg', t: '电子实训楼' }
@@ -1238,7 +1282,136 @@ window.CAMPUS = {
     grade: 'B',
     src: ['深圳职业技术大学未来技术学院官网「宿舍」页', '深圳职业技术大学答考生问（掌上高考）', '大学生必备网 · 宿舍条件']
   }
+  ,
+  '12957': {
+    bg: '12957_dorm.jpg',
+    photos: [
+      { u: '12957_dorm.jpg', t: '四人间上床下桌 · 独立书桌衣柜' }
+    ],
+    dorm: '统一四人间、上床下桌，每人独立书桌和衣柜；独立卫浴 + 阳台（阳台带大镜子、两个洗手台）。每栋楼 3 台电梯（2 台单双层 + 1 台消防），每层 1–2 台公用洗衣机，全校被学生叫「养老院」。',
+    tags: ['四人间', '上床下桌', '空调', '风扇', '独立卫浴', '电梯', '饮水机'],
+    power: '宿舍内不得使用大功率电器（电磁炉、电吹风等一律不许）。电费 0.71 元/度，新生开学第一周免费，之后自己充值缴纳。',
+    free: '电费 0.71 元/度自缴（首周免费）；热水 2 元/立方。',
+    net: '',
+    gate: '',
+    grade: 'B',
+    src: ['深圳信息职业技术大学教育收费公示栏', '深圳本地宝 · 食宿条件', '在校生宿舍实拍整理']
+  },
 
+  '12046': {
+    bg: '12046_dorm.jpg',
+    photos: [
+      { u: '12046_dorm.jpg', t: '四人间 · 上床下桌 + 一体式书桌衣柜' },
+      { u: '12046_dorm2.jpg', t: '宿舍内部与阳台' }
+    ],
+    dorm: '东区 + 西区共 3000 余间，4 人间或 6 人间，全部上床下桌，床、电脑桌、书架、衣柜、储物柜一体式；独立阳台、独立卫生间和浴室，空调 + 两台吊扇 + 饮水机，每个桌位都有有线网口，宿舍区无线覆盖。',
+    tags: ['4/6人间', '上床下桌', '空调', '独立卫浴', '有线网口', '洗衣机'],
+    power: '学校宿舍禁用大功率电器；协同培养的入学须知里写明不许用电炉、电热杯、热得快、电热褥、取暖器、电热锅等电热器具，以及功率大于 500W 的其他电器。校内未单独公布宿舍功率上限。',
+    free: '',
+    net: '电信 4M 约 300 元/年、8M 约 350 元/年；联通 10M 约 350 元/年（旧价，以现场办理为准）。',
+    gate: '周日—周四 23:00 熄灯并禁止出入，周五—周六 24:00。',
+    grade: 'B',
+    src: ['广州番禺职业技术学院官微《宿舍曝光》', '广州职业技术大学招生章程', '广技师—番职协同培养新生入学须知']
+  },
+
+  '10833': {
+    bg: '10833_dorm.jpg',
+    photos: [
+      { u: '10833_dorm.jpg', t: '南海校区四人间 · 上床下桌 + 蓝色衣柜' },
+      { u: '10833_dorm2.jpg', t: '南海校区宿舍走道与书桌区' }
+    ],
+    dorm: '南海校区 40 栋学生宿舍，多为 4 人间，也有 6 人间，按专业班级分配；独立卫生间，部分宿舍有空调，热水部分楼栋限时供应、部分全天。广州新港、琶洲校区另有宿舍。',
+    tags: ['4人间', '6人间', '独立卫浴', '空调（部分）', '热水（部分限时）'],
+    power: '宿舍不准存放或使用电炉、电热棒、煤油炉、酒精炉，以及功率 300W 及以上的电器（电吹风、饮水机除外）。抽查发现按学生手册处理：第一次扣德育测评分 2 分并通报批评，第二次扣 5 分并警告处分。',
+    free: '每月抄表一次，超用电费按月从校园一卡通扣；本学期不交清超用电费，下学期不予注册。',
+    net: '',
+    gate: '',
+    grade: 'A',
+    src: ['广东轻工职业技术学院学生工作部《学生宿舍管理规定（修订）》', '学生工作部《关于宿舍内禁止使用违规大功率电器的通知》', '学校水电管理暂行规定']
+  },
+
+  '10831': {
+    bg: '10831_dorm.jpg',
+    photos: [
+      { u: '10831_dorm.jpg', t: '公寓式宿舍 · 两房一厅 + 上下床 + 书桌' }
+    ],
+    dorm: '1–26 栋是公寓式（两房或三房一厅，8 / 12 / 16 人间，无电梯），27–30 栋是新宿舍带电梯。每个房间一台空调 + 2 台壁扇，每人独立书台和衣柜，配 2 个卫生间、2 个冲凉房、1 个厅、1 个阳台。',
+    tags: ['8/12人间', '两房一厅', '空调', '独立卫浴', '部分电梯'],
+    power: '只允许使用功率 500W 以下的电脑、电吹风、鸿运扇、手机充电器；禁止电冰箱、电炉、电热棒、电饭煲、电煮煲。发现一律收缴，初犯通报批评、再犯警告以上处分；因违规用电引起跳闸或火灾要负经济和法律责任。',
+    free: '电费先付后用（圈存机或微信小程序充值）；热水 25 元/立方；冷水超标按供水公司价；拖欠不交暂停水电。',
+    net: '24:00 断网（周五、周六除外），次日 8:00 恢复。',
+    gate: '公寓门禁 06:00–23:00，23:00 后需刷校园卡登记，晚归影响奖学金评比。',
+    grade: 'A',
+    src: ['顺德职业技术学院后勤管理处《学生公寓管理条例》第四十七、四十九条', '后勤管理处《迎新季 · 后勤服务指南》', '招生信息网《答考生问》']
+  }
+  ,
+
+  '12960': {
+    bg: '12960_dorm.jpg',
+    photos: [
+      { u: '12960_dorm.jpg', t: '男生八人间 · 上下床 + 空调 + 吊扇' },
+      { u: '12960_dorm2.jpg', t: '宿舍床位与内务柜' }
+    ],
+    env: [],
+    dorm: '6–8 人间（男生常见 8 人，左右各四人，上下床），一间卫生间 + 一间洗浴间分开，有阳台、饮水机、风扇、空调。宿舍按报到先后随机分配。实行警务化管理，统一着装，每天查内务（叠「豆腐块」被子）。',
+    tags: ['6–8人间', '上下床', '空调', '独卫独浴', '阳台', '警务化管理'],
+    power: '宿舍最大承载约 800W，超过会跳闸断电，不能煮饭；周日至周四 22:30 后男寝强制断照明电（其他电不断），女生宿舍略不同。热水一般 16:30–22:30 供应。多个学生反馈水电基本不额外收费，但这不是校方公开文件。',
+    free: '学生反馈水电基本全免（非官方文件，以当年通知为准）。',
+    net: '',
+    gate: '封闭式管理：周一至周五下午前没有请假条不许出校；熄灯周日—周四 22:30、周五周六 23:00，晚点名。',
+    grade: 'C',
+    src: ['广东司法警官职业学院 2026 年招生简章（警务化管理）', '在校生反馈（800W、22:30 断电、热水时段）', '掌上高考 · 宿舍条件']
+  },
+
+  '13943': {
+    bg: '13943_dorm.jpg',
+    photos: [
+      { u: '13943_dorm.jpg', t: '科教城校区六人间 · 组合床书桌柜 + 空调' }
+    ],
+    env: [],
+    dorm: '科教城校区 1–7 号楼是二级公寓（6 人间，950 元/学年），9 号楼一级公寓（4 人间，1400 元/学年）；都有独立卫生间、阳台、晾衣架、行李架、组合式床书桌柜、吸顶风扇、排气扇、热水和空调。花都校区为公寓式组合家具，其他校区上下铺。宿舍一楼有投币洗衣机。',
+    tags: ['4人间（9号楼）', '6人间', '空调', '独卫', '阳台', '热水'],
+    power: '学校后勤明令禁止私拉乱接电线，禁用热得快、电热毯、电水壶、电磁炉、电熨斗、电冰箱、电饭锅等大功率电器。',
+    free: '广州市发改委批复：住宿费已含每生每月 4–5 m³ 水、8–10 kWh 电；9 号楼另免费提供每月不低于 1.6 m³ 热水。超额自付。',
+    net: '',
+    gate: '各楼设值班室 24 小时值守，宿管登记大件物品出入。',
+    grade: 'A',
+    src: ['广州市发展和改革委员会《关于广州铁路职业技术学院学生宿舍住宿费标准的批复》（2022）', '广州铁路职业技术学院后勤管理处《学生公寓安全管理制度》', '学校 2024 年招生章程']
+  }
+  ,
+
+  '12572': {
+    bg: '12572_dorm.jpg',
+    photos: [
+      { u: '12572_dorm.jpg', t: '珠海校区四人间 · 上床下桌 + 木色书桌柜' },
+      { u: '12572_dorm2.jpg', t: '珠海校区四人间 · 上下床 + 小客厅格局' }
+    ],
+    env: [],
+    dorm: '珠海校区以四人间为主，1–22 栋多为「上下床 + 小客厅」，15 栋及 23–34 栋是上床下桌一体式；全部宿舍有独立卫生间、阳台、热水器、空调、风扇、饮水机、衣柜，每栋一楼有扫码洗衣机和烘干机（四五期还有分层洗衣房），29–34 栋有电梯。广州校区统一 6 人间、上床下桌、无客厅。',
+    tags: ['四人间', '上床下桌/上下床', '空调', '独卫', '阳台', '扫码洗衣机'],
+    power: '校方没有公开宿舍功率上限。学生反馈普遍是 24 小时不断电不断网，空调可以一直开（非校方文件）。',
+    free: '热水按次刷校园卡计费，每月有免费热水额度，超出自己付；热水供应 12:00–13:30、16:00–19:00、21:00–23:30。',
+    net: '学生反馈不断网（非官方）。',
+    gate: '',
+    grade: 'B',
+    src: ['广东科学技术职业学院招生信息（宿舍与住宿费 1500 / 1330–1430 元）', '广东高职高考信息网 · 广科院报考指南（空调/电梯/热水时段）', '在校生反馈（不断电不断网）']
+  },
+
+  '14263': {
+    bg: '14263_env.jpg',
+    photos: [],
+    env: [
+      { u: '14263_env.jpg', t: '学生宿舍楼外景' }
+    ],
+    dorm: '4 人间或 6 人间（6 人间 1100 元/学年、4 人间 1400 元/学年）。每间配一台空调 + 风扇、独立卫生间和独立浴室、阳台，床位 90×190cm；6 人间是一边两个上下床、一边上床下桌。每栋楼有公用洗衣机，禁止私自装洗衣机。',
+    tags: ['4/6人间', '上床下桌', '空调', '独卫独浴', '阳台', '公用洗衣机'],
+    power: '宿舍限电，功率超过 1000W 就算违规电器，发现一律没收并通报批评。',
+    free: '每人每月送 8 度电（6 人间共 48 度），超额 0.64 元/度自己在圈存机充值；每月还有 4 m³ 水补贴（1.6 m³ 热水 + 2.4 m³ 冷水）。',
+    net: '周日至周四 24:00 断网，周五周六不断网。',
+    gate: '门禁与熄灯：周日至周四 23:00，周五周六及节假日 23:30；晚归要登记，不归按违纪处理。',
+    grade: 'B',
+    src: ['东莞职业技术学院《学生就寝考勤制度及晚归、晚出违纪处分管理办法》', '东莞职业技术学院招生宣传指南（4/6 人间与住宿费）', '在校生整理的用电、水补贴、断网细则']
+  }
 };
 
 </script>
@@ -1390,6 +1563,15 @@ window.CAMPUS = {
     reportUse(n);
     return { ok: true, forever: true };
   }
+  /* 账号直通：服务端已确认这个账号有可用授权，直接放行，不再校验本地卡清单 */
+  function acctActivate(code) {
+    var n = norm(code);
+    if (n.length !== 20) return { ok: false, reason: '卡号异常' };
+    var h = sha256hex(n);
+    if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废' };
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'acct' }));
+    return { ok: true, forever: true };
+  }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
 
   function tg() { var n = parseInt(_get(TRIAL_KEY), 10); return isNaN(n) || n < 0 ? 0 : n; }
@@ -1402,7 +1584,7 @@ window.CAMPUS = {
     TRIAL_MAX: TRIAL_MAX,
     isPro: isPro, canFull: function () { return isPro() || trialLeft() > 0; },
     trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd,
-    activate: activate, status: status, clear: clear,
+    activate: activate, acctActivate: acctActivate, status: status, clear: clear,
     norm: norm, sha256hex: sha256hex,
     loadRemote: loadRemote, checkRevoked: checkRevoked, cardMeta: cardMeta,
     parse: function (code) { return activate(code); },
@@ -1415,7 +1597,7 @@ window.CAMPUS = {
 (function(){
 "use strict";
 var Y=['2026','2025','2024','2023','2022'];
-var S=DATA.schools, ZK=DATA.zk, BK=DATA.bk, P=DATA.prov;
+var S=DATA.schools, ZK=DATA.zk, BK=DATA.bk, P=DATA.prov; window.S=S;
 var MT=DATA.meta||{}, MJ=DATA.maj||{};
 var st={view:'zk',year:'2026',score:null,rank:null,skill:80,cert:40,nature:'全部',q:'',fav:[],deploy:false,open:{},mq:'',catOpen:{},major:null,dir:null,dirs:[],onlyKnown:false,cities:[],dirOpen:false,cityOpen:false,certs:[],certRule:0,certOnly:false,certDrop:false};
 
@@ -1525,9 +1707,9 @@ function spark(vals,w,h,color){
     pts.push(x.toFixed(1)+','+y.toFixed(1));
   });
   var last=pts[pts.length-1].split(',');
-  var out='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block">'
-    +'<polyline fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
-    +'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
+  var out='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" style="display:block;overflow:visible">'
+    +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
+    +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
   SPC[ck]=out; return out;
 }
 
@@ -1912,6 +2094,8 @@ function openPlan(){
       +'<button class="chip ghost" data-city="" data-jumpback="1">不限城市</button></div>';
   }
   h+=planRowsHTML(Dshow,'screen', full?0:3);
+  h+='<div class="expbar"><button class="expb pri" data-export="1">导出 PDF</button>'
+    +'<button class="expb" data-exportimg="1">存成长图</button></div>';
   if(!full){
     h+='<div class="liclock">'
      +'<div class="lict">前 3 条免费，后面 '+Math.max(0,D.pick.length-3)+' 条已模糊</div>'
@@ -1976,15 +2160,159 @@ function exportPlan(){
     if(window.Android && window.Android.printPage){
       window.Android.printPage(title);
     }else{
-      // 非安卓环境（预览模式）：保留打印视图，可用浏览器打印
-      var tip=document.createElement('div');
-      tip.id='pvtip';
-      tip.style.cssText='position:fixed;right:12px;bottom:16px;z-index:99;background:#1B3F8F;color:#fff;padding:9px 13px;border-radius:20px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.2)';
-      tip.textContent='预览模式 · 点此退出';
-      tip.onclick=window.__printDone;
-      document.body.appendChild(tip);
+      // 网页版：前端直接生成 PDF 文件并下载
+      webExportPdf(title);
     }
   }catch(e){}
+}
+
+/* ---------- 水印 / 长图 ---------- */
+function _wm(cv){
+  try{
+    var g=cv.getContext('2d');
+    var fs=Math.max(24,Math.round(cv.width*0.055));
+    g.save();
+    g.globalAlpha=0.075;
+    g.fillStyle='#1B3F8F';
+    g.font='bold '+fs+'px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.textAlign='center'; g.textBaseline='middle';
+    var stepX=fs*6.4, stepY=fs*4.8, R=Math.max(cv.width,cv.height);
+    g.translate(cv.width/2,cv.height/2);
+    g.rotate(-Math.PI/7.5);
+    for(var y=-R;y<R;y+=stepY){
+      for(var x=-R;x<R;x+=stepX){ g.fillText('广东报考指引',x,y); }
+    }
+    g.restore();
+  }catch(e){}
+}
+function _wmFoot(cv){
+  try{
+    var g=cv.getContext('2d');
+    var h=Math.round(cv.width*0.06);
+    var nc=document.createElement('canvas');
+    nc.width=cv.width; nc.height=cv.height+h;
+    var ng=nc.getContext('2d');
+    ng.fillStyle='#fff'; ng.fillRect(0,0,nc.width,nc.height);
+    ng.drawImage(cv,0,0);
+    ng.fillStyle='#eef2fa'; ng.fillRect(0,cv.height,nc.width,1);
+    ng.fillStyle='#8a94a8';
+    ng.font=Math.round(cv.width*0.026)+'px "PingFang SC","Microsoft YaHei",sans-serif';
+    ng.textAlign='center';
+    ng.fillText('仅供参考 · 实际以当年《广东省普通高校春季高考统一招生专业目录》及院校公布为准',nc.width/2,cv.height+h*0.62,nc.width*0.94);
+    return nc;
+  }catch(e){ return cv; }
+}
+function exportPlanImg(){
+  var D=planData(); if(!D) return;
+  if(!LIC.isPro()){
+    openSheet('<h3>存成长图</h3><div class="note" style="margin-top:10px;line-height:1.8">导出需要授权码。<br><br>'
+      +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
+    return;
+  }
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  _pdfTip('正在生成长图…',true);
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
+  ensurePdfLibs().then(function(){
+    return html2canvas(el.querySelector('.pdoc'),{scale:1.5,backgroundColor:'#ffffff',logging:false});
+  }).then(function(cv){
+    _wm(cv);
+    var out=_wmFoot(cv);
+    var b64=out.toDataURL('image/jpeg',0.9);
+    _pdfTip('长图已生成');
+    window.__printDone();
+    try{
+      if(window.Android && window.Android.saveImage){
+        window.__clbSaved=function(id,res){ _pdfTip(res==='ok'?'已保存到相册':'保存失败，可试导出 PDF'); };
+        window.Android.saveImage(b64,'plan');
+        return;
+      }
+    }catch(e){}
+    try{
+      var a=document.createElement('a'); a.href=b64; a.download=title+'.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }catch(e2){ _pdfTip('生成失败，可试导出 PDF'); }
+  }).catch(function(){
+    window.__printDone(); _pdfTip('长图生成失败，改用导出 PDF');
+  });
+}
+
+/* ---------- 网页端导出 PDF（浏览器内直接生成文件） ---------- */
+function _ldjs(src){
+  return new Promise(function(res,rej){
+    var s=document.createElement('script'); s.src=src; s.async=true;
+    s.onload=function(){res();}; s.onerror=function(){rej(new Error('脚本加载失败'));};
+    document.head.appendChild(s);
+  });
+}
+var _pdfLibs=null;
+function ensurePdfLibs(){
+  if(window.html2canvas && window.jspdf) return Promise.resolve();
+  if(_pdfLibs) return _pdfLibs;
+  _pdfLibs=_ldjs('https://xinyu828.asia/lib/html2canvas.min.js')
+    .then(function(){ return _ldjs('https://xinyu828.asia/lib/jspdf.umd.min.js'); })
+    .catch(function(e){ _pdfLibs=null; throw e; });
+  return _pdfLibs;
+}
+function _pdfTip(txt,keep){
+  var t=document.getElementById('pdftip');
+  if(!t){
+    t=document.createElement('div'); t.id='pdftip';
+    t.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:rgba(24,34,56,.94);color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.24);max-width:86%;text-align:center';
+    document.body.appendChild(t);
+  }
+  t.textContent=txt;
+  if(!keep){ clearTimeout(_pdfTip._t); _pdfTip._t=setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },2800); }
+}
+window.webExportPdf=webExportPdf;
+function webExportPdf(title){
+  var el=document.querySelector('#printview .pdoc');
+  if(!el){ window.__printDone(); return; }
+  _pdfTip('正在生成 PDF…',true);
+  ensurePdfLibs().then(function(){
+    return html2canvas(el,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  }).then(function(canvas){
+    _wm(canvas);
+    var JsPDF=window.jspdf.jsPDF;
+    var pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    var PW=210,PH=297,M=10,CW=PW-M*2,CH=PH-M*2;
+    var mmPerPx=CW/canvas.width;
+    var pagePx=Math.floor(CH/mmPerPx);
+    var ratio=canvas.height/(el.offsetHeight||canvas.height);
+    var bounds=[], nodes=el.querySelectorAll('tr.prow,tr.pgap,tr.pth,.pnote,.pfoot');
+    for(var i=0;i<nodes.length;i++) bounds.push(Math.round((nodes[i].offsetTop+nodes[i].offsetHeight)*ratio));
+    bounds.sort(function(a,b){return a-b;});
+    function snap(target,minY){
+      var best=0;
+      for(var i=0;i<bounds.length;i++){
+        var b=bounds[i];
+        if(b>target) break;
+        if(b>minY+pagePx*0.55) best=b;
+      }
+      return best||target;
+    }
+    var y=0,first=true,guard=0;
+    while(y<canvas.height-2 && guard++<40){
+      var end=Math.min(y+pagePx,canvas.height);
+      if(end<canvas.height) end=snap(end,y);
+      var hh=end-y;
+      var cv=document.createElement('canvas');
+      cv.width=canvas.width; cv.height=hh;
+      cv.getContext('2d').drawImage(canvas,0,y,canvas.width,hh,0,0,canvas.width,hh);
+      if(!first) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',M,M,CW,hh*mmPerPx,undefined,'FAST');
+      first=false; y=end;
+    }
+    var n=pdf.getNumberOfPages();
+    for(var p=1;p<=n;p++){ pdf.setPage(p); pdf.setFontSize(8); pdf.setTextColor(150); pdf.text(p+' / '+n,PW/2,PH-4,{align:'center'}); }
+    pdf.save(title+'.pdf');
+    _pdfTip('已生成 PDF（'+n+' 页），请在下载里查看');
+    window.__printDone();
+  }).catch(function(e){
+    window.__printDone();
+    _pdfTip('PDF 生成失败，可用浏览器「打印 → 另存为 PDF」');
+  });
 }
 window.__printDone=function(){
   document.body.classList.remove('printing');
@@ -2614,10 +2942,18 @@ function updCardHTML(){
   }else if(UPD.err){
     h+='<div class="uvstat err">'+esc(UPD.err)+'</div>';
   }else if(newerEx()){
-    h+='<div class="uvstat new"><b>发现新版本 v'+esc(latest.versionName||'')+'</b>'
-     +(mustForce()?'<span class="ftag">必须更新</span>':'<span class="ftag soft">可选更新</span>')
-     +'<br>'+esc(latest.note||'')+((latest.size||0)>0?'<br>体积 '+Math.round(latest.size/1024)+' KB':'')
-     +'，覆盖安装即可，已填的分数和收藏都会保留。</div>';
+    var cl=(latest.changelog&&latest.changelog.length)?latest.changelog:[];
+    h+='<div class="uvstat new"><b>已发布 v'+esc(latest.versionName||'')+'</b>'
+     +(mustForce()?'<span class="ftag">必须更新</span>':'<span class="ftag soft">可选更新</span>');
+    if(cl.length){
+      h+='<div class="uvlog"><div class="uvlogt">这次更新了什么</div>'
+        +cl.map(function(x){ return '<div class="uvlogi">· '+esc(x)+'</div>'; }).join('')+'</div>';
+    }else if(latest.note){
+      h+='<br>'+esc(latest.note);
+    }
+    h+=(latest.updatedAt?'<div class="uvdate">发布：'+esc(latest.updatedAt)+'</div>':'')
+     +((latest.size||0)>0?'<div class="uvdate">体积 '+Math.round(latest.size/1024)+' KB，覆盖安装即可，已填的分数和收藏都会保留。</div>':'');
+    h+='</div>';
   }else if(UPD.checked){
     h+='<div class="uvstat new">'+(latest&&curCode()>(parseInt(latest.versionCode,10)||0)?'服务器上还是旧包（CDN 缓存），你装的这版已比它新，不用更新。':'已是最新版本，不用更新。')+'</div>';
   }else{
@@ -3077,7 +3413,7 @@ function webEntryOpen(u){
 
 /* 网页版：提供安卓安装包下载，并说明苹果不支持 */
 function dlCardHTML(){
-  var url='https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk';
+  var url='https://aka.doubaocdn.com/s/UkhjibXIy2';
   return '<div class="card"><h2>下载安卓版 App</h2>'
     +'<a href="'+url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;'
     +'background:linear-gradient(135deg,#2f5cf6,#4a7cff);color:#fff;padding:13px 0;border-radius:12px;'
@@ -3153,14 +3489,128 @@ function campusBanner(code){
   return '<div class="cbanner"><img src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
     +'<div class="cbshade"></div></div>';
 }
-function campusHTML(code){
-  var c=campusOf(code); if(!c) return '';
-  var h='<div class="card campuscard"><h2>校情档案 <span class="cgrade '+(c.grade==='A'?'ga':(c.grade==='B'?'gb':'gc'))+'">'+(c.grade==='A'?'学校官方':(c.grade==='B'?'校方公开':'仅供参考'))+'</span></h2>';
-  if(c.photos&&c.photos.length){
-    h+='<div class="cstrip">'+c.photos.map(function(p,i){
-      return '<figure class="cph" data-cph="'+i+'"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy"><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
-    }).join('')+'</div>';
+/* ---------- 照片查看器：点开可放大、左右滑、保存到相册 ---------- */
+function clbList(code){
+  var c=campusOf(code); if(!c) return [];
+  var arr=[];
+  (c.photos||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  (c.env||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  return arr;
+}
+function clbOpen(code, idx){
+  var arr=clbList(code); if(!arr.length) return;
+  var old=document.getElementById('clb'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var d=document.createElement('div'); d.id='clb';
+  d.innerHTML='<div class="clbbar"><div class="clbt" id="clbtxt"></div>'
+    +'<button class="clbx" onclick="clbClose()">×</button></div>'
+    +'<div class="clbwrap" id="clbwrap"><img id="clbimg" alt="" src=""></div>'
+    +'<div class="clbbot"><span class="clbidx" id="clbidx"></span>'
+    +'<button class="clbbtn" onclick="clbSave()">保存图片</button></div>';
+  d.setAttribute('data-code',code);
+  try{ var sc0=(window.S||{})[code]; if(sc0) d.setAttribute('data-name',sc0.n); }catch(e0){}
+  document.body.appendChild(d);
+  var i=Math.max(0,Math.min(idx||0,arr.length-1));
+  function paint(){
+    document.getElementById('clbimg').src=(window.IMGBASE||'')+arr[i].u;
+    document.getElementById('clbtxt').textContent=arr[i].t||'';
+    document.getElementById('clbidx').textContent=(i+1)+' / '+arr.length;
+    d.setAttribute('data-idx',String(i));
   }
+  d.__arr=arr; d.__paint=paint; paint();
+  var wrap=document.getElementById('clbwrap'), sx=0, sy=0;
+  wrap.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  wrap.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)){ i=(i+(dx<0?1:-1)+arr.length)%arr.length; paint(); }
+  },{passive:true});
+  wrap.addEventListener('click',function(e){ if(e.target && e.target.id==='clbimg') clbClose(); });
+}
+function clbClose(){
+  var d=document.getElementById('clb'); if(d&&d.parentNode) d.parentNode.removeChild(d);
+}
+/* 底部水印：学校信息 + 网页二维码 */
+function clbCompose(url, title, sub, cb){
+  var img=new Image();
+  try{ img.crossOrigin='anonymous'; }catch(e){}
+  img.onload=function(){
+    try{
+      var W=img.naturalWidth||760, H=img.naturalHeight||500;
+      var bar=Math.round(Math.min(W*0.13, W*(120/760)));
+      var cv=document.createElement('canvas'); cv.width=W; cv.height=H+bar;
+      var g=cv.getContext('2d');
+      g.fillStyle='#ffffff'; g.fillRect(0,0,W,H+bar);
+      g.drawImage(img,0,0,W,H);
+      g.fillStyle='#eef2fa'; g.fillRect(0,H,W,1);
+      var q=Math.round(bar*0.66), qx=W-q-Math.round(W*0.035), qy=H+Math.round((bar-q)/2)-Math.round(bar*0.06);
+      var tx=Math.round(W*0.04);
+      g.textAlign='left';
+      g.fillStyle='#1B3F8F'; g.font='bold '+Math.round(W*0.047)+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(title||'', tx, H+bar*0.46, qx-tx-W*0.02);
+      g.fillStyle='#7c879e'; g.font=Math.round(W*0.031)+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      g.fillText(sub||'', tx, H+bar*0.76, qx-tx-W*0.02);
+      g.fillStyle='#aab3c6'; g.font=Math.round(W*0.024)+'px -apple-system,sans-serif';
+      g.fillText('广东3+证书 分数线定位', tx, H+bar*0.94, qx-tx-W*0.02);
+      var qr=new Image();
+      qr.onload=function(){
+        try{ g.drawImage(qr,qx,qy,q,q); }catch(e){}
+        cb(cv.toDataURL('image/jpeg',0.9));
+      };
+      qr.onerror=function(){ cb(cv.toDataURL('image/jpeg',0.9)); };
+      qr.src=(window.IMGBASE||'')+'qr.png';
+    }catch(e){ cb(null); }
+  };
+  img.onerror=function(){ cb(null); };
+  img.src=url;
+}
+
+function clbSave(){
+  var d=document.getElementById('clb'); if(!d) return;
+  var i=parseInt(d.getAttribute('data-idx')||'0',10);
+  var it=d.__arr&&d.__arr[i]; if(!it) return;
+  var url=(window.IMGBASE||'')+it.u;
+  function done(ok){
+    try{ if(window.toastMsg) window.toastMsg(ok?'已保存到相册':'保存失败，长按图片也能存'); }catch(e){}
+  }
+  var code=d.getAttribute('data-code')||'';
+  var sc=(window.S||{})[code]||{};
+  var sub=(code?('院校代码 '+code+' · '):'')+'广东 3+证书 · '+(sc.t?sc.t+' ':'')+'查分 / 冲稳保 / 历年投档';
+  clbCompose(url, (sc.n||d.getAttribute('data-name')||'广东 3+证书 分数线定位')+'　宿舍与校园实景', sub, function(dataUrl){
+    if(!dataUrl){ done(false); return; }
+    try{
+      if(window.Android && window.Android.saveImage){
+        var cid='sv'+Date.now();
+        window.__clbSaved=function(id,res){ if(id===cid) done(res==='ok'); };
+        window.Android.saveImage(dataUrl, cid);
+        return;
+      }
+    }catch(e){}
+    try{
+      var a=document.createElement('a');
+      a.href=dataUrl; a.download=('3+证书-'+(sc.n||'校园实景')+'-'+(it.u||'photo.jpg')).replace(/[\\\/:*?"<>|\s]/g,'');
+      document.body.appendChild(a); a.click(); a.remove();
+      done(true);
+    }catch(e2){ done(false); }
+  });
+}
+window.clbOpen=clbOpen; window.clbClose=clbClose; window.clbSave=clbSave; window.clbCompose=clbCompose;
+
+function campusHTML(code){
+  var c=campusOf(code);
+  if(!c) return '<div class="card campuscard"><h2>校情档案 <span class="cgrade gc">正在补充</span></h2>'
+    +'<div class="cv" style="font-size:12.5px;color:#8a94a8;line-height:1.7">这所学校的宿舍几人间、限电功率、免费电量、门禁与断网时间还在逐个核实（以学校后勤/学生手册原文为准），实景图也在收集中。查到就更新，不用重装。</div></div>';
+  var h='<div class="card campuscard"><h2>校情档案 <span class="cgrade '+(c.grade==='A'?'ga':(c.grade==='B'?'gb':'gc'))+'">'+(c.grade==='A'?'学校官方':(c.grade==='B'?'校方公开':'仅供参考'))+'</span></h2>';
+  function strip(arr,label,offset){
+    if(!arr||!arr.length) return '';
+    var o=label?'<div class="ck" style="margin:12px 0 6px">'+label+'</div>':'';
+    o+='<div class="cstrip">'+arr.map(function(p,i){
+      var gi=(offset||0)+i;
+      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy">'
+        +'<span class="czoom">⤢</span><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
+    }).join('')+'</div>';
+    return o;
+  }
+  h+=strip(c.photos,'宿舍实景',0);
+  h+=strip(c.env,'校园环境',(c.photos||[]).length);
   if(c.tags&&c.tags.length){
     h+='<div class="ctags">'+c.tags.map(function(t){ return '<span class="ctag">'+esc(t)+'</span>'; }).join('')+'</div>';
   }
@@ -3205,9 +3655,9 @@ function gmLine(code,grp){
   var GN=yearGN()[code]||{}, GM=yearGM()[code]||{};
   var gn=GN[k], gm=GM[k];
   var SRC=yearGSRC()[code]||{}, src=String(SRC[k]||'');
-  if(!gn && (!gm||!gm.length)) return '';
+  if(!gn && (!gm||!gm.length)) return '<span class="pmj">该组专业明细暂未收录 · 以当年《招生专业目录》为准</span>';
   var pre = gn?('<b style="color:#2f5cf6">'+esc(gn)+'</b>'+(gm&&gm.length?'　':'') ) : '';
-  if(!gm||!gm.length){ return pre ? pre : ''; }
+  if(!gm||!gm.length){ return (pre||'') + '<span class="pmj">该组专业明细暂未收录 · 以当年《招生专业目录》为准</span>'; }
   var max=8;
   var t=gm.slice(0,max).map(esc).join('、');
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
@@ -3623,6 +4073,8 @@ sheet.addEventListener('click',function(e){
     (st.certs||[]).forEach(function(o){ if(o.k===kk2) o.g=gv; });
     saveState(); sheetPaint(certPickHTML()); return;
   }
+  var exi=t.closest('[data-exportimg]');
+  if(exi){ exportPlanImg(); return; }
   var ex=t.closest('[data-export]');
   if(ex){ exportPlan(); return; }
   var ct2=t.closest('[data-city]');

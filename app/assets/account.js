@@ -102,12 +102,14 @@
 
   /* ---------------- 样式 ---------------- */
   var CSS = ''
+    + 'body.printing #acPill{display:none!important}'
     + '#acPill{position:absolute;right:56px;top:12px;width:34px;height:34px;padding:0;border-radius:50%;'
     + 'border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;'
     + 'font:inherit;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;'
     + 'cursor:pointer;z-index:5;overflow:hidden;padding:0}'
     + '#acPill.wide{width:auto;padding:2px 3px 2px 12px;border-radius:19px;font-size:12px;gap:7px;max-width:78vw}'
-    + '#acPill.wide em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}'
+    + '#acPill em.acg{display:none!important}'
+    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px}'
     + '#acPill img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;flex:0 0 auto}'
     + '#acPill .acini{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;'
     + 'align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:0 0 auto}'
@@ -176,29 +178,31 @@
     var u = getUser() || {};
     if (isReal()) {
       var nm = String(u.name || '').trim();
-      var hello = nm ? (nm + (/同学$/.test(nm) ? '' : '同学') + '，你好') : '';
-      el.className = 'wide';
+      el.className = '';
       el.title = nm;
-      el.innerHTML = (hello ? '<em class="acg">' + esc(hello) + '</em>' : '')
-        + (u.avatar ? ('<img src="' + u.avatar + '">') : '<span class="acini">' + esc(initial(nm)) + '</span>');
+      el.innerHTML = (u.avatar ? ('<img src="' + u.avatar + '">') : '<span class="acini">' + esc(initial(nm)) + '</span>');
     } else {
-      el.className = 'wide';
-      el.innerHTML = '<em class="acg">登录</em>';
+      el.className = '';
+      el.innerHTML = '<span class="acini">登</span>';
     }
     paintGreet();
   }
   /* 头部问候：某某某同学，你好 */
   function paintGreet() {
+    var app = document.getElementById('app');
+    if (!app) return;
     var el = document.getElementById('acGreet');
     if (!el) {
-      var h = document.querySelector('header h1');
-      if (!h) return;
-      el = document.createElement('p');
+      el = document.createElement('div');
       el.id = 'acGreet';
-      el.className = 'acgreet';
-      h.parentNode.insertBefore(el, h.nextSibling);
+      el.className = 'gzgreet';
+      app.insertBefore(el, app.firstChild);
     }
-    el.style.display = 'none';
+    var u = getUser() || {};
+    var nm = String(u.name || '').trim();
+    if (!isReal() || !nm) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.textContent = nm + (/同学$/.test(nm) ? '' : '同学') + '，你好';
   }
 
   /* ---------------- 浮层 ---------------- */
@@ -410,17 +414,18 @@
         post('/api/activate', { code: st.code, token: tk, deviceId: devId(), from: 'app' })
           .then(function (d) {
             if (d && d.code === 'BOUND_OTHER') {
+              toast('这张卡绑在别的账号上，本机授权已收回');
               try { window.LIC.clear(); } catch (e) {}
-              toast('这张卡已绑在别的手机，本机授权已收回');
               try { if (window.render) window.render(); } catch (e) {}
             }
           })
           .catch(function () {});
-        return;
       }
     } catch (e) {}
+    /* 账号名下任意一张能用的卡都算授权：本机已经能用就不动，否则从云端恢复 */
     get('/api/mylic?token=' + encodeURIComponent(tk)).then(function (d) {
       if (!d || !d.ok || !d.list || !d.list.length) return;
+      try { var s0 = window.LIC.status(); if (s0 && s0.active) return; } catch (e) {}
       var i = 0;
       var tryNext = function () {
         if (i >= d.list.length) return;

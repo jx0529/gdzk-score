@@ -1,15 +1,22 @@
 {
  "name": "广东3+证书分数线定位",
  "package": "com.gdzk.score",
- "versionName": "6.4",
- "versionCode": 58,
+ "versionName": "7.1",
+ "versionCode": 65,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
- "size": 164869,
+ "size": 177157,
  "updatedAt": "2026-12-16",
- "note": "学校详情页新增「校情档案」：宿舍几人间、用电限电、免费电量、断网门禁，配校园实景与宿舍照片（首批：广机电、广交、深职）",
- "apkUrl": "https://aka.doubaocdn.com/s/jhYWrhqLNG",
+ "note": "头像与问候语融入页面；走势图动画；方案页常驻导出",
+ "apkUrl": "https://aka.doubaocdn.com/s/ZZ40M4prQg",
  "force": false,
- "forceBelow": 40
+ "forceBelow": 40,
+ "changelog": [
+  "顶部头像缩成小圆，「某某同学，你好」移到页面内容里，不再压住标题",
+  "排名和列表里的五年走势图改成画线动画，切换页面时依次画出",
+  "方案页底部常驻「导出 PDF」「存成长图」两个按钮，滚动也看得见",
+  "导出的 PDF 和长图都带「广东报考指引」水印，底部注明仅供参考",
+  "校情档案 11 所：限电功率、免费水电、断网门禁 + 宿舍与校园实景，照片可放大、可带水印保存"
+ ]
 }

@@ -145,6 +145,15 @@
     reportUse(n);
     return { ok: true, forever: true };
   }
+  /* 账号直通：服务端已确认这个账号有可用授权，直接放行，不再校验本地卡清单 */
+  function acctActivate(code) {
+    var n = norm(code);
+    if (n.length !== 20) return { ok: false, reason: '卡号异常' };
+    var h = sha256hex(n);
+    if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废' };
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'acct' }));
+    return { ok: true, forever: true };
+  }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
 
   function tg() { var n = parseInt(_get(TRIAL_KEY), 10); return isNaN(n) || n < 0 ? 0 : n; }
@@ -157,7 +166,7 @@
     TRIAL_MAX: TRIAL_MAX,
     isPro: isPro, canFull: function () { return isPro() || trialLeft() > 0; },
     trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd,
-    activate: activate, status: status, clear: clear,
+    activate: activate, acctActivate: acctActivate, status: status, clear: clear,
     norm: norm, sha256hex: sha256hex,
     loadRemote: loadRemote, checkRevoked: checkRevoked, cardMeta: cardMeta,
     parse: function (code) { return activate(code); },

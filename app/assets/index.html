@@ -258,6 +258,9 @@ header{position:relative}
 .grow .p{color:var(--sub);font-size:11.5px;flex:1}
 .grow .s{font-weight:800;font-variant-numeric:tabular-nums}
 .grow .r{color:#95a0b2;font-size:11px;width:66px;text-align:right;font-variant-numeric:tabular-nums}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f2f5fa}
+.mrow .nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#3c4a63;line-height:1.35;word-break:break-word}
+.mrow .sc{flex:0 0 auto;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .note{font-size:12px;color:var(--sub);line-height:1.7}
 .note b{color:#3a4557}
 .hl{background:linear-gradient(180deg,transparent 62%,#fff0b8 62%);font-weight:700}
@@ -1708,9 +1711,9 @@ function openMajor(major){
    +(mcert?'<div class="muted" style="margin-top:8px"><span class="certtag">需对口证书</span> 该专业属'+mcat+'，报考一般要求 '+mcert+'，以当年专业目录中该专业组的证书要求为准。</div>':'');
   if(!arr.length) h+='<div class="note" style="margin-top:14px">当前已收录院校中暂无该专业，可在更多院校数据补充后查看。</div>';
   arr.forEach(function(x){
-    h+='<div class="grow" data-code="'+x.code+'" style="border-bottom:1px solid #f2f5fa;padding:9px 0">'
-      +'<span class="g" style="font-size:13.5px">'+esc(x.name)+' <span class="tag '+(x.t==='公办'?'g':'m')+'" style="font-size:10px;padding:1px 5px">'+esc(x.t)+'</span></span>'
-      +'<span class="p"></span><span class="s" style="font-size:15px;font-weight:800">'+x.min+'</span><span class="r"></span></div>';
+    h+='<div class="mrow" data-code="'+x.code+'">'
+      +'<span class="nm">'+esc(x.name)+' <span class="tag '+(x.t==='公办'?'g':'m')+'" style="font-size:10px;padding:1px 5px">'+esc(x.t)+'</span></span>'
+      +'<span class="sc" style="color:#2f5cf6">'+x.min+'</span></div>';
   });
   h+='<div class="btnline"><button class="pri" data-pickmajor="'+esc(major)+'">只看这个专业的院校 / 生成方案</button></div>';
   openSheet(h);

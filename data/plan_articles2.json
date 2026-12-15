@@ -1,0 +1,367 @@
+[
+ {
+  "name": "广东科技学院",
+  "slug": "gdkjxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东江门幼儿师范高等专科学校",
+  "slug": "gdjmyesfgdzkxx",
+  "err": "no-article"
+ },
+ {
+  "name": "广州卫生职业技术学院",
+  "slug": "gzwszyjsxy",
+  "art": "http://www.gdgzgz.cn/show-235-4814-1.html",
+  "title": "2026年广州卫生职业技术学院3+证书（高职高考）招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224100108926.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0225/20260225023149399.png",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "深圳职业技术大学",
+  "slug": "szzyjsxy",
+  "art": "http://www.gdgzgz.cn/show-247-4813-1.html",
+  "title": "2026年深圳职业技术大学3+证书（高职高考）招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224100108926.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224050315436.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224050410893.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224050449864.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224050553431.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0224/20260224050606553.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "惠州城市职业学院",
+  "slug": "hzcszyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "顺德职业技术大学",
+  "slug": "sdzyjsxy",
+  "art": "http://www.gdgzgz.cn/show-262-4819-1.html",
+  "title": "2026年顺德职业技术学院3+证书（高职高考）招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/0203/20260203043337104.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0226/20260226041405586.png",
+   "http://www.gdgzgz.cn/uploadfile/2026/0226/20260226041446146.png",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "广东南华工商职业学院",
+  "slug": "gdnhgszyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "珠海城市职业技术学院",
+  "slug": "zhcszyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东司法警官职业学院",
+  "slug": "gdsfjgzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "深圳信息职业技术大学",
+  "slug": "szxxzyjsxy",
+  "art": "http://www.gdgzgz.cn/show-298-4825-1.html",
+  "title": "2026年深圳信息职业技术大学3+证书（高职高考）招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/0228/20260228110828371.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/0228/20260228023358450.png",
+   "http://www.gdgzgz.cn/uploadfile/2026/0228/20260228023409581.png",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "揭阳职业技术学院",
+  "slug": "jyzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州铁路职业技术学院",
+  "slug": "gztlzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "私立华联学院",
+  "slug": "slhlxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州民航职业技术学院",
+  "slug": "gzmhzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东新安职业技术学院",
+  "slug": "gdxazyjsxy",
+  "art": "http://www.gdgzgz.cn/show-361-4759-1.html",
+  "title": "2026年广东新安职业技术学院3+证书(高职高考)招生专业",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "广东食品药品职业学院",
+  "slug": "gdspypzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "珠海艺术职业学院",
+  "slug": "zhyszyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东行政职业学院",
+  "slug": "gdxzzxy",
+  "err": "no-article"
+ },
+ {
+  "name": "湛江幼儿师范专科学校",
+  "slug": "zjyesfzkxx",
+  "err": "no-article"
+ },
+ {
+  "name": "广东肇庆航空职业学院",
+  "slug": "gdzqhkzyxy",
+  "art": "http://www.gdgzgz.cn/show-172-4757-1.html",
+  "title": "2026年广东肇庆航空职业学院3+证书(高职高考)招生专业",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "广东云浮中医药职业学院",
+  "slug": "gdyfzyyzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东潮州卫生健康职业学院",
+  "slug": "gdczwsjkzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东梅州职业技术学院",
+  "slug": "gdmzzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东汕头幼儿师范高等专科学校",
+  "slug": "gdstyesfgdzkxx",
+  "err": "no-article"
+ },
+ {
+  "name": "广州幼儿师范高等专科学校",
+  "slug": "gzyesfgdzkxx",
+  "err": "no-article"
+ },
+ {
+  "name": "广东体育职业技术学院",
+  "slug": "gdtyzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东职业技术学院",
+  "slug": "gdzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东建设职业技术学院",
+  "slug": "gdjszyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东女子职业技术学院",
+  "slug": "gdnzzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东岭南职业技术学院",
+  "slug": "gdlnzyjsxy",
+  "art": "http://www.gdgzgz.cn/show-373-4756-1.html",
+  "title": "2026年广东岭南职业技术学院3+证书(高职高考)招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "阳江职业技术学院",
+  "slug": "yjzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东茂名农林科技职业学院",
+  "slug": "gdmmnlkjzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东江门中医药职业学院",
+  "slug": "gdjmzyyzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东茂名幼儿师范专科学校",
+  "slug": "gdmmyesfzkxx",
+  "err": "no-article"
+ },
+ {
+  "name": "广东茂名健康职业学院",
+  "slug": "gdmmjkzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东生态工程职业学院",
+  "slug": "gdstgczyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "惠州工程职业学院",
+  "slug": "hzgczyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东邮电职业技术学院",
+  "slug": "gdydzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东亚视演艺职业学院",
+  "slug": "gdysyyzyxy",
+  "art": "http://www.gdgzgz.cn/show-439-4760-1.html",
+  "title": "2026年广东亚视演艺职业学院3+证书(高职高考)招生专业",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "广东省外语艺术职业学院",
+  "slug": "gdswyyszyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州体育职业技术学院",
+  "slug": "gztyzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "中山火炬职业技术学院",
+  "slug": "zshjzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州南洋理工职业学院",
+  "slug": "gznylgzyxy",
+  "art": "http://www.gdgzgz.cn/show-468-4758-1.html",
+  "title": "2026年广州南洋理工职业学院3+证书（高职高考）招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "惠州卫生职业技术学院",
+  "slug": "hzwszyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东创新科技职业学院",
+  "slug": "gdcxkjzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东环境保护工程职业学院",
+  "slug": "gdhjbhzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州华夏职业学院",
+  "slug": "gzhxzyxy",
+  "art": "http://www.gdgzgz.cn/show-493-4755-1.html",
+  "title": "2026年广州华夏职业学院3+证书(高职高考)招生计划",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ },
+ {
+  "name": "广州松田职业学院",
+  "slug": "gzstzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州科技贸易职业学院",
+  "slug": "gzkjzymyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东科贸职业学院",
+  "slug": "gdkmzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州城市职业学院",
+  "slug": "gzcszyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州华立科技职业学院",
+  "slug": "gzhlkjzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "惠州经济职业技术学院",
+  "slug": "hzjjzyjsxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东理工学院",
+  "slug": "gdlgxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州现代信息工程职业技术学院",
+  "slug": "gzxdxxgczyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广东理工职业学院",
+  "slug": "gdlgzyxy",
+  "err": "no-article"
+ },
+ {
+  "name": "广州华南商贸职业学院",
+  "slug": "gzhnsmzyxy",
+  "art": "http://www.gdgzgz.cn/show-556-4761-1.html",
+  "title": "2026年广州华南商贸职业学院3+证书(高职高考)招生专业",
+  "imgs": [
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013052412330.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1013/20261013051843925.jpg",
+   "http://www.gdgzgz.cn/uploadfile/2026/1209/20261209094443283.png"
+  ]
+ }
+]

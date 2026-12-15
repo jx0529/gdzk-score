@@ -1,0 +1,972 @@
+{
+ "韶关学院": {
+  "slug": "sgxy",
+  "level": "本科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "中国.广东省.韶关市浈江区大学路288号",
+  "tel": "0751-8120066",
+  "web": "http://www.sgu.edu.cn/"
+ },
+ "韩山师范学院": {
+  "slug": "hssfxy",
+  "level": "本科",
+  "cat": "公办",
+  "nature": "师范类",
+  "addr": "广东省潮州市桥东",
+  "tel": "0768-2525449",
+  "web": "https://www.hstc.edu.cn/",
+  "site_name": "韩山师范学院"
+ },
+ "岭南师范学院": {
+  "slug": "lnsf",
+  "level": "本科",
+  "cat": "公办",
+  "nature": "师范类",
+  "addr": "广东省湛江市赤坎区寸金路29号",
+  "tel": "0759-3183226",
+  "web": "http://www.lingnan.edu.cn/"
+ },
+ "嘉应学院": {
+  "slug": "jyxy",
+  "level": "本科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广东省梅州市梅松路",
+  "tel": "0753-2186713",
+  "web": "https://www.jyu.edu.cn/sy.htm"
+ },
+ "广东轻工职业技术大学": {
+  "slug": "gdqgzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市海珠区新港西路152号",
+  "tel": "020-61230900",
+  "web": "http://www.gdqy.edu.cn"
+ },
+ "广东科技学院": {
+  "slug": "gdkjxy",
+  "level": "本科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广东省东莞市南城区西湖路99号",
+  "tel": "0769-86211555",
+  "web": "https://www.gdust.edu.cn/"
+ },
+ "广州科技职业技术大学": {
+  "slug": "gzkjzyjsdx",
+  "level": "本科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广州市广从九路1038号",
+  "tel": "020-87410218",
+  "web": "https://www.gkd.edu.cn/",
+  "site_name": "广州科技职业技术大学"
+ },
+ "广东工商职业技术大学": {
+  "slug": "gdgszyjsdx",
+  "level": "本科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广东省肇庆市七星岩旅游景区内",
+  "tel": "0758 - 6179171",
+  "web": "http://www.gdbtu.edu.cn/",
+  "site_name": "广东工商职业技术大学"
+ },
+ "广东江门幼儿师范高等专科学校": {
+  "slug": "gdjmyesfgdzkxx",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "师范类",
+  "addr": "江门市江海区朝翠路1号",
+  "tel": "0750-3789912",
+  "web": "http://www.jmpec.edu.cn/",
+  "site_name": "广东江门幼儿师范高等专科学校"
+ },
+ "广州卫生职业技术学院": {
+  "slug": "gzwszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "广州市白云区江高镇广花二路802号",
+  "tel": "020-81076821",
+  "web": "https://www.gzws.edu.cn/",
+  "site_name": "广州卫生职业技术学院"
+ },
+ "广东工程职业技术学院": {
+  "slug": "gdgczyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广州市天河区渔兴路18号",
+  "tel": "020-37395743",
+  "web": "http://www.gdep.edu.cn/",
+  "site_name": "广东工程职业技术学院"
+ },
+ "河源职业技术学院": {
+  "slug": "hyzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省河源市江东新区东环路",
+  "tel": "0762-3800006",
+  "web": "http://www.hycollege.net",
+  "site_name": "河源职业技术学院"
+ },
+ "深圳职业技术大学": {
+  "slug": "szzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省深圳市南山区留仙大道7098号",
+  "tel": "0755-26731715",
+  "web": "http://www.szpt.edu.cn/",
+  "site_name": "深圳职业技术学院"
+ },
+ "惠州城市职业学院": {
+  "slug": "hzcszyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省惠州市惠城区三栋镇福长岭明德路1号",
+  "tel": "0752-2829103",
+  "web": "https://www.hzc.edu.cn/",
+  "site_name": "惠州城市职业学院"
+ },
+ "东莞职业技术学院": {
+  "slug": "dgzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "东莞市松山湖高新技术产业开发区大学路3号",
+  "tel": "0769-23306889",
+  "web": "http://www.dgpt.edu.cn",
+  "site_name": "东莞职业技术学院"
+ },
+ "中山职业技术学院": {
+  "slug": "zszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省中山市东区博爱七路25号",
+  "tel": "0760-88268370",
+  "web": "https://www.zspt.edu.cn/",
+  "site_name": "中山职业技术学院"
+ },
+ "顺德职业技术大学": {
+  "slug": "sdzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广东省佛山市顺德区德胜东路",
+  "tel": "0757-22327061",
+  "web": "https://www.sdpt.edu.cn/",
+  "site_name": "顺德职业技术学院"
+ },
+ "广东交通职业技术学院": {
+  "slug": "gdjtzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "中国广东广州",
+  "tel": "020-37236028",
+  "web": "http://www.gdcp.edu.cn/",
+  "site_name": "广东交通职业技术学院"
+ },
+ "广东水利电力职业技术学院": {
+  "slug": "gdsldlzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市从化江埔街环市东路767号",
+  "tel": "020-38490923",
+  "web": "https://www.gdsdxy.edu.cn/",
+  "site_name": "广东水利电力职业技术学院"
+ },
+ "潮汕职业技术学院": {
+  "slug": "cszyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广东省普宁市大学路1号",
+  "tel": "0663-2290556",
+  "web": "http://www.chaoshan.cn/index.html",
+  "site_name": "潮汕职业技术学院"
+ },
+ "广东南华工商职业学院": {
+  "slug": "gdnhgszyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广州市天河区天平架沙太南路113号",
+  "tel": "020-38251888",
+  "web": "https://www.nhic.edu.cn/",
+  "site_name": "广东南华工商职业学院"
+ },
+ "珠海城市职业技术学院": {
+  "slug": "zhcszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省珠海市金湾区西湖城区金二路",
+  "tel": "0756-7253066",
+  "web": "http://www.zhcpt.edu.cn",
+  "site_name": "珠海城市职业技术学院"
+ },
+ "茂名职业技术学院": {
+  "slug": "mmzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "北校区：广东省茂名市文明北路232号大院",
+  "tel": "0668-2920126",
+  "web": "http://www.mmvtc.cn",
+  "site_name": "茂名职业技术学院"
+ },
+ "江门职业技术学院": {
+  "slug": "jmzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省江门市潮连大道6号",
+  "tel": "0750-3725908",
+  "web": "http://www.jmpt.cn",
+  "site_name": "江门职业技术学院"
+ },
+ "广东司法警官职业学院": {
+  "slug": "gdsfjgzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "政法类",
+  "addr": "广州市天河区龙腾路245号",
+  "tel": "020-87083551",
+  "web": "https://www.gdjpvc.edu.cn/",
+  "site_name": "广东司法警官职业学院"
+ },
+ "广东工贸职业技术学院": {
+  "slug": "gdgmzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市天河区广州大道北963号",
+  "tel": "020-87745757",
+  "web": "https://www.gdgm.edu.cn/",
+  "site_name": "广东工贸职业技术学院"
+ },
+ "清远职业技术学院": {
+  "slug": "qyzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省清远市清城区东城街蟠龙园",
+  "tel": "0763-3936666",
+  "web": "https://www.qypt.edu.cn/",
+  "site_name": "清远职业技术学院"
+ },
+ "深圳信息职业技术大学": {
+  "slug": "szxxzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广东省深圳市龙岗区龙翔大道2188号",
+  "tel": "",
+  "web": "https://www.sziit.edu.cn/",
+  "site_name": "深圳信息职业技术学院"
+ },
+ "揭阳职业技术学院": {
+  "slug": "jyzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东揭阳市榕城区仙桥街道办事处紫峰山下",
+  "tel": "0663-8859905",
+  "web": "http://www.jyc.edu.cn/",
+  "site_name": "揭阳职业技术学院"
+ },
+ "汕头职业技术学院": {
+  "slug": "stzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "濠江区东湖山麓",
+  "tel": "0754-88607737",
+  "web": "https://www.stpt.edu.cn/",
+  "site_name": "汕头职业技术学院"
+ },
+ "罗定职业技术学院": {
+  "slug": "ldzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省罗定市西门岗5号",
+  "tel": "0766-3782735",
+  "web": "http://www.ldpoly.com",
+  "site_name": "罗定职业技术学院"
+ },
+ "汕尾职业技术学院": {
+  "slug": "swzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省汕尾市城区文德路",
+  "tel": "0660-3386864",
+  "web": "https://www.swpt.edu.cn/",
+  "site_name": "汕尾职业技术学院"
+ },
+ "广东机电职业技术学院": {
+  "slug": "gdjdzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "南校区：广州市白云区同和蟾蜍石东路2号",
+  "tel": "020-61362250",
+  "web": "http://www.gdmec.cn",
+  "site_name": "广东机电职业技术学院"
+ },
+ "广东科学技术职业学院": {
+  "slug": "gdkxjszyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广州校区：广州市天河区科华街351号",
+  "tel": "020-85297313",
+  "web": "http://www.gdit.edu.cn",
+  "site_name": "广东科学技术职业学院"
+ },
+ "佛山职业技术学院": {
+  "slug": "fszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "佛山市三水区乐平镇职教路3号",
+  "tel": "0757-87263121",
+  "web": "http://www.fspt.net",
+  "site_name": "佛山职业技术学院"
+ },
+ "广东农工商职业技术学院": {
+  "slug": "gdngzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广州市天河区粤垦路198号",
+  "tel": "020-85230071",
+  "web": "https://www.gdaib.edu.cn/",
+  "site_name": "广东农工商职业技术学院"
+ },
+ "广东松山职业技术学院": {
+  "slug": "gdsszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "曲江校区：广东省韶关市曲江区南华曹溪路188号",
+  "tel": "0751-6502668",
+  "web": "http://www.gdsspt.edu.cn",
+  "site_name": "广东松山职业技术学院"
+ },
+ "广州铁路职业技术学院": {
+  "slug": "gztlzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市白云区石井街庆隆中路100号",
+  "tel": "020-36004159",
+  "web": "http://www.gtxy.cn"
+ },
+ "私立华联学院": {
+  "slug": "slhlxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广州市天河区合景路99号",
+  "tel": "020-82373721",
+  "web": "https://www.hlu.edu.cn/",
+  "site_name": "私立华联学院"
+ },
+ "广州民航职业技术学院": {
+  "slug": "gzmhzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市机场路向云西街10号",
+  "tel": "020-86123135",
+  "web": "https://www.gcac.edu.cn/sites/caacHome/index.html",
+  "site_name": "广州民航职业技术学院"
+ },
+ "广东新安职业技术学院": {
+  "slug": "gdxazyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广东省深圳市南山区沙河东路259号",
+  "tel": "0755-36881398",
+  "web": "https://www.gdxa.edu.cn/",
+  "site_name": "广东新安职业技术学院"
+ },
+ "广东食品药品职业学院": {
+  "slug": "gdspypzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "广州市天河区龙洞北路321号",
+  "tel": "020-28854365",
+  "web": "https://www.gdyzy.edu.cn/index.do",
+  "site_name": "广东食品药品职业学院"
+ },
+ "广州康大职业技术学院": {
+  "slug": "gzkdzyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广州市黄埔区龙湖街道华师康大教育园",
+  "tel": "020-82878969",
+  "web": "https://www.kdvtc.edu.cn/",
+  "site_name": "广州康大职业技术学院"
+ },
+ "珠海艺术职业学院": {
+  "slug": "zhyszyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "艺术类",
+  "addr": "广东省珠海市金湾区广安路2号",
+  "tel": "0756-3982377",
+  "web": "https://www.zhac.edu.cn/",
+  "site_name": "珠海艺术职业学院"
+ },
+ "广东行政职业学院": {
+  "slug": "gdxzzxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广州市花都区迎宾大道西",
+  "tel": "020-86867108",
+  "web": "https://www.gdxzzy.edu.cn/",
+  "site_name": "广东行政职业学院"
+ },
+ "湛江幼儿师范专科学校": {
+  "slug": "zjyesfzkxx",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "师范类",
+  "addr": "广东省湛江市麻章区雷湖大道湛江教育基地南环路1号",
+  "tel": "0759-3610638",
+  "web": "https://www.zhjpec.edu.cn/",
+  "site_name": "湛江幼儿师范专科学校"
+ },
+ "广东肇庆航空职业学院": {
+  "slug": "gdzqhkzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省肇庆市高要区蚬岗镇宇浩大道10号",
+  "tel": "0758-6110888",
+  "web": "https://www.gdzqac.edu.cn/",
+  "site_name": "广东肇庆航空职业学院"
+ },
+ "广东云浮中医药职业学院": {
+  "slug": "gdyfzyyzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "广东省云浮市新兴县教育园区。",
+  "tel": "0766-2989816",
+  "web": "https://gdyfvccm.edu.cn/",
+  "site_name": "广东云浮中医药职业学院"
+ },
+ "广东潮州卫生健康职业学院": {
+  "slug": "gdczwsjkzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "广东省潮州市桥东砚峰路西侧",
+  "tel": "0768-2310389",
+  "web": "https://www.gdczwx.com/index.asp",
+  "site_name": "广东潮州卫生健康职业学院"
+ },
+ "广东梅州职业技术学院": {
+  "slug": "gdmzzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广东省梅州市梅江区学院路15号",
+  "tel": "0753-2356234",
+  "web": "http://gdmzvtc.edu.cn/",
+  "site_name": "广东梅州职业技术学院"
+ },
+ "广东汕头幼儿师范高等专科学校": {
+  "slug": "gdstyesfgdzkxx",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "师范类",
+  "addr": "广东汕头市濠江区北山湾路28号",
+  "tel": "0754-88214757",
+  "web": "https://www.gdstpec.edu.cn/",
+  "site_name": "广东汕头幼儿师范高等专科学校"
+ },
+ "广州幼儿师范高等专科学校": {
+  "slug": "gzyesfgdzkxx",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "其他",
+  "addr": "广州市增城区朱村街道的广州科技教育城中部",
+  "tel": "020-38806606",
+  "web": "https://www.gzys.net/front/index",
+  "site_name": "广州幼儿师范高等专科学校"
+ },
+ "广东财贸职业学院": {
+  "slug": "gdcmzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "财经类",
+  "addr": "清远校区：广东省清远市清城区东城街道中宿路28号",
+  "tel": "0763-3918858",
+  "web": "http://www.gdcmxy.edu.cn/",
+  "site_name": "广东财贸职业学院"
+ },
+ "广东体育职业技术学院": {
+  "slug": "gdtyzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "体育类",
+  "addr": "广州市天河区黄村街道奥体路52号",
+  "tel": "020-61034014",
+  "web": "https://www.gdtzy.edu.cn/",
+  "site_name": "广东体育职业技术学院"
+ },
+ "广东职业技术学院": {
+  "slug": "gdzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "佛山市禅城区澜石二路20号",
+  "tel": "0757-83311534",
+  "web": "https://www.gdpt.edu.cn/",
+  "site_name": "广东职业技术学院"
+ },
+ "广东建设职业技术学院": {
+  "slug": "gdjszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市白云区广花二路638号",
+  "tel": "020-36409106",
+  "web": "https://www.gdcvi.edu.cn/",
+  "site_name": "广东建设职业技术学院"
+ },
+ "广东女子职业技术学院": {
+  "slug": "gdnzzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广州市番禺区市莲路南浦段2号",
+  "tel": "020-34557001",
+  "web": "http://www.gdfs.edu.cn/",
+  "site_name": "广东女子职业技术学院"
+ },
+ "广东岭南职业技术学院": {
+  "slug": "gdlnzyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合性",
+  "addr": "广州天河东圃大观中路492号",
+  "tel": "020-22305555",
+  "web": "https://lnc.edu.cn/",
+  "site_name": "广东岭南职业技术学院"
+ },
+ "阳江职业技术学院": {
+  "slug": "yjzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "阳江市江城区东山路213号",
+  "tel": "0662-3362800",
+  "web": "http://www.yjpt.edu.cn/",
+  "site_name": "阳江职业技术学院"
+ },
+ "广东茂名农林科技职业学院": {
+  "slug": "gdmmnlkjzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "农林类",
+  "addr": "广东省茂名市西城西路9号",
+  "tel": "0668-2338188",
+  "web": "http://www.gdafc.edu.cn/",
+  "site_name": "广东茂名农林科技职业学院"
+ },
+ "广东江门中医药职业学院": {
+  "slug": "gdjmzyyzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "err": "HTTP Error 502: Bad Gateway",
+  "site_name": "广东江门中医药职业学院"
+ },
+ "广东茂名幼儿师范专科学校": {
+  "slug": "gdmmyesfzkxx",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "师范类",
+  "addr": "广东省茂名市西城西路6号",
+  "tel": "0668-3383561",
+  "web": "https://gdpnc.edu.cn/",
+  "site_name": "广东茂名幼儿师范专科学校"
+ },
+ "广东酒店管理职业技术学院": {
+  "slug": "gdjdglzyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省东莞市厚街镇教育园区学府路1号",
+  "tel": "0769-89989602",
+  "web": "https://www.gdjdxy.edu.cn/",
+  "site_name": "广东酒店管理职业技术学院"
+ },
+ "广东茂名健康职业学院": {
+  "slug": "gdmmjkzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "广东省茂名市电白区电海街道安乐东路1号",
+  "tel": "0668-2904228",
+  "web": "https://www.gdhvc.edu.cn/",
+  "site_name": "广东茂名健康职业学院"
+ },
+ "广东碧桂园职业学院": {
+  "slug": "gdbgyzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省清远市清城区东城街道大学东路2号",
+  "tel": "0763-3936012",
+  "web": "https://www.bgypt.edu.cn/",
+  "site_name": "广东碧桂园职业学院"
+ },
+ "广东生态工程职业学院": {
+  "slug": "gdstgczyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广州市天河区广汕一路297号",
+  "tel": "020-87032191",
+  "web": "https://gdsty.edu.cn/",
+  "site_name": "广东生态工程职业学院"
+ },
+ "惠州工程职业学院": {
+  "slug": "hzgczyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广东省惠州市惠州大道汤泉段272号",
+  "tel": "0752-2821205",
+  "web": "https://www.hzevc.edu.cn/",
+  "site_name": "惠州工程职业学院"
+ },
+ "广东邮电职业技术学院": {
+  "slug": "gdydzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市天河区中山大道西191号",
+  "tel": "020-38253329",
+  "web": "https://www.gupt.edu.cn/",
+  "site_name": "广东邮电职业技术学院"
+ },
+ "广东亚视演艺职业学院": {
+  "slug": "gdysyyzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "艺术类",
+  "addr": "广东省肇庆市德庆县致庆大道西39号",
+  "tel": "0758-7779883",
+  "web": "http://www.gdatv.edu.cn/",
+  "site_name": "广东亚视演艺职业学院"
+ },
+ "广东省外语艺术职业学院": {
+  "slug": "gdswyyszyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "艺术类",
+  "addr": "广州市天河区瘦狗岭路463号",
+  "tel": "020-38458158",
+  "web": "https://www.gtcfla.edu.cn/",
+  "site_name": "广东省外语艺术职业学院"
+ },
+ "广东文艺职业学院": {
+  "slug": "gdwyzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "艺术类",
+  "addr": "广州市番禺区市广路242号",
+  "tel": "020-34810201",
+  "web": "https://www.gdla.edu.cn/",
+  "site_name": "广东文艺职业学院"
+ },
+ "广州体育职业技术学院": {
+  "slug": "gztyzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "体育类",
+  "addr": "广州市天河区长兴路338号",
+  "tel": "020-85603259",
+  "web": "https://www.gztzy.edu.cn/",
+  "site_name": "广州体育职业技术学院"
+ },
+ "广州工程技术职业学院": {
+  "slug": "gzgcjszyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广州市越秀区大东街道东川路94号",
+  "tel": "020-87693663",
+  "web": "https://www.gzvtc.edu.cn/",
+  "site_name": "广州工程技术职业学院"
+ },
+ "中山火炬职业技术学院": {
+  "slug": "zshjzyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "中山市中山港街道中山港大道60号",
+  "tel": "0760-88291862",
+  "web": "http://www.zstp.edu.cn/",
+  "site_name": "中山火炬职业技术学院"
+ },
+ "广州涉外经济职业技术学院": {
+  "slug": "gzswjjzyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "财经类",
+  "addr": "广州市白云区大源街道北28号",
+  "tel": "020-36783769",
+  "web": "https://www.gziec.edu.cn/",
+  "site_name": "广州涉外经济职业技术学院"
+ },
+ "广州南洋理工职业学院": {
+  "slug": "gznylgzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "理工类",
+  "addr": "广州市从化区环市东路1123号",
+  "tel": "020-87992828",
+  "web": "https://www.gznylg.edu.cn/",
+  "site_name": "广州南洋理工职业学院"
+ },
+ "广东信息工程职业学院": {
+  "slug": "gdxxgczyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "理工类",
+  "addr": "肇庆市高新区大旺大道21号",
+  "tel": "0758-3630628",
+  "web": "http://www.gdiet.edu.cn/index.shtml?method=3",
+  "site_name": "广东信息工程职业学院"
+ },
+ "惠州卫生职业技术学院": {
+  "slug": "hzwszyjsxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "广东省惠州市惠城区演达大道",
+  "tel": "0752-2366800",
+  "web": "https://www.hzhsp.edu.cn/",
+  "site_name": "惠州卫生职业技术学院"
+ },
+ "广州东华职业学院": {
+  "slug": "gzdhzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省广州市白云区太和镇穗丰村水均田路363号",
+  "tel": "020-87470138",
+  "web": "http://www.gzdhxy.edu.cn/"
+ },
+ "广东创新科技职业学院": {
+  "slug": "gdcxkjzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "理工类",
+  "addr": "广东省东莞市厚街镇生态文化教育园区（厚街镇环冈村）",
+  "tel": "0769-83076600",
+  "web": "http://www.gdcxxy.edu.cn/",
+  "site_name": "广东创新科技职业学院"
+ },
+ "广东环境保护工程职业学院": {
+  "slug": "gdhjbhzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市天河区员村西街5号大院",
+  "tel": "0757-81773122",
+  "web": "http://www.gdpepe.cn",
+  "site_name": "广东环境保护工程职业学院"
+ },
+ "广州华夏职业学院": {
+  "slug": "gzhxzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省广州市从化区城鳌大道东路772号",
+  "tel": "020-87865222",
+  "web": "http://www.gzhxtc.edu.cn/",
+  "site_name": "广州华夏职业学院"
+ },
+ "广州华商职业学院": {
+  "slug": "gzhszyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省广州市增城区荔湖街华商路一号",
+  "tel": "020-32882222",
+  "web": "http://www.gzhsvc.edu.cn/",
+  "site_name": "广州华商职业学院"
+ },
+ "广东南方职业学院": {
+  "slug": "gdnfzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省江门市五邑路683号",
+  "tel": "0750-3963333",
+  "web": "http://www.gdnfu.com",
+  "site_name": "广东南方职业学院"
+ },
+ "广州城建职业学院": {
+  "slug": "gzcjzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "理工类",
+  "addr": "广东省广州市从化区环市东路166号",
+  "tel": "020-87975777",
+  "web": "http://www.gzccc.edu.cn",
+  "site_name": "广州城建职业学院"
+ },
+ "广东文理职业学院": {
+  "slug": "gdwlzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省廉江市经济开发区78号",
+  "tel": "0759-6655555",
+  "web": "http://www.gdwlxy.cn",
+  "site_name": "广东文理职业学院"
+ },
+ "广州松田职业学院": {
+  "slug": "gzstzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广州市增城区朱村大道东432号",
+  "tel": "020-82850580",
+  "web": "https://www.gzst.edu.cn/",
+  "site_name": "广州松田职业学院"
+ },
+ "广州珠江职业技术学院": {
+  "slug": "gzzjzyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省惠州市博罗县福田镇莲塘岗学院路",
+  "tel": "020-82719999",
+  "web": "http://www.gzzjedu.cn",
+  "site_name": "广州珠江职业技术学院"
+ },
+ "广州科技贸易职业学院": {
+  "slug": "gzkjzymyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广州市番禺区南村镇市新路北段669号",
+  "tel": "020-84560708",
+  "web": "http://www.gzkmu.cn",
+  "site_name": "广州科技贸易职业学院"
+ },
+ "广东科贸职业学院": {
+  "slug": "gdkmzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "清远市清城区中宿路36号",
+  "tel": "020-22014966",
+  "web": "http://www.gdkm.edu.cn/",
+  "site_name": "广东科贸职业学院"
+ },
+ "广州城市职业学院": {
+  "slug": "gzcszyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合类",
+  "addr": "广州市广园中路248号",
+  "tel": "020-86375471",
+  "web": "https://www.gcp.edu.cn/",
+  "site_name": "广州城市职业学院"
+ },
+ "广州华立科技职业学院": {
+  "slug": "gzhlkjzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "综合类",
+  "addr": "广东省广州市增城区广州华立科技园华立路7号",
+  "tel": "020-82906888",
+  "web": "http://www.hlxy.net",
+  "site_name": "广州华立科技职业学院"
+ },
+ "惠州经济职业技术学院": {
+  "slug": "hzjjzyjsxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "财经类",
+  "addr": "惠州市惠城区马安镇新乐路",
+  "tel": "0752-3619806",
+  "web": "https://www.hzec.edu.cn/",
+  "site_name": "惠州经济职业技术学院"
+ },
+ "广东理工学院": {
+  "slug": "gdlgxy",
+  "level": "本科",
+  "cat": "民办",
+  "nature": "理工类",
+  "addr": "肇庆市高要区莲塘镇祈福大道",
+  "tel": "0758-8387888",
+  "web": "https://www.gdlgxy.edu.cn/",
+  "site_name": "广东理工学院"
+ },
+ "肇庆医学高等专科学校": {
+  "slug": "zqyxgdzkxx",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "医药类",
+  "addr": "肇庆市端州区西江南路6号",
+  "tel": "0758-2857067",
+  "web": "http://www.zqmc.edu.cn/"
+ },
+ "广州现代信息工程职业技术学院": {
+  "slug": "gzxdxxgczyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "综合性",
+  "addr": "广州市天河区珠吉路660号",
+  "tel": "020-22323456",
+  "web": "http://www.gzmiec.edu.cn/",
+  "site_name": "广州现代信息工程职业技术学院"
+ },
+ "广东理工职业学院": {
+  "slug": "gdlgzyxy",
+  "level": "专科",
+  "cat": "公办",
+  "nature": "理工类",
+  "addr": "广州市越秀区登峰街道下塘西路1号",
+  "tel": "020-83505073",
+  "web": "https://www.gdpi.edu.cn/",
+  "site_name": "广东理工职业学院"
+ },
+ "广州华南商贸职业学院": {
+  "slug": "gzhnsmzyxy",
+  "level": "专科",
+  "cat": "民办",
+  "nature": "财经类",
+  "addr": "广州市白云区钟落潭镇白土村(大门岭)",
+  "tel": "020-28388108",
+  "web": "https://www.scbt.edu.cn/",
+  "site_name": "广州华南商贸职业学院"
+ }
+}

@@ -1,0 +1,14 @@
+# 构建中间产物
+app/build/
+app/gen/
+*.idsig
+
+# 抓取素材（体积大，不入库）
+data/img/
+data/plans/
+data/y2024/
+*.zip
+__pycache__/
+
+# 工具临时输出
+.tmp-tool-results/

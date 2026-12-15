@@ -212,6 +212,19 @@ td.l,th.l{text-align:left;padding-left:6px}
 .drn{font-size:12.5px;font-weight:700;color:#3c4a63}
 .drm{display:flex;align-items:center;gap:7px;margin-top:4px;flex-wrap:wrap}
 .dreq{font-size:10.5px;color:#93a0b5;line-height:1.5}
+.upbtn{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.upbtn svg{width:17px;height:17px}
+.upbtn i{position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#ff4d4f;border:2px solid #23489b;display:block}
+header{position:relative}
+.uvrow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #eef1f7;font-size:13px}
+.uvrow:last-of-type{border-bottom:0}
+.uvrow b{font-variant-numeric:tabular-nums}
+.uvstat{border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin-top:9px;background:#f4f7fd;color:#41506b}
+.uvstat.new{background:#eaf7ef;color:#1a6b3c}
+.uvstat.err{background:#fdf1f1;color:#a33}
+.updbtn{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;font:inherit;font-size:14px;font-weight:800;background:#1B3F8F;color:#fff}
+.updbtn.ghost{background:#f1f4fa;color:#3c4a63}
+.updbtn:disabled{opacity:.6}
 /* ===== 弹层 ===== */
 #mask{position:fixed;inset:0;background:rgba(8,17,36,.45);z-index:60;opacity:0;pointer-events:none;transition:.22s}
 #mask.on{opacity:1;pointer-events:auto}
@@ -365,6 +378,7 @@ body.printing #printview{display:block;background:#fff;padding:14px}
     <p class="sub">广东高职高考 · 2022–2026 五年专科投档 + 本科录取</p>
     <div class="years" id="years"></div>
   </div>
+  <button class="upbtn" id="upbtn" data-updjump="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11A8 8 0 006.3 6.3L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M4 13a8 8 0 0013.7 4.7L20 15.4"/><path d="M20 20v-4.6h-4.6"/></svg><i id="upbadge" hidden></i></button>
 </header>
 
 <main class="wrap" id="app"></main>
@@ -411,6 +425,13 @@ try{
   });
   if(st.score==='') st.score=null;
   if(st.rank==='') st.rank=null;
+  // 兼容旧版本：省考试院证书必须带具体科目，缺失的条目丢弃
+  if(!Array.isArray(st.certs)) st.certs=[];
+  st.certs=st.certs.filter(function(o){
+    if(!o||!o.k) return false;
+    if(o.k==='eec') return typeof o.sub==='string' && o.sub.length>0;
+    return true;
+  });
   if(_sv.dir && (!st.dirs || !st.dirs.length)) st.dirs=[_sv.dir];
   if(!st.dirs) st.dirs=[];
 }catch(e){}
@@ -1000,6 +1021,7 @@ function certScoreOf(rule, key, grade){
 function myBestCert(rule){
   var best=0, who='';
   (st.certs||[]).forEach(function(o){
+    if(!o||!o.k) return;
     var v=certScoreOf(rule, o.k, o.g);
     if(v!=null && v>best){ best=v; who=o.k+':'+o.g; }
   });
@@ -1081,7 +1103,7 @@ function certPickHTML(){
   var h='<h3>我有哪些证书</h3>'
    +'<div class="muted" style="font-size:11.5px;line-height:1.6;margin-bottom:14px">勾选你<b>实际拿到的</b>证书，可多选。省考试院证书要先选<b>具体科目</b>再选等级——本科投档看的是「科目对不对口」，科目选错会判成不符合。</div>';
   var eec0=CERTTYPES[0];
-  var eecItems=mine.filter(function(o){return o.k==='eec';});
+  var eecItems=mine.filter(function(o){return o.k==='eec'&&o.sub;});
   h+='<div class="cpblock '+(eecItems.length?'on':'')+'">'
    +'<div class="cpname">'+esc(eec0.n)+'<span class="cpnum">'+(eecItems.length?'已选 '+eecItems.length+' 个科目':'点科目加入')+'</span></div>'
    +'<div class="dgrid" style="margin-top:9px">'+eec0.subs.map(function(sb){
@@ -1090,8 +1112,8 @@ function certPickHTML(){
     }).join('')+'</div>';
   if(eecItems.length){
     h+='<div style="margin-top:11px">'+eecItems.map(function(o){
-      return '<div class="cpgr"><span class="cpsub">'+esc(o.sub)+'</span><span class="cpg">'+eec0.g.map(function(g){
-        return '<button class="chip sm '+(o.g===g?'on':'')+'" data-ecg="'+esc(o.sub)+'|'+g+'">'+g+'</button>';
+      return '<div class="cpgr"><span class="cpsub">'+esc(o.sub||'')+'</span><span class="cpg">'+eec0.g.map(function(g){
+        return '<button class="chip sm '+(o.g===g?'on':'')+'" data-ecg="'+esc(o.sub||'')+'|'+g+'">'+g+'</button>';
       }).join('')+'</span></div>';
     }).join('')+'</div>';
   }else{
@@ -1429,8 +1451,84 @@ function lineChart(vals,label){
 }
 
 /* ================= 说明 ================= */
+/* ================= 版本更新 ================= */
+var UPD={busy:false, checked:false, latest:null, err:'', dl:false, auto:false};
+var APPCODE=15, APPVER='2.2', UPDATE_URL='https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/gdzk-score-latest.apk';
+function hasNative(){ return !!(window.Android && Android.checkUpdate); }
+function curVer(){ try{ if(window.Android&&Android.versionName){ var v=''+Android.versionName(); if(v) return v; } }catch(e){} return APPVER; }
+function curCode(){ try{ if(window.Android&&Android.versionCode){ var c=parseInt(''+Android.versionCode(),10); if(c>0) return c; } }catch(e){} return APPCODE; }
+function newerEx(){ return UPD.latest && (parseInt(UPD.latest.versionCode,10)||0) > curCode(); }
+function checkUpdate(auto){
+  if(!hasNative()){ UPD.checked=true; UPD.err='网页预览模式无法检测，装 App 后才能用'; updRender(); return; }
+  UPD.busy=true; UPD.err=''; UPD.auto=!!auto; updRender();
+  try{ Android.checkUpdate(); }catch(e){ UPD.busy=false; UPD.err='调用失败'; updRender(); }
+}
+window.__updateInfo=function(raw){
+  UPD.busy=false; UPD.checked=true;
+  if(!raw){ UPD.err='连不上更新服务器，请检查网络'; }
+  else{
+    try{ UPD.latest=JSON.parse(raw); UPD.err=''; }catch(e){ UPD.err='返回内容解析失败'; UPD.latest=null; }
+  }
+  updRender();
+  var bd=document.getElementById('upbadge'); if(bd) bd.hidden=!newerEx();
+  if(newerEx() && UPD.auto) notifyUpdate();
+};
+window.__dlStarted=function(){ UPD.dl=true; updRender(); };
+function toastMsg(msg){
+  var old=document.getElementById('toastbar'); if(old) old.remove();
+  var d=document.createElement('div');
+  d.id='toastbar';
+  d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));z-index:95;background:rgba(20,32,56,.94);color:#fff;border-radius:12px;padding:10px 16px;font-size:12.5px;max-width:86vw;text-align:center';
+  d.textContent=msg;
+  document.body.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.remove(); }, 2600);
+}
+function notifyUpdate(){
+  var old=document.getElementById('toastbar'); if(old) old.remove();
+  var d=document.createElement('div');
+  d.id='toastbar';
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:90;background:#1B3F8F;color:#fff;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(16,35,75,.28);display:flex;align-items:center;gap:10px';
+  d.innerHTML='<span style="flex:1">发现新版本 <b>v'+esc(UPD.latest.versionName||'')+'</b>，点这里更新</span><span style="opacity:.75;font-size:12px">查看</span>';
+  d.onclick=function(){ d.remove(); st.view='about'; render(); setTimeout(function(){ var e=document.getElementById('updbox'); if(e) e.scrollIntoView({block:'center'}); },80); };
+  document.body.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.remove(); }, 8000);
+}
+function updCardHTML(){
+  var cur=curVer(), latest=UPD.latest;
+  var h='<div class="card" style="padding:14px"><div id="updbox"><h2 style="margin-bottom:4px">版本更新</h2>';
+  h+='<div class="uvrow"><span class="muted">当前版本</span><b>v'+esc(cur)+'（code '+curCode()+'）</b></div>';
+  if(latest) h+='<div class="uvrow"><span class="muted">服务器最新</span><b>v'+esc(latest.versionName||'')+'（code '+esc(''+latest.versionCode)+'）</b></div>';
+  if(!hasNative()){
+    h+='<div class="uvstat">网页预览模式：检测更新需要装 App。装好后点右上角 ⟳ 或这里就能查。</div>';
+  }else if(UPD.busy){
+    h+='<div class="uvstat">正在连接服务器…</div>';
+  }else if(UPD.err){
+    h+='<div class="uvstat err">'+esc(UPD.err)+'</div>';
+  }else if(newerEx()){
+    h+='<div class="uvstat new"><b>发现新版本 v'+esc(latest.versionName||'')+'</b><br>'+esc(latest.note||'')+'<br>体积 '+Math.round((latest.size||0)/1024)+' KB，覆盖安装即可，已填的分数和收藏都会保留。</div>';
+  }else if(UPD.checked){
+    h+='<div class="uvstat new">已是最新版本，不用更新。</div>';
+  }else{
+    h+='<div class="uvstat">App 启动时会自动检查一次；也可以点下面手动检测。</div>';
+  }
+  if(newerEx()){
+    h+='<button class="updbtn" data-upddl="1">'+(UPD.dl?'下载中…完成后自动弹出安装':'下载并安装 v'+esc(latest.versionName||'')+'</button>')
+     +'<button class="updbtn ghost" data-updcheck="1" style="margin-top:8px;font-size:13px;padding:10px">重新检测</button>';
+  }else{
+    h+='<button class="updbtn" data-updcheck="1"'+(UPD.busy?' disabled':'')+'>'+(UPD.busy?'检测中…':'检测更新')+'</button>';
+  }
+  h+='<div class="muted" style="font-size:11px;margin-top:9px;line-height:1.6">更新源：GitHub <b>jx0529/gdzk-score</b> ＋ jsDelivr 高速 CDN。如果下载很慢，也可以直接点这个链接用浏览器下：<br><span style="word-break:break-all;color:#3157c8">'+UPDATE_URL+'</span></div>';
+  h+='</div></div>';
+  return h;
+}
+function updRender(){
+  var box=document.getElementById('updbox');
+  if(box){ var y=window.scrollY; box.parentNode.outerHTML=updCardHTML(); window.scrollTo(0,y); }
+  var bd=document.getElementById('upbadge'); if(bd) bd.hidden=!newerEx();
+}
 function viewAbout(){
-  return '<div class="card"><h2>数据来源</h2><div class="note">'
+  return updCardHTML()
+  +'<div class="card"><h2>数据来源</h2><div class="note">'
   +'<b>专科投档分</b>：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》官方公告表，2022–2026 共 5 年，合计 1819 条院校专业组记录。<br><br>'
   +'<b>本科录取分</b>：2026 年各院校录取最低分汇总 + 2022–2025 年本科院校录取分数线汇总（满分 450 的合成总分）。<br><br>'
   +'<b>省控线</b>：广东省招生委员会历年公布文件。<br><br>'
@@ -1695,6 +1793,15 @@ app.addEventListener('click',function(e){
   }
   var ok2=t.closest('[data-onlyknown]');
   if(ok2){ st.onlyKnown=!st.onlyKnown; saveState(); rerenderAnchored('[data-onlyknown]'); return; }
+  var uck=t.closest('[data-updcheck]');
+  if(uck){ checkUpdate(false); return; }
+  var udl=t.closest('[data-upddl]');
+  if(udl){
+    if(!hasNative()){ toastMsg('预览模式无法直接安装，请用下面的链接下载'); return; }
+    try{ Android.downloadApk(UPDATE_URL, (UPD.latest&&UPD.latest.versionName)||''); UPD.dl=true; updRender(); }
+    catch(e){ toastMsg('调起下载失败'); }
+    return;
+  }
   var cop=t.closest('[data-certopen]');
   if(cop){ openSheet(certPickHTML()); return; }
   var cdp=t.closest('[data-certdrop]');
@@ -1846,9 +1953,19 @@ document.getElementById('years').addEventListener('click',function(e){
 document.getElementById('nav').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b) return;
   st.view=b.dataset.v; render();
+  if(st.view==='about' && !UPD.checked && !UPD.busy) checkUpdate(false);
 });
+var upb=document.getElementById('upbtn');
+if(upb) upb.onclick=function(){
+  st.view='about'; render();
+  setTimeout(function(){
+    var e2=document.getElementById('updbox'); if(e2) e2.scrollIntoView({block:'center'});
+    if(!UPD.busy) checkUpdate(false);
+  },80);
+};
 
 render();
+setTimeout(function(){ if(!UPD.checked && !UPD.busy) checkUpdate(true); }, 1800);
 })();
 </script>
 </body>

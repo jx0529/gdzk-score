@@ -1,12 +1,12 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "2.1",
-  "versionCode": 14,
+  "versionName": "2.2",
+  "versionCode": 15,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 107337,
+  "size": 115529,
   "updatedAt": "2026-12-15",
-  "note": "本科证书改为选择页：多选证书/科目/等级，不符的专业直接剔除"
+  "note": "新增版本更新：启动自动检测 + 右上角 ⟳ 手动检测，App 内直接下载安装；修复证书页出现 undefined"
 }

@@ -2,15 +2,20 @@ package com.gdzk.score;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
+import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
@@ -23,9 +28,18 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+
 public class MainActivity extends Activity {
 
     private WebView web;
+    private long dlId = -1L;
+    private BroadcastReceiver dlRecv;
+    private static final String VER_URL =
+            "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/version.json";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -115,13 +129,144 @@ public class MainActivity extends Activity {
                     }
                 });
             }
+
+            @JavascriptInterface
+            public String versionName() {
+                try {
+                    return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                } catch (Exception e) {
+                    return "";
+                }
+            }
+
+            @JavascriptInterface
+            public String versionCode() {
+                try {
+                    return String.valueOf(
+                            getPackageManager().getPackageInfo(getPackageName(), 0).versionCode);
+                } catch (Exception e) {
+                    return "0";
+                }
+            }
+
+            @JavascriptInterface
+            public void checkUpdate() {
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        String res = "";
+                        HttpURLConnection c = null;
+                        try {
+                            c = (HttpURLConnection) new URL(VER_URL).openConnection();
+                            c.setConnectTimeout(8000);
+                            c.setReadTimeout(8000);
+                            c.setRequestProperty("User-Agent", "gdzk-android");
+                            c.setInstanceFollowRedirects(true);
+                            if (c.getResponseCode() == 200) {
+                                InputStream in = c.getInputStream();
+                                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                                byte[] b = new byte[4096];
+                                int n;
+                                while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+                                in.close();
+                                res = bo.toString("UTF-8");
+                            }
+                        } catch (Throwable ignored) {
+                            res = "";
+                        } finally {
+                            if (c != null) c.disconnect();
+                        }
+                        final String out = res.replace("\\", "\\\\")
+                                .replace("'", "\\'")
+                                .replace("\r", " ")
+                                .replace("\n", " ");
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (web == null) return;
+                                web.evaluateJavascript(
+                                        "try{window.__updateInfo&&window.__updateInfo('" + out + "')}catch(e){}",
+                                        null);
+                            }
+                        });
+                    }
+                }).start();
+            }
+
+            @JavascriptInterface
+            public void downloadApk(final String url, final String verName) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        doDownload(url, verName);
+                    }
+                });
+            }
         }, "Android");
+
+        registerDlReceiver();
 
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             getWindow().setStatusBarColor(Color.parseColor("#1B3F8F"));
+        }
+    }
+
+    private void doDownload(String url, String verName) {
+        try {
+            if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                toast("请先允许本应用「安装未知应用」");
+                startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName())));
+                return;
+            }
+            DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm == null) { toast("系统下载服务不可用"); return; }
+            String fname = "gdzk-score-" + (verName == null ? "new" : verName) + ".apk";
+            DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+            r.setTitle("3+证书 分数线定位 " + (verName == null ? "" : verName));
+            r.setDescription("正在下载新版本…");
+            r.setMimeType("application/vnd.android.package-archive");
+            r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            r.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, fname);
+            dlId = dm.enqueue(r);
+            toast("开始下载，完成后会自动弹出安装");
+            if (web != null) {
+                web.evaluateJavascript("try{window.__dlStarted&&window.__dlStarted()}catch(e){}", null);
+            }
+        } catch (Throwable e) {
+            toast("下载失败：" + e.getClass().getSimpleName());
+        }
+    }
+
+    private void registerDlReceiver() {
+        dlRecv = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context ctx, Intent intent) {
+                try {
+                    long id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L);
+                    if (id != dlId || dlId < 0) return;
+                    DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                    if (dm == null) return;
+                    Uri u = dm.getUriForDownloadedFile(id);
+                    if (u == null) { toast("下载失败，请重试"); return; }
+                    Intent it = new Intent(Intent.ACTION_VIEW);
+                    it.setDataAndType(u, "application/vnd.android.package-archive");
+                    it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(it);
+                } catch (Throwable e) {
+                    toast("请到「文件管理」里手动安装下载好的 apk");
+                }
+            }
+        };
+        IntentFilter f = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(dlRecv, f, Context.RECEIVER_EXPORTED);
+        } else {
+            registerReceiver(dlRecv, f);
         }
     }
 
@@ -187,6 +332,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        try { if (dlRecv != null) unregisterReceiver(dlRecv); } catch (Exception ignored) {}
         if (web != null) {
             web.destroy();
             web = null;

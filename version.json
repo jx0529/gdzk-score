@@ -1,15 +1,15 @@
 {
  "name": "广东3+证书分数线定位",
  "package": "com.gdzk.score",
- "versionName": "5.8",
- "versionCode": 52,
+ "versionName": "5.9",
+ "versionCode": 53,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 156615,
- "updatedAt": "2026-12-15",
- "note": "账号接口迁到自有域名 api.xinyu828.asia，workers.dev 作备用自动切换",
- "apkUrl": "https://aka.doubaocdn.com/s/MOEUygZIdu",
+ "updatedAt": "2026-12-16",
+ "note": "授权码卡片内显示本卡使用记录：谁用过、什么设备、什么时间、几次",
+ "apkUrl": "https://aka.doubaocdn.com/s/AwHkiOJEyl",
  "force": false,
  "forceBelow": 40
 }

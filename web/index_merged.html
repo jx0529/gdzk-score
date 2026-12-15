@@ -2304,6 +2304,7 @@ function notifyUpdate(){
   setTimeout(function(){ if(d.parentNode) d.remove(); }, 8000);
 }
 function updCardHTML(){
+  if(!hasNative()) return '';   /* 网页版没有安装包，不显示更新模块 */
   var cur=curVer(), latest=UPD.latest;
   var h='<div class="card" style="padding:14px"><div id="updbox"><h2 style="margin-bottom:4px">版本更新</h2>';
   h+='<div class="uvrow"><span class="muted">当前版本</span><b>v'+esc(cur)+'</b></div>';

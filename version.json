@@ -1,13 +1,13 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "2.4",
-  "versionCode": 18,
+  "versionName": "2.5",
+  "versionCode": 19,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 115529,
+  "size": 119625,
   "updatedAt": "2026-12-15",
-  "note": "院校卡片显示专业组分数区间与最低组，避免把某校最低组误当全校线；补齐 98 所院校官网/电话/地址；数据全量复核",
+  "note": "专业组下显示组名与所含专业；详情页提示最低分来自哪个组",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }

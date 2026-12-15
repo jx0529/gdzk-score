@@ -251,6 +251,8 @@ header{position:relative}
 .kv .box .k{font-size:10.5px;color:var(--sub)}
 .kv .box .v{font-size:16px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
 .grow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f2f5fa;font-size:13px}
+.warnbox{margin:10px 0 0;padding:9px 11px;background:#fff8e8;border:1px solid #ffe2a8;border-radius:7px;font-size:12px;line-height:1.6;color:#8a5b00}
+.gm{font-size:11px;line-height:1.55;color:#7b869c;padding:0 0 9px 0;border-bottom:1px solid #f2f5fa;margin-top:-4px}
 .grow:last-child{border-bottom:0}
 .grow .g{font-weight:800;color:#3c4a63;width:52px;font-variant-numeric:tabular-nums}
 .grow .p{color:var(--sub);font-size:11.5px;flex:1}
@@ -1635,6 +1637,19 @@ function majorsHTML(code){
   h+='</div>';
   return h;
 }
+function gmLine(code,grp){
+  var k=String(grp);
+  var GN=(DATA.gn||{})[code]||{}, GM=(DATA.gm||{})[code]||{};
+  var gn=GN[k], gm=GM[k];
+  var pre = gn?('<b style="color:#2f5cf6">'+esc(gn)+'</b>'+(gm&&gm.length?'　':'') ) : '';
+  if(!gm||!gm.length){
+    return pre ? pre : '该组专业：官方未按组公布明细，需查学校官网招生计划表或《招生专业目录》';
+  }
+  var max=8;
+  var t=gm.slice(0,max).map(esc).join('、');
+  if(gm.length>max) t+=' 等 '+gm.length+' 个';
+  return pre + '含 '+t;
+}
 function openSchool(code){
   var sc=S[code], d=IX[st.year][code];
   if(!d) return;
@@ -1650,6 +1665,15 @@ function openSchool(code){
    +'<div class="box"><div class="k">计划 / 组数</div><div class="v">'+d.plan+' / '+d.gt+'</div></div></div>'
    +'<div class="avgstrip"><div><div class="k">五年最低分均值</div><div class="v">'+(avg5==null?'—':avg5)+'</div></div>'
    +'<div><div class="k">'+st.year+' 各组最低分均值</div><div class="v">'+(avgG==null?'—':avgG)+'</div></div></div>';
+  if(d.groups&&d.groups.length>1){
+    var asc=d.groups.slice().sort(function(a,b){return a[4]-b[4];});
+    var lo=asc[0], nx=asc[1];
+    if(nx[4]-lo[4]>=8){
+      var gn=(DATA.gn||{})[code]||{}; var lon=gn[String(lo[1])]||'';
+      h+='<div class="warnbox">上面的 <b>'+lo[4]+' 分</b> 只来自 <b>'+lo[1]+' 组'+(lon?'（'+esc(lon)+'）':'')+'</b>，'
+        +'该校其余 '+(asc.length-1)+' 个组在 <b>'+nx[4]+'–'+asc[asc.length-1][4]+' 分</b> 之间。报志愿看组，不看学校。</div>';
+    }
+  }
   h+=infoHTML(code);
   h+=majorsHTML(code);
   h+='<div class="muted" style="margin:16px 0 2px">'+st.year+' 年各专业组投档情况（按分数排序）</div>';
@@ -1659,7 +1683,8 @@ function openSchool(code){
     var stat = gap>=0 ? '满档' : '缺 '+(-gap)+' 人';
     h+='<div class="grow"><span class="g">'+g[1]+' 组</span>'
       +'<span class="p">计划 '+g[2]+' · 投档 '+g[3]+' · '+stat+'</span>'
-      +'<span class="s">'+g[4]+'</span><span class="r">'+fmt(g[5])+'</span></div>';
+      +'<span class="s">'+g[4]+'</span><span class="r">'+fmt(g[5])+'</span></div>'
+      +(st.year==='2026'?'<div class="gm">'+gmLine(code,g[1])+'</div>':'');
   });
   h+='</div>';
   h+='<div class="muted" style="margin:18px 0 6px">五年最低投档分</div>';

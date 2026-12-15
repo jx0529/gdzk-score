@@ -638,14 +638,19 @@ function buildList(){
     if(dirActive() && st.onlyKnown && ms!=='ok') return;
     var gmins=d.groups.map(function(g){return g[4];}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;});
     var eq0=(st.rank?scoreOfRank(st.year,st.rank):st.score);
-    var pick=d.groups;
-    var dg=(st.major||dirActive())?dirGroups(code):null;
-    if(dg && dg.length){ pick=d.groups.filter(function(g){ return dg.indexOf(String(g[1]))>=0; }); }
+    var pick=d.groups, noGrp=false;
+    if(st.major||dirActive()){
+      var dg=dirGroups(code), gAll=yearGM()[code];
+      var cov=gAll?Object.keys(gAll).length:0;
+      if(dg && dg.length){ pick=d.groups.filter(function(g){ return dg.indexOf(String(g[1]))>=0; }); }
+      else if(cov>=d.gt){ ms='miss'; noGrp=true; }
+      else { ms='noData'; noGrp=true; }
+    }
     var best=null;
     pick.forEach(function(g){ if(g[4]==null) return; var dd=Math.abs(g[4]-eq0); if(!best||dd<best.dd) best={g:g,dd:dd}; });
     out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms,
       gmin:gmins, g2:gmins.length>1?gmins[1]:null, gmax:gmins.length?gmins[gmins.length-1]:null,
-      bg:best?best.g[1]:null, bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank,
+      bg:best?best.g[1]:null, bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank, noGrp:noGrp,
       lowGroup:(d.groups.filter(function(g){return g[4]===d.min;})[0]||[])[1]||null});
   });
   return out;
@@ -716,6 +721,7 @@ function rowHTML(x){
   d=Math.round(d);
   dcls=d>0?'up':'dn';
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
+  if((st.major||dirActive()) && x.noGrp){ dcls='none'; dtxt='专业组未知'; }
   var faved=st.fav.indexOf(x.code)>=0;
   return '<div class="row" data-code="'+x.code+'">'
     +'<div class="rowmain">'
@@ -726,8 +732,11 @@ function rowHTML(x){
       +'<div style="margin-top:5px">'+spark(trend(x.code))+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
-    +'<div class="rowright"><div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
-      +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>'
+    +'<div class="rowright">'
+      +(((st.major||dirActive()) && x.noGrp)
+        ? '<div class="sc" style="color:#c3cbd8">—</div><div class="rk">'+(x.ms==='miss'?'该校该年无此大类':'组↔专业未收录')+'</div>'
+        : '<div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
+          +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>')
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
 }

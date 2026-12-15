@@ -1,13 +1,13 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "3.1",
-  "versionCode": 25,
+  "versionName": "3.2",
+  "versionCode": 26,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 123721,
   "updatedAt": "2026-12-15",
-  "note": "专业组与专业明细按年份隔离：2026 的数据不会出现在 2025/2024 里；选专业大类后只按该大类的组算分",
+  "note": "选专业大类后，没收录组↔专业的院校不再显示分数（避免拿别的专业分数冒充）",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }

@@ -1,0 +1,1114 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head>
+
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广东省2026年春季高考招生计划表-东莞职业技术学院招生信息网</title><META Name="keywords" Content="东莞职业技术学院招生信息网,广东省,广东,2026,20,春季高考招生,春季高考,春季,高考,考招生,招生计划,招生,生计,计划表,计划" />
+<META Name="description" Content="2026年广东省春季高考各专业招生计划表（依据学考成绩、3+证书）一、高职依据学业水平成绩录取（普通类）专业组代码专业代码专业名称计划数学费（元/学年）所属学院就读地点备注602701护理366410元/学年卫生健康学院道滘校区不招色盲色弱702康复辅助器具技术206410元/学年卫生健康学院道滘校区不招色盲色弱703康复治疗技术206410元/学年卫生健康学院道滘校区不招色盲色弱704药学236410元/学年卫生健康学院道滘校区不招色盲色弱6..." />
+
+    
+     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <link href="../../template_files/1/lib/css/public.min.css" rel="stylesheet" type="text/css">
+    <!-- <script type="text/javascript" src="template_files/1/lib/js/jquery-2.1.0.js"></script> -->
+    <script type="text/javascript" src="../../template_files/1/lib/js/jquery.js"></script>
+    <link href="../../css/style.min.css" rel="stylesheet" type="text/css">
+
+    <script type="text/javascript" src="../../js/jquery.SuperSlide.2.1.1.js"></script> 
+<!--Announced by Visual SiteBuilder 9-->
+<link rel="stylesheet" type="text/css" href="../../_sitegray/_sitegray_d.css" />
+<script language="javascript" src="../../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307c78475c5357574200000003425c -->
+<link rel="stylesheet" type="text/css" href="../../content.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/vsbscreen.min.js" id="_vsbscreen" devices="pc|pad"></script>
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1102,'/content.jsp',2036,1338720563)</script>
+</head>
+<body>
+    <div class="top"></div>
+    <div class="header-area">
+ 
+        <div class="web13 header no_mobile">
+            <div class="logo">
+       
+<a href="../../index.htm" title="招生信息网"><img src="../../images/logoblue.png"></a>    
+            </div>
+         <div class="header-right">
+    <div class="fl">            
+         <script language="javascript" src="/system/resource/js/dynclicks.js"></script><div class="qrcode">
+   <img src="../../images/gongzhonghao202301.jpg">
+
+<div>
+   东职院招就办微信公众号
+</div>
+</div>
+  </div>               
+        <div class="fl">
+            <div class="header-link">
+    
+            </div>
+            <div class="search-box" id="p-search">
+          
+
+
+
+
+
+<form action="../../searchlist.jsp?wbtreeid=1102" method="post" name="a244279a" onsubmit="return subsearchdataa244279a()">
+  <input type="hidden" name="Find" value="find"><input type="hidden" name="entrymode" value="1"><input type="hidden" id="INTEXT2" name="INTEXT2" value=""><input type="hidden" name="news_search_code">
+       <span id="intextspana244279a"></span>
+       <iframe id="intextframea244279a" src="about:blank" scrolling="no" frameborder="0" style="position:absolute;top:0px;left:0px;display:none;"></iframe>
+       <input name="INTEXT" class="search-txt fl" type="text">
+       <input class="search-btn fl" type="submit" value="">   
+</form>
+<script>
+String.prototype.trim　= function()       
+{              
+    var t = this.replace(/(^\s*)|(\s*$)/g, "");     
+    return t.replace(/(^　*)|(　*$)/g, "");     
+}
+function subsearchdataa244279a()
+{ 
+    if(document.a244279a.INTEXT.value.trim()=="")
+    {
+         alert("请输入查询关键字！");
+         return false;
+    }
+    if(checkDataa244279a(document.a244279a))
+    {
+       return true;  
+    }
+    return false;
+}       
+</script>
+
+    <script language="javascript" src="../../_dwr/engine.js"></script>
+    <script language="javascript" src="../../_dwr/util.js"></script>
+    <script language="javascript" src="../../_dwr/interface/NewsSearchDWR.js"></script>
+    <script language="javascript" src="/system/resource/js/vsb_news_search.js"></script>
+    <script language="javascript" src="/system/resource/js/vsb_news_search_entry.js"></script>
+    <script language="javascript" src="/system/resource/js/language.js"></script>
+    <script language="javascript" src="/system/resource/js/base64.js"></script>
+    <script language="javascript" src="/system/resource/js/formfunc.js"></script>    
+    <script>    
+    news_searcha244279a = new vsb_news_search();
+    news_searcha244279a.isShowCode=false;
+    news_searcha244279a.tooltipid = 'tooltipa244279a';
+    news_searcha244279a.apptag = 'intextspana244279a';
+    news_searcha244279a.frametag = 'intextframea244279a';
+    news_search_entrya244279a = new vsb_news_search_entry();
+    news_search_entrya244279a.formname = "a244279a";
+    news_search_entrya244279a.news_search_obj = news_searcha244279a; 
+    news_search_entrya244279a.querytxtsize = 155
+    news_search_entrya244279a.yzmts ="您的查询过于频繁，请输入验证码后继续查询";
+    news_search_entrya244279a.qdstyle ="";
+    news_search_entrya244279a.qdname = "确定";
+    news_search_entrya244279a.qxstyle = "";
+    news_search_entrya244279a.qxname = "取消";
+    news_search_entrya244279a.showstr='请输入查询验证码！';    
+    function checkDataa244279a(formname)
+    {    
+        return news_search_entrya244279a.checkdata(formname)   
+    }
+    </script>
+ 
+
+
+            </div>
+        </div>
+    </div>
+   </div>
+</div>
+    
+ <div class="menu-area no_mobile">
+    <div class="web13">
+          <ul class="p-nav">
+    <li><a href="../../index.htm" title="本站首页">本站首页</a>
+    </li>
+    <li><a href="https://www.dgpt.edu.cn" target="_blank" title="学院主页">学院主页</a>
+    </li>
+    <li><a href="../../xjgkxx.htm" title="春季高考">春季高考</a>
+    </li>
+    <li><a href="../../xgkgxx.htm" title="夏季高考">夏季高考</a>
+    </li>
+    <li><a href="../../zszc.htm" title="招生章程">招生章程</a>
+    </li>
+    <li><a href="../../zsjh.htm" title="招生计划">招生计划</a>
+    </li>
+    <li><a href="../../zyjs.htm" title="专业介绍">专业介绍</a>
+    </li>
+    <li><a href="https://job.dgpt.edu.cn/wx/index/nan-dong" target="_blank" title="录取查询">录取查询</a>
+    </li>
+    <li><a href="http://erp.dgpt.edu.cn/detach.portal?.pen=zsgl.zzzsxscx&.pmn=view" target="_blank" title="成绩查询">成绩查询</a>
+    </li>
+    <li><a href="https://xsc.dgpt.edu.cn/" target="_blank" title="学工首页">学工首页</a>
+    </li>
+</ul>
+
+     </div>
+</div>
+    <div class="main">
+        <div class="web13">
+
+                 <div class="main-area">
+                <div class="left-menu no_mobile">
+                      
+
+
+
+
+ <div class="menu-title">
+                        <span>相关信息</span>
+                    </div>
+                                    <div class="menu-list">
+    <ul>
+                    <li title="本站首页">
+            <a href="../../index.htm" target="_blank" }>本站首页</a>
+            </li>
+            <li title="学院主页">
+            <a href="https://www.dgpt.edu.cn" target="_blank" }>学院主页</a>
+            </li>
+            <li title="春季高考">
+            <a href="../../xjgkxx.htm" target="_blank" }>春季高考</a>
+            </li>
+            <li title="夏季高考">
+            <a href="../../xgkgxx.htm" target="_blank" }>夏季高考</a>
+            </li>
+            <li title="招生章程">
+            <a href="../../zszc.htm" target="_blank" }>招生章程</a>
+            </li>
+            <li title="招生计划">
+            <a href="../../zsjh.htm" target="_blank" }>招生计划</a>
+            </li>
+            <li title="专业介绍">
+            <a href="../../zyjs.htm" target="_blank" }>专业介绍</a>
+            </li>
+            <li title="录取查询">
+            <a href="https://job.dgpt.edu.cn/wx/index/nan-dong" target="_blank" }>录取查询</a>
+            </li>
+            <li title="成绩查询">
+            <a href="http://erp.dgpt.edu.cn/detach.portal?.pen=zsgl.zzzsxscx&.pmn=view" target="_blank" }>成绩查询</a>
+            </li>
+            <li title="学工首页">
+            <a href="https://xsc.dgpt.edu.cn/" target="_blank" }>学工首页</a>
+            </li>
+    </ul>
+</div>
+                </div>
+                <div class="subpage-right">
+                <div class="content-area">
+                    <div class="content-add">
+                       
+
+
+
+ <span class="subject no_mobile">
+      相关信息
+  </span>                
+                      <span class="dqwz">当前位置：
+         <a href="../../index.htm">本站首页</a>
+        >
+        正文
+           
+                    </div>
+  
+                   <div class="conlist">
+                       <div id="contentdetail">
+
+                     
+<script language="javascript" src="../../_dwr/interface/NewsvoteDWR.js"></script><script language="javascript" src="/system/resource/js/news/newscontent.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><form name="_newscontent_fromname"><script language="javascript" src="/system/resource/js/jquery/jquery-latest.min.js"></script>
+<div>
+ <div class="title">广东省2026年春季高考招生计划表</div>
+ <div class="attr">
+    <span>2026-02-28</span>
+    <span> </span>
+    <span></span>
+</div>
+    
+      <div class="content">
+        <div id="vsb_content"><div class="v_news_content">
+<table cellspacing="0" width="1120">
+ <tbody>
+  <tr class="firstRow" style="height:59px">
+   <td width="1121" valign="top" colspan="8" style="padding: 0px 7px; border-width: initial; border-style: none; border-color: initial;"><p style="text-align:center;vertical-align:top"><strong><span style="font-size: 32px">2026年广东省春季高考各专业招生计划表（依据学考成绩、3+证书）</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="1121" valign="center" colspan="8" style="padding: 0px 7px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(244, 179, 130);"><p style="vertical-align: middle"><strong><span style="font-size: 19px">一、高职依据学业水平成绩录取（普通类）</span></strong></p></td>
+  </tr>
+  <tr style="height:48px">
+   <td width="82" valign="center" style="padding: 0px 7px; border-left: 1px solid rgb(0, 0, 0); border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="vertical-align: middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业组</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px">代码</span></strong></p></td>
+   <td width="69" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业代码</span></strong></p></td>
+   <td width="182" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业名称</span></strong></p></td>
+   <td width="53" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">计划数</span></strong></p></td>
+   <td width="107" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">学费</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><span style="font-family:宋体">（元</span><span style="font-family:宋体">/学年）</span></span></strong></p></td>
+   <td width="153" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">所属学院</span></strong></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">就读地点</span></strong></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">备注</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="4" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">602</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">701</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">护理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">36</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">702</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">康复辅助器具技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">703</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">康复治疗技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">704</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">药学</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">23</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap rowspan="10" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">603</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">706</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">大数据技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">707</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息工程技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">50</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">708</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">工业互联网技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">43</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">709</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">工业机器人技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">713</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">计算机应用技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">43</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">715</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">区块链技术应用</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">31</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">716</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能技术应用</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">718</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">物联网应用技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">721</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">园林工程技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">25</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">第一学年松山湖校区，第二、三学年大岭山校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">722</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能产品开发与应用</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="9" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">607</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">705</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">包装策划与设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">47</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="vertical-align: middle"><span style="font-size: 15px">因用人单位可能对考生身体素质有要求，请色盲色弱的考生慎重报考</span></p></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">710</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">供应链运营</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">720</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">印刷媒体技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">47</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="vertical-align: middle"><span style="font-size: 15px">因用人单位可能对考生身体素质有要求，请色盲色弱的考生慎重报考</span></p></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">725</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">传播与策划</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">726</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">大数据与会计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">727</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子商务</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">52</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">728</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">金融服务与管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">23</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:57px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">729</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">现代物流管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">730</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">政府采购管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">23</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">611</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">737</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">大数据与会计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">25</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">19000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="vertical-align: middle"><span style="font-size: 15px"><span style="font-family:宋体">与澳大利亚新南威尔士州</span><span style="font-family:宋体">TAFE学院联合培养项目，具体培养模式和学习费用请查看学校网站</span></span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="7" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">612</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">711</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">机电一体化技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">40</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">712</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">机械制造及自动化</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">26</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">714</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">建筑智能化工程技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">717</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">数字化设计与制造技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">25</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">719</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">新能源汽车技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">17</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">723</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能建造技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">60</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">第一学年松山湖校区，第二、三学年大岭山校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">724</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造装备技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">40</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="1121" valign="center" colspan="8" style="padding: 0px 7px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(244, 179, 130);"><p style="vertical-align: middle"><strong><span style="font-size: 19px">二、高职依据学业水平成绩录取（体育术科类）</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="82" valign="center" style="padding: 0px 7px; border-left: 1px solid rgb(0, 0, 0); border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="vertical-align: middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业组</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px">代码</span></strong></p></td>
+   <td width="69" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业代码</span></strong></p></td>
+   <td width="182" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业名称</span></strong></p></td>
+   <td width="53" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">计划数</span></strong></p></td>
+   <td width="107" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">学费</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><span style="font-family:宋体">（元</span><span style="font-family:宋体">/学年）</span></span></strong></p></td>
+   <td width="153" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">所属学院</span></strong></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">就读地点</span></strong></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">备注</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="3" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">608</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">731</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">社会体育</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">732</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">体育运营与管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">50</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">733</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">运动健康指导</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">30</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="1121" valign="center" colspan="8" style="padding: 0px 7px; border-width: initial; border-style: none; border-color: initial; background: rgb(244, 179, 130);"><p style="vertical-align: middle"><strong><span style="font-size: 19px">三、高职依据学业水平成绩录取（美术术科类）</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="82" valign="center" style="padding: 0px 7px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="vertical-align: middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业组</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px">代码</span></strong></p></td>
+   <td width="69" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业代码</span></strong></p></td>
+   <td width="182" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业名称</span></strong></p></td>
+   <td width="53" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">计划数</span></strong></p></td>
+   <td width="107" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">学费</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><span style="font-family:宋体">（元</span><span style="font-family:宋体">/学年）</span></span></strong></p></td>
+   <td width="153" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">所属学院</span></strong></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">就读地点</span></strong></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">备注</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="3" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">609</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">734</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">产品艺术设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">37</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">735</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">服装与服饰设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">2</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">736</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">家具艺术设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">18</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="1121" valign="center" colspan="8" style="padding: 0px 7px; border-width: initial; border-style: none; border-color: initial; background: rgb(244, 179, 130);"><p style="vertical-align: middle"><strong><span style="font-size: 19px"><span style="font-family:宋体">四、高职</span><span style="font-family:宋体">3+证书统考（中职生）</span></span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="82" valign="center" style="padding: 0px 7px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="vertical-align: middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业组</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px">代码</span></strong></p></td>
+   <td width="69" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业代码</span></strong></p></td>
+   <td width="182" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业名称</span></strong></p></td>
+   <td width="53" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">计划数</span></strong></p></td>
+   <td width="107" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">学费</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><span style="font-family:宋体">（元</span><span style="font-family:宋体">/学年）</span></span></strong></p></td>
+   <td width="153" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">所属学院</span></strong></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">就读地点</span></strong></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">备注</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="4" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">802</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">902</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">护理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">13</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">903</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">康复辅助器具技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">904</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">药学</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">905</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">康复治疗技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">卫生健康学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">道滘校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲色弱</span></p></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap rowspan="9" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">803</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">906</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">物联网应用技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">907</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">计算机应用技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">17</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">908</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能技术应用</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">12</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">914</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">大数据技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">18</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">916</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">工业互联网技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">17</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">917</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能产品开发与应用</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">918</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">区块链技术应用</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">19</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">921</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息工程技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">17</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">922</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">工业机器人技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">17</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子信息学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="9" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">804</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">909</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">包装策划与设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">13</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="vertical-align: middle"><span style="font-size: 15px">因用人单位可能对考生身体素质有要求，请色盲色弱的考生慎重报考</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">910</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">印刷媒体技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">13</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="vertical-align: middle"><span style="font-size: 15px">因用人单位可能对考生身体素质有要求，请色盲色弱的考生慎重报考</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">915</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">供应链运营</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">9</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">924</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">政府采购管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">9</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">925</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">金融服务与管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">926</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">大数据与会计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">927</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">电子商务</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">18</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">928</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">传播与策划</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">7</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">929</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">现代物流管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">18</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="3" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">811</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">933</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">家具艺术设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">7</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">934</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">产品艺术设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">12</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">935</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">服装与服饰设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">2</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">812</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">936</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">大数据与会计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">12</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">19000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">商学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><p style="vertical-align: middle"><span style="font-size: 15px"><span style="font-family:宋体">与澳大利亚新南威尔士州</span><span style="font-family:宋体">TAFE学院联合培养项目，具体培养模式和学习费用请查看学校网站</span></span></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="6" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">815</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">911</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">机械制造及自动化</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">9</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:39px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">912</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造装备技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">913</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">机电一体化技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">18</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">919</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">数字化设计与制造技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">920</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">新能源汽车技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">8</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">智能制造学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">923</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">建筑智能化工程技术</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">18</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">人工智能学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap rowspan="3" style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">808</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">930</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">体育运营与管理</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">20</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5250元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:53px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">931</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">社会体育</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">932</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">运动健康指导</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0);background:rgb(210,244,242)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: none; border-bottom: 1px solid rgb(0, 0, 0); background: rgb(210, 244, 242);"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="1121" valign="center" colspan="8" style="padding: 0px 7px; border-width: initial; border-style: none; border-color: initial; background: rgb(244, 179, 130);"><p style="vertical-align: middle"><strong><span style="font-size: 19px"><span style="font-family:宋体">五、高职</span><span style="font-family:宋体">3+证书统考（退役士兵）</span></span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="82" valign="center" style="padding: 0px 7px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="vertical-align: middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业组</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px">代码</span></strong></p></td>
+   <td width="69" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业代码</span></strong></p></td>
+   <td width="182" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业名称</span></strong></p></td>
+   <td width="53" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">计划数</span></strong></p></td>
+   <td width="107" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">学费</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><span style="font-family:宋体">（元</span><span style="font-family:宋体">/学年）</span></span></strong></p></td>
+   <td width="153" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">所属学院</span></strong></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">就读地点</span></strong></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">备注</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">813</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">938</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">社会体育</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">5</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">6410元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">教育与体育学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:none;border-top:none;border-bottom:none"><br></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="1121" valign="center" colspan="8" style="padding: 0px 7px; border-width: initial; border-style: none; border-color: initial; background: rgb(244, 179, 130);"><p style="vertical-align: middle"><strong><span style="font-size: 19px"><span style="font-family:宋体">六、高职</span><span style="font-family:宋体">3+证书统考（西藏新疆班）</span></span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td width="82" valign="center" style="padding: 0px 7px; border-width: 1px; border-style: solid; border-color: rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="vertical-align: middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业组</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px">代码</span></strong></p></td>
+   <td width="69" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业代码</span></strong></p></td>
+   <td width="182" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">专业名称</span></strong></p></td>
+   <td width="53" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">计划数</span></strong></p></td>
+   <td width="107" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">学费</span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><br></span></strong><strong><span style="color: rgb(255, 255, 255);font-size: 15px"><span style="font-family:宋体">（元</span><span style="font-family:宋体">/学年）</span></span></strong></p></td>
+   <td width="153" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">所属学院</span></strong></p></td>
+   <td width="170" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">就读地点</span></strong></p></td>
+   <td width="305" valign="center" style="padding: 0px 7px; border-left: none; border-right: 1px solid rgb(0, 0, 0); border-top: 1px solid rgb(0, 0, 0); border-bottom: 1px solid rgb(0, 0, 0); background: rgb(53, 123, 239);"><p style="text-align:center;vertical-align:middle"><strong><span style="color: rgb(255, 255, 255);font-size: 15px">备注</span></strong></p></td>
+  </tr>
+  <tr style="height:37px">
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:1px solid rgb(0,0,0);border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">814</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">937</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">服装与服饰设计</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">32</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">10000元/学年</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">创意设计与传媒学院</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">松山湖校区</span></p></td>
+   <td valign="center" nowrap style="padding:0 7px 0 7px ;border-left:none;border-right:1px solid rgb(0,0,0);border-top:none;border-bottom:1px solid rgb(0,0,0)"><p style="text-align:center;vertical-align:middle"><span style="font-size: 15px">不招色盲</span></p></td>
+  </tr>
+ </tbody>
+</table>
+<p><br></p>
+</div></div>
+       </div>
+           <div class="prenext">
+    <p align="right">
+        上一条：<a href="2038.htm">转载|  2026年普通高等学校春季考试招生志愿填报将于3月12日开始</a></p>
+      <p align="right">
+        下一条：<a href="2031.htm">东莞职业技术学院2026年自主招生（现代学徒制试点）计划</a>
+    </p>
+      </div>
+
+    <p align="right">【<a href="javascript:window.opener=null;window.open('','_self');window.close();">关闭</a>】</p>
+
+</form>
+
+               </div>
+               </div>
+               </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-area">
+        <div class="web">
+            <div class="copy-area">
+                   <!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<p>版权所有©东莞职业技术学院 | 地址:广东省东莞市松山湖区大学路3号 | 邮编:523808 招生：0769-23306889 传真:0769-23306887 
+邮箱：zsb@dgpt.edu.cn</p> 
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="../../js/index.js"></script>
+
+
+
+</div>
+
+</body></html>

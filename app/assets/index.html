@@ -1641,6 +1641,7 @@ function gmLine(code,grp){
   var k=String(grp);
   var GN=(DATA.gn||{})[code]||{}, GM=(DATA.gm||{})[code]||{};
   var gn=GN[k], gm=GM[k];
+  var SRC=(DATA.gsrc||{})[code]||{}, src=String(SRC[k]||'');
   var pre = gn?('<b style="color:#2f5cf6">'+esc(gn)+'</b>'+(gm&&gm.length?'　':'') ) : '';
   if(!gm||!gm.length){
     return pre ? pre : '该组专业：官方未按组公布明细，需查学校官网招生计划表或《招生专业目录》';
@@ -1648,7 +1649,7 @@ function gmLine(code,grp){
   var max=8;
   var t=gm.slice(0,max).map(esc).join('、');
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
-  return pre + '含 '+t;
+  return pre + '含 ' + t + (src==='1' ? '<span style="color:#6b9c6b">（学校官网计划表）</span>' : '<span style="color:#a0a8b8">（征集志愿公布，非全组）</span>');
 }
 function openSchool(code){
   var sc=S[code], d=IX[st.year][code];

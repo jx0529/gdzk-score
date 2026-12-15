@@ -651,6 +651,7 @@ function buildList(){
     out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms,
       gmin:gmins, g2:gmins.length>1?gmins[1]:null, gmax:gmins.length?gmins[gmins.length-1]:null,
       bg:best?best.g[1]:null, bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank, noGrp:noGrp,
+      glo:gmins.length?gmins[0]:null, ghi:gmins.length?gmins[gmins.length-1]:null,
       lowGroup:(d.groups.filter(function(g){return g[4]===d.min;})[0]||[])[1]||null});
   });
   return out;
@@ -667,7 +668,13 @@ function resHTML(){
   var chong=[],wen=[],bao=[],miss=[],far=[];
   var eq=rk?scoreOfRank(st.year,rk):s;
   list.forEach(function(x){
-    var d=(x.bmin!=null?x.bmin:x.min)-eq;
+    var d;
+    if(x.noGrp){
+      var lo=(x.glo!=null?x.glo:x.min), hi=(x.ghi!=null?x.ghi:x.min);
+      d = (eq<lo? lo-eq : (eq>hi? hi-eq : 0));
+    }else{
+      d=(x.bmin!=null?x.bmin:x.min)-eq;
+    }
     x.diff=d;
     if(d>18) miss.push(x);
     else if(d>0) chong.push(x);
@@ -688,6 +695,7 @@ function resHTML(){
   h+=sec('稳','#0f9d58','稳妥 · 与你的位置相当',wen,'');
   h+=sec('保','#2f5cf6','保底 · 明显低于你',bao,'按往年线从高到低');
   if(seniorCut||far.length) h+='<div class="muted" style="padding:8px 2px 0;font-size:11.5px">另有 '+(seniorCut+far.length)+' 所院校的所有组都比你低 50 分以上，填了纯浪费志愿位，已省略</div>';
+  if(list.some(function(x){return x.noGrp;})) h+='<div class="muted" style="padding:8px 2px 0;font-size:11.5px">标“组区间”的院校：该年「组↔专业」还没收录，只能给出它所有组的分数区间，具体哪个组是你的专业，需对照《招生专业目录》。</div>';
   if(miss.length) h+=sec('miss','#98a2b3','高于你 · 仅供参考',miss,'这些院校往年线明显高于你的位置');
   if(!bao.length) h+='<div class="muted" style="padding:10px 2px 0;font-size:11.5px">你的位置已在收录院校的最末，没有更“保”的组可选，重点看上面的稳和冲。</div>';
   return h;
@@ -717,11 +725,11 @@ function majLine(code){
 }
 function rowHTML(x){
   var dtxt, dcls;
-  var d=(x.bmin!=null?x.bmin:x.min)-(st.rank?scoreOfRank(st.year,st.rank):st.score);
+  var d=(x.diff!=null? x.diff : ((x.bmin!=null?x.bmin:x.min)-(st.rank?scoreOfRank(st.year,st.rank):st.score)));
   d=Math.round(d);
   dcls=d>0?'up':'dn';
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
-  if((st.major||dirActive()) && x.noGrp){ dcls='none'; dtxt='专业组未知'; }
+  if((st.major||dirActive()) && x.noGrp && x.ms==='miss'){ dcls='none'; dtxt='该校该年无此大类'; }
   var faved=st.fav.indexOf(x.code)>=0;
   return '<div class="row" data-code="'+x.code+'">'
     +'<div class="rowmain">'
@@ -734,7 +742,8 @@ function rowHTML(x){
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright">'
       +(((st.major||dirActive()) && x.noGrp)
-        ? '<div class="sc" style="color:#c3cbd8">—</div><div class="rk">'+(x.ms==='miss'?'该校该年无此大类':'组↔专业未收录')+'</div>'
+        ? '<div class="sc" style="color:#8d97a9;font-size:17px">'+((x.glo!=null)?(x.glo+(x.ghi!=null&&x.ghi!==x.glo?('–'+x.ghi):'')):'—')+'</div>'
+          +'<div class="rk">'+(x.ms==='miss'?'该校该年无此大类':'组区间 · 未按专业确认')+'</div>'
         : '<div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
           +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>')
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'

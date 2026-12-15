@@ -401,7 +401,7 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .liclock .licbtn{margin-top:12px}
 
 /* ---------- 购买 ---------- */
-.licbuy{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border:1px solid #1B3F8F;border-radius:11px;background:#fff;color:#1B3F8F;font-size:14px;font-weight:700}
+.licbuy{display:none !important}
 .licbuy:active{background:#eef3ff}
 .buygrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .buycard{border:1px solid #e2e8f5;border-radius:12px;padding:13px 10px;text-align:center;background:#fbfcff}
@@ -835,7 +835,7 @@ function sec(key,color,title,arr,tip){
     +show.map(function(x,i){
       var pre='';
       if(!pro && i===clr){
-        pre='<div class="freetip">🔒 '+(key==='稳'?('下面 '+Math.max(0,arr.length-clr)+' 所已锁定'):('本组 '+arr.length+' 所全部锁定'))+' · 输入授权码解锁</div>';
+        pre='<div class="freetip">🔒 '+(key==='稳'?('下面 '+Math.max(0,arr.length-clr)+' 所已锁定'):('本组 '+arr.length+' 所全部锁定'))+'</div>';
       }
       return pre+rowHTML(x, !pro && i>=clr);
     }).join('');
@@ -2485,7 +2485,7 @@ app.addEventListener('click',function(e){
   var pick=t.closest('[data-pickplan]');
   if(pick){ setPlan(pick.dataset.pickplan); return; }
   var buyb=t.closest('[data-buy]');
-  if(buyb){ openBuy(); return; }
+  if(buyb){ return; }
   var payb=t.closest('[data-pay]');
   if(payb){ doPay(payb.dataset.pay); return; }
   var licok=t.closest('[data-licok]');
@@ -2636,7 +2636,7 @@ sheet.addEventListener('click',function(e){
   var spick=t.closest('[data-pickplan]');
   if(spick){ setPlan(spick.dataset.pickplan); return; }
   var sbuy=t.closest('[data-buy]');
-  if(sbuy){ openBuy(); return; }
+  if(sbuy){ return; }
   var spay=t.closest('[data-pay]');
   if(spay){ doPay(spay.dataset.pay); return; }
   var sok=t.closest('[data-licok]');

@@ -31,6 +31,7 @@ import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
@@ -199,6 +200,70 @@ public class MainActivity extends Activity {
                 } finally {
                     if (c != null) c.disconnect();
                 }
+            }
+
+            @JavascriptInterface
+            public void post(final String url, final String body, final String cbId) {
+                final String cb = (cbId == null) ? "" : cbId;
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        int code = 0;
+                        String text = "";
+                        HttpURLConnection c = null;
+                        try {
+                            c = (HttpURLConnection) new URL(url).openConnection();
+                            c.setRequestMethod("POST");
+                            c.setConnectTimeout(12000);
+                            c.setReadTimeout(12000);
+                            c.setDoOutput(true);
+                            c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                            c.setRequestProperty("Accept", "application/json,*/*");
+                            c.setRequestProperty("User-Agent", "gdzk-app");
+                            byte[] data = ((body == null || body.length() == 0) ? "{}" : body).getBytes("UTF-8");
+                            c.setFixedLengthStreamingMode(data.length);
+                            OutputStream os = c.getOutputStream();
+                            os.write(data);
+                            os.flush();
+                            os.close();
+                            code = c.getResponseCode();
+                            InputStream in = (code >= 200 && code < 300) ? c.getInputStream() : c.getErrorStream();
+                            if (in != null) {
+                                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                                byte[] buf = new byte[4096];
+                                int n;
+                                while ((n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                                in.close();
+                                text = new String(bo.toByteArray(), "UTF-8");
+                            }
+                        } catch (Exception e) {
+                            text = "{\"ok\":false,\"msg\":\"联不上服务器，检查网络\"}";
+                        } finally {
+                            if (c != null) c.disconnect();
+                        }
+                        String q;
+                        try { q = org.json.JSONObject.quote(text); }
+                        catch (Throwable t) { q = "\"\""; }
+                        final String js = "window.__acctCb&&window.__acctCb['" + cb
+                                + "']&&window.__acctCb['" + cb + "'](" + code + "," + q + ");";
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try { web.evaluateJavascript(js, null); } catch (Exception e) {}
+                            }
+                        });
+                    }
+                }).start();
+            }
+
+            @JavascriptInterface
+            public void toast(final String msg) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try { Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show(); } catch (Exception e) {}
+                    }
+                });
             }
 
             @JavascriptInterface

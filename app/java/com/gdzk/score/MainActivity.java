@@ -38,6 +38,9 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private long dlId = -1L;
+    private java.util.ArrayList<String> dlQueue = new java.util.ArrayList<String>();
+    private int dlIdx = 0;
+    private String dlVer = "";
     private BroadcastReceiver dlRecv;
     /* 检测更新依次尝试：GitHub Release 固定别名（无 CDN 缓存，最准）→ jsDelivr 备用 */
     private static final String[] VER_URLS = new String[]{
@@ -398,7 +401,31 @@ public class MainActivity extends Activity {
         }
     }
 
+    /* APK 下载线路：CDN（国内可直连）→ 精确 tag → GitHub Release → 镜像，逐条失败自动换下一条 */
+    private java.util.ArrayList<String> apkSources(String url, String verName) {
+        java.util.ArrayList<String> a = new java.util.ArrayList<String>();
+        String v = (verName == null) ? "" : verName.trim();
+        if (url != null && url.length() > 10 && !a.contains(url)) a.add(url);
+        if (v.length() > 0) {
+            String t = "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@v" + v + "/gdzk-score-latest.apk";
+            if (!a.contains(t)) a.add(t);
+        }
+        String m2 = "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/gdzk-score-latest.apk";
+        if (!a.contains(m2)) a.add(m2);
+        if (!a.contains(APK_ALIAS)) a.add(APK_ALIAS);
+        String mirror = "https://ghfast.top/" + APK_ALIAS;
+        if (!a.contains(mirror)) a.add(mirror);
+        return a;
+    }
+
     private void doDownload(String url, String verName) {
+        dlVer = (verName == null) ? "" : verName;
+        dlQueue = apkSources(url, dlVer);
+        dlIdx = 0;
+        enqueueDownload();
+    }
+
+    private void enqueueDownload() {
         try {
             if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
                 toast("请先允许本应用「安装未知应用」");
@@ -406,17 +433,19 @@ public class MainActivity extends Activity {
                         Uri.parse("package:" + getPackageName())));
                 return;
             }
+            if (dlQueue == null || dlIdx >= dlQueue.size()) { toast("下载失败，请检查网络后重试"); return; }
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
             if (dm == null) { toast("系统下载服务不可用"); return; }
-            String fname = "gdzk-score-" + (verName == null ? "new" : verName) + ".apk";
+            String url = dlQueue.get(dlIdx);
+            String fname = "gdzk-score-" + (dlVer.length() == 0 ? "new" : dlVer) + "-" + dlIdx + ".apk";
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
-            r.setTitle("3+证书 分数线定位 " + (verName == null ? "" : verName));
+            r.setTitle("3+证书 分数线定位 " + dlVer);
             r.setDescription("正在下载新版本…");
             r.setMimeType("application/vnd.android.package-archive");
             r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             r.setDestinationInExternalFilesDir(this, Environment.DIRECTORY_DOWNLOADS, fname);
             dlId = dm.enqueue(r);
-            toast("开始下载，完成后会自动弹出安装");
+            toast(dlIdx == 0 ? "开始下载，完成后会自动弹出安装" : "正在切换下载线路…");
             if (web != null) {
                 web.evaluateJavascript("try{window.__dlStarted&&window.__dlStarted()}catch(e){}", null);
             }
@@ -435,7 +464,12 @@ public class MainActivity extends Activity {
                     DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
                     if (dm == null) return;
                     Uri u = dm.getUriForDownloadedFile(id);
-                    if (u == null) { toast("下载失败，请重试"); return; }
+                    if (u == null) {
+                        dlIdx++;
+                        if (dlIdx < dlQueue.size()) { toast("这条线路下载失败，正在换线路重试…"); enqueueDownload(); }
+                        else toast("下载失败，请检查网络后再点「下载失败重试」");
+                        return;
+                    }
                     // 核对下载到的包版本，防止装成旧文件
                     try {
                         String path = null;

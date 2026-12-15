@@ -1756,7 +1756,7 @@ function updCardHTML(){
   }else{
     h+='<button class="updbtn" data-updcheck="1"'+(UPD.busy?' disabled':'')+'>'+(UPD.busy?'检测中…':'检测更新')+'</button>';
   }
-  h+='<div class="muted" style="font-size:11px;margin-top:9px;line-height:1.7">更新包从 GitHub 发布页直接下载，装完自动打开安装界面。<b data-upddl="1" style="color:#3157c8;text-decoration:underline;cursor:pointer">下载失败了点这里重试</b></div>';
+  h+='<div class="muted" style="font-size:11px;margin-top:9px;line-height:1.7">更新包走高速线路下载，断线会自动换线路重试，装完自动打开安装界面。<b data-upddl="1" style="color:#3157c8;text-decoration:underline;cursor:pointer">下载失败了点这里重试</b></div>';
   h+='</div></div>';
   return h;
 }

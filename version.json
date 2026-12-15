@@ -1,15 +1,15 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "4.7",
-  "versionCode": 41,
+  "versionName": "4.8",
+  "versionCode": 42,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 144264,
   "updatedAt": "2026-12-15",
-  "note": "推荐更新：付款后领取凭证更稳了（改成系统级网络通道，弱网也不容易失败），另外可以在购买页直接填自己的服务器地址。",
+  "note": "本次为必须更新：请更新到最新版本后继续使用。",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
-  "force": false,
+  "force": true,
   "forceBelow": 40
 }

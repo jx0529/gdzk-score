@@ -1,14 +1,14 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "4.4",
-  "versionCode": 38,
+  "versionName": "4.5",
+  "versionCode": 39,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 140168,
+  "size": 144264,
   "updatedAt": "2026-12-15",
-  "note": "普通更新：新增按条件强制更新（落后 4 个版本或数据有误才强制），免费版稳妥组看前 3 所，冲刺/保底/参考整组锁定。",
+  "note": "普通更新：购买页新增「订单号自动领码」，付款后粘贴订单号即可自动出码激活。",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 34

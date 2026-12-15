@@ -433,6 +433,10 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .mrow.blurme{pointer-events:none}
 .mrow.blurme .nm,.mrow.blurme .sc,
 .row.blurme .rowmain .dft{filter:blur(4px);-webkit-filter:blur(4px);opacity:.7}
+.redeem{margin-top:16px;padding:12px 13px;background:#fffaf0;border:1px solid #f3e2c4;border-radius:12px}
+.rdt{font-size:12px;color:#8a6b35;line-height:1.6}
+.rdrow{display:flex;gap:9px;align-items:center;margin-top:9px}
+.rdrow .licinput{margin-top:0;flex:1}
 .devbox{margin-top:14px;padding:11px 13px;background:#f4f7fd;border:1px solid #e2eaf8;border-radius:12px}
 .devk{font-size:11.5px;color:#7a879c;line-height:1.5}
 .devv{display:flex;align-items:center;gap:10px;margin-top:5px}
@@ -517,6 +521,13 @@ var PAY = {
   qrWx: '',
   qrAli: '',
   notice: ''
+};
+/* 面包多：收款走面包多，买家付款后在 App 里粘订单号即可自动出码。
+   token 填面包多「编辑资料 → 开发设置」里的开发者 Key；
+   商品可以是 1 个（用多版本定价，靠金额区分档位），也可以是 4 个（按 urlkey 区分）。 */
+var MBD = {
+  token: '',
+  items: { w1:'', m1:'', m3:'', pm:'' }   /* 各套餐作品的 urlkey，留空则按金额判断 */
 };
 /* 付款配置远程地址：改 GitHub 仓库根目录的 pay.json 即可，App 下次启动自动生效，不用重新打包 */
 var PAY_CONF = [
@@ -1940,6 +1951,97 @@ function setPlan(id){
   try{ localStorage.setItem('gdzk_buy_plan', id); }catch(e){}
   openBuy();
 }
+var PLAN_DAYS={ w1:{days:7,forever:false,name:'1 周'}, m1:{days:30,forever:false,name:'1 个月'}, m3:{days:90,forever:false,name:'3 个月'}, pm:{days:0,forever:true,name:'永久'} };
+function planByAmount(a){
+  a=Number(a)||0;
+  if(a>=20) return 'pm';
+  if(a>=15) return 'm3';
+  if(a>=8)  return 'm1';
+  if(a>=4)  return 'w1';
+  return '';
+}
+function orderStore(){
+  try{ return JSON.parse(localStorage.getItem('gdzk_orders')||'{}'); }catch(e){ return {}; }
+}
+function orderSave(o){
+  try{ localStorage.setItem('gdzk_orders', JSON.stringify(o)); }catch(e){}
+}
+function redeemOrder(){
+  var el=document.getElementById('ordIn');
+  var v=el?(el.value||'').trim():'';
+  if(!v){ toastMsg('请先粘贴面包多订单号'); return; }
+  if(!/^[0-9a-f]{16,40}$/i.test(v)){ toastMsg('订单号格式不对，是一串英文数字'); return; }
+  var done=orderStore();
+  if(done[v] && done[v].code){
+    applyRedeem(done[v].code, done[v].plan, true);
+    return;
+  }
+  if(SERVER){
+    toastMsg('正在核对订单…');
+    apiPost('/api/redeem',{ orderId:v, deviceId:devId() }, function(d){
+      if(d && d.ok && d.code){
+        var o2=orderStore(); o2[v]={code:d.code,plan:d.plan||'',ts:Date.now()}; orderSave(o2);
+        applyRedeem(d.code, d.plan||'', false);
+        return;
+      }
+      toastMsg((d&&d.msg)||'领取失败，请把订单号发给卖家');
+    });
+    return;
+  }
+  if(!MBD.token){
+    toastMsg('自动领取还没开通，请把订单号发给卖家');
+    return;
+  }
+  toastMsg('正在核对订单…');
+  var url='https://x.mbd.pub/api/order-detail?order_id='+encodeURIComponent(v);
+  var raw='';
+  try{
+    if(window.Android && Android.httpGetToken) raw=Android.httpGetToken(url, MBD.token);
+  }catch(e){ raw=''; }
+  if(!raw){ toastMsg('联网失败，检查网络后再试'); return; }
+  var d=null;
+  try{ d=JSON.parse(raw); }catch(e){ d=null; }
+  if(!d || String(d.code)!=='200' || !d.result){
+    toastMsg('查不到这个订单，确认订单号有没有复制错');
+    return;
+  }
+  var r=d.result;
+  if(String(r.state)!=='success'){
+    toastMsg('这个订单还没付成功，付完再来试');
+    return;
+  }
+  var plan='';
+  var uk=r.urlkey||'';
+  if(uk){
+    for(var k in MBD.items){ if(MBD.items[k] && MBD.items[k]===uk){ plan=k; break; } }
+  }
+  if(!plan) plan=planByAmount(r.orderamount);
+  if(!plan){ toastMsg('这个订单对应的套餐认不出来，请把订单号发给卖家'); return; }
+  var pc=PLAN_DAYS[plan];
+  var code='';
+  try{ code=LIC.makeCode(pc.days, pc.forever); }catch(e){ code=''; }
+  if(!code){ toastMsg('生成授权码失败，请联系卖家'); return; }
+  done[v]={code:code,plan:plan,ts:Date.now()};
+  orderSave(done);
+  applyRedeem(code, plan, false);
+}
+function applyRedeem(code, plan, cached){
+  var tb0=document.getElementById('toastbar'); if(tb0) tb0.remove();
+  var r=null;
+  try{ r=LIC.activate(code); }catch(e){ r=null; }
+  if(!r || !r.ok){
+    openSheet('<h3>领取失败</h3><div class="note" style="margin-top:10px">'+(cached?'这张授权码在本机已激活过，但读取失败，请把订单号发给卖家核对。':'生成后激活失败，把订单号发给卖家。')+'</div>');
+    return;
+  }
+  render();
+  var pc=PLAN_DAYS[plan]||{name:''};
+  openSheet('<h3>领取成功</h3><div class="note" style="margin-top:12px;line-height:1.9">'
+    +'套餐：<b>'+(pc.name||'')+'</b><br>'
+    +(r.forever?'有效期：<b>永久</b>':('有效期至：<b>'+r.exp+'</b>'))
+    +'<br><br>完整方案与 PDF 导出已解锁。这张授权码以后重装也能继续用，建议截图保存：<br>'
+    +'<b style="font-size:15px;letter-spacing:1px">'+esc(code)+'</b></div>'
+    +'<div class="btnline"><button class="pri" data-copy="'+esc(code)+'">复制授权码</button></div>');
+}
 function shortId(){
   var d='';
   try{ d=devId()||''; }catch(e){}
@@ -2000,6 +2102,9 @@ function openBuy(){
     h+='</div><div class="muted" style="text-align:center;font-size:11.5px;margin-top:6px">长按二维码可保存到相册，再扫码付款</div>';
   }
   h+='<div class="note" style="margin-top:12px;font-size:12.5px">联系方式：'+esc(PAY.contact)+'</div>';
+  h+='<div class="redeem"><div class="rdt">已经付过款了？粘贴面包多订单号，自动领取授权码</div>'
+   +'<div class="rdrow"><input id="ordIn" class="licinput" placeholder="粘贴订单号（一串英文数字）" autocomplete="off" spellcheck="false" autocapitalize="none">'
+   +'<button class="licbtn" data-redeem="1" style="width:auto;padding:11px 18px;margin-top:0">领取</button></div></div>';
   openSheet(h);
 }
 function doPay(ch){
@@ -2487,6 +2592,8 @@ sheet.addEventListener('click',function(e){
   var t=e.target;
   var cp1=t.closest('[data-copy]');
   if(cp1){ copyText(cp1.dataset.copy); return; }
+  var rd1=t.closest('[data-redeem]');
+  if(rd1){ redeemOrder(); return; }
   /* 授权相关：弹层里的按钮（清除确认 / 再想想 / 去输入授权码 / 激活） */
   var sdo=t.closest('[data-licdo]');
   if(sdo){ try{ LIC.clear(); }catch(err){} closeSheet(); st.view='about'; render(); return; }

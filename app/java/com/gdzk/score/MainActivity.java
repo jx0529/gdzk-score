@@ -169,13 +169,19 @@ public class MainActivity extends Activity {
 
             @JavascriptInterface
             public String httpGet(final String url) {
+                return httpGetToken(url, "");
+            }
+
+            @JavascriptInterface
+            public String httpGetToken(final String url, final String token) {
                 HttpURLConnection c = null;
                 try {
                     c = (HttpURLConnection) new URL(url).openConnection();
-                    c.setConnectTimeout(8000);
-                    c.setReadTimeout(8000);
+                    c.setConnectTimeout(9000);
+                    c.setReadTimeout(9000);
                     c.setRequestProperty("User-Agent", "gdzk-app");
                     c.setRequestProperty("Accept", "application/json,*/*");
+                    if (token != null && token.length() > 0) c.setRequestProperty("x-token", token);
                     int code = c.getResponseCode();
                     if (code < 200 || code >= 300) return "";
                     InputStream in = c.getInputStream();

@@ -638,8 +638,11 @@ function buildList(){
     if(dirActive() && st.onlyKnown && ms!=='ok') return;
     var gmins=d.groups.map(function(g){return g[4];}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;});
     var eq0=(st.rank?scoreOfRank(st.year,st.rank):st.score);
+    var pick=d.groups;
+    var dg=(st.major||dirActive())?dirGroups(code):null;
+    if(dg && dg.length){ pick=d.groups.filter(function(g){ return dg.indexOf(String(g[1]))>=0; }); }
     var best=null;
-    d.groups.forEach(function(g){ if(g[4]==null) return; var dd=Math.abs(g[4]-eq0); if(!best||dd<best.dd) best={g:g,dd:dd}; });
+    pick.forEach(function(g){ if(g[4]==null) return; var dd=Math.abs(g[4]-eq0); if(!best||dd<best.dd) best={g:g,dd:dd}; });
     out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms,
       gmin:gmins, g2:gmins.length>1?gmins[1]:null, gmax:gmins.length?gmins[gmins.length-1]:null,
       bg:best?best.g[1]:null, bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank,
@@ -1351,14 +1354,38 @@ function dirCount(d){
 }
 function dirActive(){ return !!(st.dirs && st.dirs.length); }
 function dirLabel(){ return dirActive()? st.dirs.join('、') : ''; }
+function yearGM(){ var t=(DATA.gmy||{})[st.year]; return t||{}; }
+function yearMJ(){ var t=(DATA.mjy||{})[st.year]; return t||MJ; }
+function yearGN(){ var t=(DATA.gny||{})[st.year]; return t||{}; }
+function yearGSRC(){ var t=(DATA.gsy||{})[st.year]; return t||{}; }
+var GM=(DATA.gm||{});
+function codeMajors(code){
+  var a=(yearMJ()[code]||[]).slice();
+  var g=GM[code];
+  if(g) Object.keys(g).forEach(function(k){ (g[k]||[]).forEach(function(m){ if(a.indexOf(m)<0) a.push(m); }); });
+  return a;
+}
+function majHit(m){
+  if(st.major) return m.indexOf(st.major)>=0;
+  if(dirActive()) return st.dirs.indexOf(catOf(m))>=0;
+  return true;
+}
 function dirMajors(code){
-  if(!dirActive()) return null;
-  return (MJ[code]||[]).filter(function(m){ return st.dirs.indexOf(catOf(m))>=0; });
+  if(!st.major && !dirActive()) return null;
+  return codeMajors(code).filter(majHit);
+}
+/* 该校符合当前专业筛选的专业组号；返回 null 表示组↔专业数据未收录 */
+function dirGroups(code){
+  if(!st.major && !dirActive()) return null;
+  var g=yearGM()[code]; if(!g) return null;
+  var ok=[];
+  Object.keys(g).forEach(function(k){ var names=g[k]||[]; if(names.some(majHit)) ok.push(k); });
+  return ok;
 }
 function majState(code){
-  var arr=MJ[code];
-  if(!arr||!arr.length) return 'noData';
-  if(!dirActive()) return 'ok';
+  var arr=codeMajors(code);
+  if(!arr.length) return 'noData';
+  if(!st.major && !dirActive()) return 'ok';
   return dirMajors(code).length?'ok':'miss';
 }
 var PRD=['广州','深圳','珠海','佛山','东莞','中山','惠州','江门','肇庆'];
@@ -1629,7 +1656,7 @@ function infoHTML(code,kind){
   return h;
 }
 function majorsHTML(code){
-  var list=MJ[code]; if(!list||!list.length) return '';
+  var list=yearMJ()[code]; if(!list||!list.length) return '';
   var h='<div class="muted" style="margin:18px 0 0">'+st.year+' 年招生专业（'+list.length+' 个）· 点专业可查同名专业院校</div><div class="chips" id="chipBox">';
   list.slice(0,14).forEach(function(m){
     h+='<span class="chip" data-major="'+esc(m)+'">'+esc(m)+'</span>';
@@ -1640,13 +1667,12 @@ function majorsHTML(code){
 }
 function gmLine(code,grp){
   var k=String(grp);
-  var GN=(DATA.gn||{})[code]||{}, GM=(DATA.gm||{})[code]||{};
+  var GN=yearGN()[code]||{}, GM=yearGM()[code]||{};
   var gn=GN[k], gm=GM[k];
-  var SRC=(DATA.gsrc||{})[code]||{}, src=String(SRC[k]||'');
+  var SRC=yearGSRC()[code]||{}, src=String(SRC[k]||'');
+  if(!gn && (!gm||!gm.length)) return '';
   var pre = gn?('<b style="color:#2f5cf6">'+esc(gn)+'</b>'+(gm&&gm.length?'　':'') ) : '';
-  if(!gm||!gm.length){
-    return pre ? pre : '该组专业：官方未按组公布明细，需查学校官网招生计划表或《招生专业目录》';
-  }
+  if(!gm||!gm.length){ return pre ? pre : ''; }
   var max=8;
   var t=gm.slice(0,max).map(esc).join('、');
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
@@ -1686,7 +1712,7 @@ function openSchool(code){
     h+='<div class="grow"><span class="g">'+g[1]+' 组</span>'
       +'<span class="p">计划 '+g[2]+' · 投档 '+g[3]+' · '+stat+'</span>'
       +'<span class="s">'+g[4]+'</span><span class="r">'+fmt(g[5])+'</span></div>'
-      +(st.year==='2026'?'<div class="gm">'+gmLine(code,g[1])+'</div>':'');
+      +'<div class="gm">'+gmLine(code,g[1])+'</div>';
   });
   h+='</div>';
   h+='<div class="muted" style="margin:18px 0 6px">五年最低投档分</div>';

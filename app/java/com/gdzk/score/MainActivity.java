@@ -38,8 +38,11 @@ public class MainActivity extends Activity {
     private WebView web;
     private long dlId = -1L;
     private BroadcastReceiver dlRecv;
-    private static final String VER_URL =
-            "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/version.json";
+    /* 检测更新依次尝试：GitHub Release 固定别名（无 CDN 缓存，最准）→ jsDelivr 备用 */
+    private static final String[] VER_URLS = new String[]{
+            "https://github.com/jx0529/gdzk-score/releases/latest/download/version.json",
+            "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/version.json"
+    };
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -155,26 +158,28 @@ public class MainActivity extends Activity {
                     @Override
                     public void run() {
                         String res = "";
-                        HttpURLConnection c = null;
-                        try {
-                            c = (HttpURLConnection) new URL(VER_URL).openConnection();
-                            c.setConnectTimeout(8000);
-                            c.setReadTimeout(8000);
-                            c.setRequestProperty("User-Agent", "gdzk-android");
-                            c.setInstanceFollowRedirects(true);
-                            if (c.getResponseCode() == 200) {
-                                InputStream in = c.getInputStream();
-                                ByteArrayOutputStream bo = new ByteArrayOutputStream();
-                                byte[] b = new byte[4096];
-                                int n;
-                                while ((n = in.read(b)) > 0) bo.write(b, 0, n);
-                                in.close();
-                                res = bo.toString("UTF-8");
+                        for (int i = 0; i < VER_URLS.length && res.length() == 0; i++) {
+                            HttpURLConnection c = null;
+                            try {
+                                c = (HttpURLConnection) new URL(VER_URLS[i]).openConnection();
+                                c.setConnectTimeout(8000);
+                                c.setReadTimeout(8000);
+                                c.setRequestProperty("User-Agent", "gdzk-android");
+                                c.setInstanceFollowRedirects(true);
+                                if (c.getResponseCode() == 200) {
+                                    InputStream in = c.getInputStream();
+                                    ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                                    byte[] b = new byte[4096];
+                                    int n;
+                                    while ((n = in.read(b)) > 0) bo.write(b, 0, n);
+                                    in.close();
+                                    String got = bo.toString("UTF-8");
+                                    if (got.indexOf("versionCode") >= 0) res = got;
+                                }
+                            } catch (Throwable ignored) {
+                            } finally {
+                                if (c != null) c.disconnect();
                             }
-                        } catch (Throwable ignored) {
-                            res = "";
-                        } finally {
-                            if (c != null) c.disconnect();
                         }
                         final String out = res.replace("\\", "\\\\")
                                 .replace("'", "\\'")

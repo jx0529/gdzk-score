@@ -1476,7 +1476,7 @@ function lineChart(vals,label){
 /* ================= 说明 ================= */
 /* ================= 版本更新 ================= */
 var UPD={busy:false, checked:false, latest:null, err:'', dl:false, auto:false};
-var APPCODE=15, APPVER='2.2', UPDATE_URL='https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/gdzk-score-latest.apk';
+var APPCODE=17, APPVER='2.3.1', UPDATE_URL='https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk', UPDATE_URL2='https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/gdzk-score-latest.apk';
 function hasNative(){ return !!(window.Android && Android.checkUpdate); }
 function curVer(){ try{ if(window.Android&&Android.versionName){ var v=''+Android.versionName(); if(v) return v; } }catch(e){} return APPVER; }
 function curCode(){ try{ if(window.Android&&Android.versionCode){ var c=parseInt(''+Android.versionCode(),10); if(c>0) return c; } }catch(e){} return APPCODE; }
@@ -1541,7 +1541,7 @@ function updCardHTML(){
   }else{
     h+='<button class="updbtn" data-updcheck="1"'+(UPD.busy?' disabled':'')+'>'+(UPD.busy?'检测中…':'检测更新')+'</button>';
   }
-  h+='<div class="muted" style="font-size:11px;margin-top:9px;line-height:1.6">更新源：GitHub <b>jx0529/gdzk-score</b> ＋ jsDelivr 高速 CDN。如果下载很慢，也可以直接点这个链接用浏览器下：<br><span style="word-break:break-all;color:#3157c8">'+UPDATE_URL+'</span></div>';
+  h+='<div class="muted" style="font-size:11px;margin-top:9px;line-height:1.6">更新源：GitHub <b>jx0529/gdzk-score</b> ＋ jsDelivr 高速 CDN。如果下载很慢，也可以直接点这个链接用浏览器下：<br><span style="word-break:break-all;color:#3157c8">'+UPDATE_URL+'</span><br><span class="muted">国内网络慢的话用这个备选：</span><br><span style="word-break:break-all;color:#3157c8">'+UPDATE_URL2+'</span></div>';
   h+='</div></div>';
   return h;
 }
@@ -1824,7 +1824,8 @@ app.addEventListener('click',function(e){
   var udl=t.closest('[data-upddl]');
   if(udl){
     if(!hasNative()){ toastMsg('预览模式无法直接安装，请用下面的链接下载'); return; }
-    try{ Android.downloadApk(UPDATE_URL, (UPD.latest&&UPD.latest.versionName)||''); UPD.dl=true; updRender(); }
+    var dl=(UPD.latest&&UPD.latest.apkUrl)||UPDATE_URL;
+    try{ Android.downloadApk(dl, (UPD.latest&&UPD.latest.versionName)||''); UPD.dl=true; updRender(); }
     catch(e){ toastMsg('调起下载失败'); }
     return;
   }

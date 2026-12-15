@@ -189,6 +189,29 @@ th,td{padding:9px 4px;text-align:center;border-bottom:1px solid #f0f3f9}
 th{color:var(--sub);font-weight:600;font-size:11.5px;background:#fafcff}
 tr:last-child td{border-bottom:0}
 td.l,th.l{text-align:left;padding-left:6px}
+.cpblock{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;background:#fbfcff}
+.cpblock.on{border-color:#c9d8ff;background:#f7faff}
+.cpname{font-size:13px;font-weight:800;color:#1a2333;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.cpnum{font-weight:600;font-size:10.5px;color:#7c879c}
+.cptog{border:0;background:none;padding:0;font:inherit;font-weight:800;color:#4a5670;text-align:left;display:flex;gap:6px;align-items:center}
+.cptog.on{color:#1B3F8F}
+.cpgr{display:flex;align-items:center;gap:6px;margin-top:7px;flex-wrap:wrap}
+.cpsub{font-size:11.5px;font-weight:700;color:#43506a;min-width:60px}
+.cpg{display:flex;gap:5px;flex-wrap:wrap}
+.cpblock .dgrid .chip{justify-content:center;font-size:12px;padding:8px 4px;text-align:center}
+.cpd{font-size:10.5px;color:#8b95a8;line-height:1.5;margin-top:7px}
+.bkgrp{background:#fff;border-radius:16px;padding:2px 13px 4px;margin-bottom:9px;box-shadow:0 1px 3px rgba(23,43,77,.07)}
+.bkgrph{display:flex;align-items:center;gap:7px;padding:12px 0 8px;border-bottom:1px dashed #eef1f7;font-size:14px}
+.bkgrpn{margin-left:auto;font-size:10.5px;color:#7c879c;font-weight:600}
+.bkgrp .row{border:0;box-shadow:none;border-radius:0;padding:11px 0;border-bottom:1px solid #f4f6fb;margin:0}
+.bkgrp .row:last-child{border-bottom:0}
+.dropbar{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:#8a5a00}
+.dropbar .arr{color:#a9b2c3;font-weight:600;font-size:11px}
+.droprow{padding:9px 0;border-bottom:1px dashed #eef1f7}
+.droprow:last-child{border-bottom:0}
+.drn{font-size:12.5px;font-weight:700;color:#3c4a63}
+.drm{display:flex;align-items:center;gap:7px;margin-top:4px;flex-wrap:wrap}
+.dreq{font-size:10.5px;color:#93a0b5;line-height:1.5}
 /* ===== 弹层 ===== */
 #mask{position:fixed;inset:0;background:rgba(8,17,36,.45);z-index:60;opacity:0;pointer-events:none;transition:.22s}
 #mask.on{opacity:1;pointer-events:auto}
@@ -378,7 +401,7 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 var Y=['2026','2025','2024','2023','2022'];
 var S=DATA.schools, ZK=DATA.zk, BK=DATA.bk, P=DATA.prov;
 var MT=DATA.meta||{}, MJ=DATA.maj||{};
-var st={view:'zk',year:'2026',score:null,rank:null,skill:80,cert:40,nature:'全部',q:'',fav:[],deploy:false,open:{},mq:'',catOpen:{},major:null,dir:null,dirs:[],onlyKnown:false,cities:[],dirOpen:false,cityOpen:false,certs:[],certRule:0,certOnly:false};
+var st={view:'zk',year:'2026',score:null,rank:null,skill:80,cert:40,nature:'全部',q:'',fav:[],deploy:false,open:{},mq:'',catOpen:{},major:null,dir:null,dirs:[],onlyKnown:false,cities:[],dirOpen:false,cityOpen:false,certs:[],certRule:0,certOnly:false,certDrop:false};
 
 try{ st.fav=JSON.parse(localStorage.getItem('gdzk_fav')||'[]'); }catch(e){ st.fav=[]; }
 try{
@@ -928,7 +951,8 @@ function rankRows(){
 /* ================= 本科：证书折算与匹配 ================= */
 var CERTTYPES=[
  {k:'eec', n:'省考试院专业技能课程证书', g:['A','B','C','D','E'],
-  d:'14 种：电子、电工、机械、土木工程、化学、旅游、会计、教育基础综合、生物技术基础、美术基础、音乐综合、体育技能、护理、烹饪（E 级以上可报）'},
+  subs:['电子','电工','机械','土木工程','化学','旅游','会计','教育基础综合','生物技术基础','美术基础','音乐综合','体育技能','护理','烹饪'],
+  d:'14 种科目，需选到具体科目；E 级以上（含 E）可报'},
  {k:'ncre', n:'全国计算机等级证书', g:['二级及以上','一级']},
  {k:'pets', n:'全国英语等级证书', g:['二级及以上','一级']},
  {k:'hr', n:'人社职业资格 / 技能等级证书', g:['一级','二级','三级','四级'],
@@ -956,8 +980,8 @@ var MAJCERT=[
  {re:/护理/, certs:['eec:护理|化学|生物技术基础','nurse'], lv:'已核实（嘉应、韶关章程原文）'},
  {re:/产品设计|环境设计|视觉传达|服装设计|动画|数字媒体艺术/, certs:['eec:美术基础'], lv:'深职大要求美术基础 B 级及以上；其余按专业常规'},
  {re:/烹饪/, certs:['eec:烹饪'], lv:'按省考试院 14 类证书对应，需查各校简章'},
- {re:/车辆工程|汽车服务工程|新能源汽车/, certs:['eec:汽车|机械','hr:汽车维修工'], lv:'按专业常规推断，需查简章'},
- {re:/计算机|软件|物联网|人工智能|大数据|电子信息|数字媒体技术|金融科技|数字印刷/, certs:['ncre:','eec:电子|计算机|电工','onex:'], lv:'按专业常规推断，需查简章'},
+ {re:/车辆工程|汽车服务工程|新能源汽车/, certs:['eec:机械|电工','hr:汽车维修工'], lv:'按专业常规推断，需查简章'},
+ {re:/计算机|软件|物联网|人工智能|大数据|电子信息|数字媒体技术|金融科技|数字印刷/, certs:['ncre:','eec:电子|电工','onex:'], lv:'按专业常规推断，需查简章'},
  {re:/机械|机器人|智能制造|电气|制冷与空调|智能建造/, certs:['eec:机械|电工|土木工程','hr:电工|钳工'], lv:'按专业常规推断，需查简章'},
  {re:/酒店管理|旅游/, certs:['eec:旅游'], lv:'按省考试院 14 类证书对应'},
  {re:/食品工程/, certs:['eec:化学|生物技术基础'], lv:'按专业常规推断，需查简章'},
@@ -981,64 +1005,131 @@ function myBestCert(rule){
   });
   return {score:best, who:who};
 }
-function certMatch(majName){
+function subHit(a,b){
+  if(!a||!b) return false;
+  if(a===b) return true;
+  return a.indexOf(b)>=0 || b.indexOf(a)>=0;
+}
+function certLabel(o){
+  if(!o) return '';
+  if(o.k==='eec') return (o.sub||'省考试院证书')+' '+o.g+' 级';
+  if(o.k==='ncre') return '全国计算机 '+o.g;
+  if(o.k==='pets') return '全国英语 '+o.g;
+  if(o.k==='hr') return '人社 '+o.g;
+  if(o.k==='onex') return '1+X '+o.g;
+  if(o.k==='nurse') return '护士执业资格';
+  return o.k;
+}
+/* 返回 ok / grade(等级不够) / maybe(类别对但科目未填) / none(不符) / unknown(该校要求未收录) / nocheck(还没选证书) */
+function certMatch(majName, schoolName){
   var r=majCertRule(majName);
   if(!r) return 'unknown';
-  var mine={};
-  (st.certs||[]).forEach(function(o){ mine[o.k]=o.g; });
+  var mine=st.certs||[];
+  if(!mine.length) return 'nocheck';
+  var loose=false;
   for(var i=0;i<r.certs.length;i++){
-    var c=r.certs[i], k=c.split(':')[0];
-    if(mine[k]!==undefined){
-      if(k==='ncre'||k==='pets') return 'ok';
-      if(k==='nurse') return 'ok';
-      if(k==='onex'||k==='hr') return 'ok';
-      if(k==='eec'){
-        var want=(c.split(':')[1]||'').split('|');
-        // 无法确定具体科目，只要持有省考试院证书即视为"需核实科目"
-        return 'maybe';
+    var parts=r.certs[i].split(':'), k=parts[0], wantStr=parts.slice(1).join(':')||'';
+    var wants=wantStr?wantStr.split('|'):[];
+    for(var j=0;j<mine.length;j++){
+      var my=mine[j];
+      if(my.k!==k) continue;
+      if(k!=='eec') return 'ok';
+      if(!wants.length) return 'ok';
+      if(!my.sub){ loose=true; continue; }
+      for(var w=0;w<wants.length;w++){
+        if(!subHit(my.sub,wants[w])) continue;
+        // 深职大：美术基础须 B 级及以上
+        if(/深圳职业/.test(schoolName||'') && /美术基础/.test(wants[w]) && /^[CDE]$/.test(my.g)) return 'grade';
+        return 'ok';
       }
-      return 'ok';
     }
   }
-  return 'none';
+  return loose?'maybe':'none';
 }
 function certPanelHTML(){
   var rule=BKRULES[st.certRule||0];
   var best=myBestCert(rule);
+  var mine=st.certs||[];
   var h='<div class="card" style="padding:14px">'
-   +'<div style="display:flex;align-items:baseline;gap:7px;margin-bottom:4px"><b style="font-size:14px">我有哪些证书</b>'
-   +'<span class="muted" style="font-size:11px">可多选，点一下选等级</span></div>'
-   +'<div class="muted" style="font-size:11.5px;line-height:1.55;margin-bottom:9px">本科必须「中职专业对口 + 证书符合 + 职业技能测试合格」才能投档；不同类型证书<b>不累计，取最高一项</b>。</div>';
-  CERTTYPES.forEach(function(t){
-    var sel=(st.certs||[]).filter(function(o){return o.k===t.k;})[0];
-    h+='<div class="certline">'
-      +'<button class="chip '+(sel?'on':'')+'" data-cert="'+t.k+'" style="text-align:left">'+esc(t.n)+'</button>';
-    if(sel){
-      h+='<div class="certgrades">'+t.g.map(function(g){
-        return '<button class="chip sm '+(sel.g===g?'on':'')+'" data-certg="'+t.k+'|'+esc(g)+'">'+esc(g)+'</button>';
-      }).join('')+'</div>';
-    }
-    if(t.d) h+='<div class="certd">'+esc(t.d)+'</div>';
-    h+='</div>';
-  });
-  // 口径切换
+   +'<div style="display:flex;align-items:flex-start;gap:10px">'
+     +'<div style="flex:1;min-width:0"><b style="font-size:14px">我的证书</b>'
+       +'<div class="muted" style="font-size:11.5px;line-height:1.5;margin-top:4px">'
+       +(mine.length? esc(mine.map(certLabel).join('、')) : '还没选。选好之后，不符合证书要求的本科专业会直接从下面剔除。')
+       +'</div></div>'
+     +'<button class="chip'+(mine.length?'':' on')+'" data-certopen="1" style="flex:none;white-space:nowrap;'+(mine.length?'':'background:#1B3F8F;color:#fff;border-color:#1B3F8F')+'">'
+       +(mine.length?'修改证书':'选择我的证书')+'</button>'
+   +'</div>';
+  if(mine.length){
+    h+='<div class="certres" style="margin-top:11px">该口径下你的证书折算分：<b>'+(best.score||0)+'</b> 分（满分 45）'
+      +(best.score?'':' <span class="muted">· 你选的证书在这套口径里不计分</span>')+'</div>'
+     +'<div style="display:flex;gap:8px;margin-top:9px">'
+      +'<button class="chip" data-certfill="1" style="flex:1;background:#1B3F8F;color:#fff;border-color:#1B3F8F">用 '+(best.score||0)+' 分重算合成总分</button>'
+     +'</div>';
+  }
   h+='<div style="margin-top:12px;padding-top:11px;border-top:1px dashed #eaeef7">'
    +'<div class="muted" style="margin-bottom:7px">按哪所学校的折算口径算（各校不同，点一下切换）</div>'
    +'<div class="dgrid">'+BKRULES.map(function(r,i){
       return '<button class="chip '+(st.certRule===i?'on':'')+'" data-certrule="'+i+'"><span>'+esc(r.n)+'</span></button>';
     }).join('')+'</div>'
-   +'<div class="muted" style="margin-top:7px;font-size:11px">'+(rule.sch?'适用：'+esc(rule.sch)+'<br>':'')+(rule.note?esc(rule.note):'')+'</div>';
-  if((st.certs||[]).length){
-    h+='<div class="certres">你的证书折算分：<b>'+(best.score||0)+'</b> 分（满分 45）'
-      +(best.score? '': '<span class="muted"> · 该口径下你的证书不计分</span>')+'</div>'
-      +'<button class="chip" data-certfill="1" style="margin-top:8px;background:#1B3F8F;color:#fff;border-color:#1B3F8F">用 '+best.score+' 分重算合成总分</button>';
-  }else{
-    h+='<div class="muted" style="margin-top:9px;font-size:11.5px">勾选证书后，这里会算出折算分，并标出哪些本科专业你的证书对得上。</div>';
-  }
-  h+='</div></div>';
+   +'<div class="muted" style="margin-top:7px;font-size:11px">'+(rule.sch?'适用：'+esc(rule.sch)+'<br>':'')+(rule.note?esc(rule.note):'')+'</div>'
+   +'</div></div>';
   return h;
 }
-
+/* 证书选择页（弹层） */
+function certPickHTML(){
+  var mine=st.certs||[];
+  var h='<h3>我有哪些证书</h3>'
+   +'<div class="muted" style="font-size:11.5px;line-height:1.6;margin-bottom:14px">勾选你<b>实际拿到的</b>证书，可多选。省考试院证书要先选<b>具体科目</b>再选等级——本科投档看的是「科目对不对口」，科目选错会判成不符合。</div>';
+  var eec0=CERTTYPES[0];
+  var eecItems=mine.filter(function(o){return o.k==='eec';});
+  h+='<div class="cpblock '+(eecItems.length?'on':'')+'">'
+   +'<div class="cpname">'+esc(eec0.n)+'<span class="cpnum">'+(eecItems.length?'已选 '+eecItems.length+' 个科目':'点科目加入')+'</span></div>'
+   +'<div class="dgrid" style="margin-top:9px">'+eec0.subs.map(function(sb){
+      var on=eecItems.filter(function(o){return o.sub===sb;}).length>0;
+      return '<button class="chip sm '+(on?'on':'')+'" data-ecsub="'+esc(sb)+'">'+esc(sb)+'</button>';
+    }).join('')+'</div>';
+  if(eecItems.length){
+    h+='<div style="margin-top:11px">'+eecItems.map(function(o){
+      return '<div class="cpgr"><span class="cpsub">'+esc(o.sub)+'</span><span class="cpg">'+eec0.g.map(function(g){
+        return '<button class="chip sm '+(o.g===g?'on':'')+'" data-ecg="'+esc(o.sub)+'|'+g+'">'+g+'</button>';
+      }).join('')+'</span></div>';
+    }).join('')+'</div>';
+  }else{
+    h+='<div class="cpd">'+esc(eec0.d||'')+'</div>';
+  }
+  h+='</div>';
+  CERTTYPES.slice(1).forEach(function(t){
+    var sel=mine.filter(function(o){return o.k===t.k;})[0];
+    h+='<div class="cpblock '+(sel?'on':'')+'">'
+     +'<div class="cpname"><button class="cptog '+(sel?'on':'')+'" data-ct="'+t.k+'">'+(sel?'✓ ':'')+esc(t.n)+'</button></div>';
+    if(sel){
+      h+='<div class="cpgr" style="margin-top:8px"><span class="cpsub">等级</span><span class="cpg">'+t.g.map(function(g){
+        return '<button class="chip sm '+(sel.g===g?'on':'')+'" data-ctg="'+t.k+'|'+esc(g)+'">'+esc(g)+'</button>';
+      }).join('')+'</span></div>';
+    }
+    h+='</div>';
+  });
+  var best=myBestCert(BKRULES[st.certRule||0]);
+  h+='<div class="certres" style="margin-top:14px">已选 <b>'+mine.length+'</b> 项 · 折算分 <b>'+(best.score||0)+'</b>/45（'+esc(BKRULES[st.certRule||0].n)+' 口径）</div>'
+   +'<div class="muted" style="font-size:11px;margin-top:6px">同类证书不累计，取最高一项；口径可在本科页切换。</div>'
+   +'<button class="chip" data-certdone="1" style="margin-top:12px;width:100%;background:#1B3F8F;color:#fff;border-color:#1B3F8F;padding:12px">完成</button>';
+  return h;
+}
+function bkComps(majName, schoolName){
+  var r=majCertRule(majName);
+  if(!r) return [];
+  var mine=st.certs||[];
+  var out=[];
+  r.certs.forEach(function(c){
+    var parts=c.split(':'), k=parts[0], wantStr=parts.slice(1).join(':')||'';
+    var wants=wantStr?wantStr.split('|'):[];
+    mine.forEach(function(my){
+      if(my.k!==k) return;
+      if(k!=='eec'||!wants.length||!my.sub||wants.some(function(w){return subHit(my.sub,w);})) out.push(certLabel(my));
+    });
+  });
+  return out;
+}
 function viewBK(){
   var bl=P[st.year].bk, cul=st.score||0;
   var comp=Math.round((cul*0.5+st.skill*1.8+st.cert)*10)/10;
@@ -1077,38 +1168,91 @@ function bkBanner(comp,cul,bl){
   return '<div class="banner ok"><span class="ico">✓</span><span>文化课已过本科线 <b>'+bl+'</b> 分，可填报本科（另需专业对口、技能测试合格）</span></div>';
 }
 function bkRows(comp){
+  var hasCert=(st.certs||[]).length>0;
   var arr=BK.map(function(r){
-    return {s:r[0],t:r[1],m:r[2],y:r[3],v:r[3][Y.length-1-Y.indexOf(st.year)],cm:certMatch(r[2])};
+    return {s:r[0],t:r[1],m:r[2],y:r[3],v:r[3][Y.length-1-Y.indexOf(st.year)],cm:certMatch(r[2],r[0])};
   }).filter(function(r){ return st.nature==='全部' || r.t===st.nature; });
-  if(st.certOnly && (st.certs||[]).length){
-    arr=arr.filter(function(r){ return r.cm==='ok'||r.cm==='maybe'; });
-  }
-  arr.sort(function(a,b){ var av=a.v==null?-1:a.v, bv=b.v==null?-1:b.v; return bv-av; });
-  if(!arr.length) return '<div class="card empty">没有符合条件的专业</div>';
-  var h='<div class="sechead"><span class="dot" style="background:var(--violet)"></span><h3>本科招生专业 · '+st.year+' 年最低分</h3><span class="cnt">'+arr.length+' 个</span></div>';
-  if((st.certs||[]).length){
-    h+='<div style="margin:0 2px 8px"><button class="chip '+(st.certOnly?'on':'')+'" data-certonly="1" style="font-size:12px">只看证书可能符合的</button></div>';
-  }
-  h+=arr.map(function(r){
-    var d=r.v==null?null:Math.round((comp-r.v)*10)/10;
-    var dtxt,dcls;
-    if(r.v==null){ dtxt='未招生'; dcls='none'; }
-    else { dcls=d>=0?'dn':'up'; dtxt=(d>=0?'+':'')+d+' 分'; }
-    return '<div class="row" data-bk="'+esc(r.s)+'|'+esc(r.m)+'">'
-      +'<div class="rowmain"><div class="n">'+esc(r.s)+'<span class="tag '+(r.t==='公办'?'g':'m')+'">'+r.t+'</span></div>'
-      +'<div class="m">'+esc(r.m)+'</div>'
-      +(((st.certs||[]).length)?
-         '<div class="cmt '+(r.cm==='ok'?'ok':r.cm==='maybe'?'mb':r.cm==='none'?'no':'un')+'">'
-          +(r.cm==='ok'?'✔ 证书要求可能符合':r.cm==='maybe'?'? 证书类别符合，科目需核对':r.cm==='none'?'✕ 你的证书可能不符':'· 该校证书要求未收录，需查简章')
-         +'</div>':'')
-      +'<div style="margin-top:5px">'+spark(r.y,84,22,'#c4b1f0')+'</div></div>'
-      +'<div class="rowright"><div class="sc" style="color:#5a35b0">'+(r.v==null?'—':r.v)+'</div>'
-      +'<div class="rk">合成总分</div><div class="dft '+dcls+'">'+dtxt+'</div></div>'
-    +'</div>';
-  }).join('');
-  return h+'<div class="card note" style="margin-top:12px">本科按 <b>合成总分</b>（满分450）录取：文化×50% + 职业技能测试×40%(折算180) + 技能证书折算(45)。各校证书折算办法不同，以院校招生章程为准。</div>';
-}
 
+  var pass=[],drop=[];
+  arr.forEach(function(r){
+    if(hasCert && (r.cm==='none'||r.cm==='grade')) drop.push(r); else pass.push(r);
+  });
+  pass.sort(function(a,b){ var av=a.v==null?-1:a.v, bv=b.v==null?-1:b.v; return bv-av; });
+  drop.sort(function(a,b){ var av=a.v==null?-1:a.v, bv=b.v==null?-1:b.v; return bv-av; });
+
+  var schSet={}, schCount={};
+  pass.forEach(function(r){ schSet[r.s]=1; });
+  var nSch=Object.keys(schSet).length;
+  var schDrop={};
+  drop.forEach(function(r){ schDrop[r.s]=1; });
+  var nSchDrop=Object.keys(schDrop).length;
+
+  var h='<div class="sechead"><span class="dot" style="background:var(--violet)"></span><h3>本科招生专业 · '+st.year+' 年最低分</h3><span class="cnt">'+pass.length+' 个</span></div>';
+  if(hasCert){
+    h+='<div class="banner '+(drop.length?'ok':'plain')+'" style="margin:0 2px 10px"><span class="ico">'+(drop.length?'✓':'i')+'</span><span>'
+      +'按你的证书筛完，还剩 <b>'+nSch+'</b> 所学校 / <b>'+pass.length+'</b> 个专业可报'
+      +(drop.length?'，已剔除 <b>'+drop.length+'</b> 个证书不符的专业':'')+'</span></div>';
+  }
+  if(!pass.length) h+='<div class="card empty">没有符合证书要求的专业<br><span class="muted" style="font-size:12px">换一套折算口径、或补选更多证书试试</span></div>';
+
+  // 按学校分组
+  var order=[], grp={};
+  pass.forEach(function(r){ if(!grp[r.s]){ grp[r.s]={t:r.t,items:[]}; order.push(r.s); } grp[r.s].items.push(r); });
+  order.forEach(function(sn){
+    var g=grp[sn];
+    h+='<div class="bkgrp"><div class="bkgrph"><b>'+esc(sn)+'</b><span class="tag '+(g.t==='公办'?'g':'m')+'">'+g.t+'</span><span class="bkgrpn">'+g.items.length+' 个专业</span></div>';
+    h+=g.items.map(function(r){ return bkRowHTML(r,comp,true); }).join('');
+    h+='</div>';
+  });
+
+  // 被剔除的
+  if(drop.length){
+    h+='<div class="card" style="padding:12px 14px;margin-top:12px">'
+     +'<button class="dropbar" data-certdrop="1"><span>已按证书剔除 '+drop.length+' 个专业（'+nSchDrop+' 所）</span><span class="arr">'+(st.certDrop?'收起':'展开')+'</span></button>';
+    if(st.certDrop){
+      h+=drop.map(function(r){
+        var why=r.cm==='grade'?'等级不够':'证书科目不符';
+        return '<div class="droprow"><div class="drn">'+esc(r.s)+' · '+esc(r.m)+'</div>'
+         +'<div class="drm"><span class="cmt no" style="display:inline-block">✕ '+why+'</span>'
+         +'<span class="dreq">可接受：'+esc(certReqText(r.m))+'</span></div></div>';
+      }).join('');
+      h+='<div class="muted" style="font-size:11px;margin-top:8px;line-height:1.55">专业与证书的对应关系，除护理（嘉应、韶关章程原文）和深职大美术基础外，均按专业常规推断，最终以院校当年招生简章为准。</div>';
+    }
+    h+='</div>';
+  }
+  h+='<div class="card note" style="margin-top:12px">本科按 <b>合成总分</b>（满分450）录取：文化×50% + 职业技能测试×40%(折算180) + 技能证书折算(45)。各校证书折算办法不同，以院校招生章程为准。</div>';
+  return h;
+}
+function certReqText(majName){
+  var r=majCertRule(majName);
+  if(!r) return '未收录';
+  var names={eec:'省考试院 ',ncre:'全国计算机',pets:'全国英语',hr:'人社 ',onex:'1+X ',nurse:'护士执业'};
+  return r.certs.map(function(c){
+    var p=c.split(':'), k=p[0], w=p.slice(1).join(':');
+    var nm=names[k]||k;
+    return w? nm+w.split('|').join('/') : nm;
+  }).join(' · ');
+}
+function bkRowHTML(r,comp,noName){
+  var d=r.v==null?null:Math.round((comp-r.v)*10)/10;
+  var dtxt,dcls;
+  if(r.v==null){ dtxt='未招生'; dcls='none'; }
+  else { dcls=d>=0?'dn':'up'; dtxt=(d>=0?'+':'')+d+' 分'; }
+  var tags='';
+  if((st.certs||[]).length){
+    var hits=bkComps(r.m,r.s);
+    if(r.cm==='ok') tags='<div class="cmt ok">✔ 证书对口'+(hits.length?'：'+esc(hits.slice(0,2).join('、')):'')+'</div>';
+    else if(r.cm==='maybe') tags='<div class="cmt mb">? 持省考试院证书，科目请自行核对</div>';
+    else if(r.cm==='unknown') tags='<div class="cmt un">· 该校证书要求未收录，需查简章</div>';
+  }
+  return '<div class="row" data-bk="'+esc(r.s)+'|'+esc(r.m)+'">'
+    +'<div class="rowmain">'+(noName?'':'<div class="n">'+esc(r.s)+'<span class="tag '+(r.t==='公办'?'g':'m')+'">'+r.t+'</span></div>')
+    +'<div class="m"'+(noName?' style="font-size:14px;font-weight:700;color:#1a2333;margin-top:0"':'')+'>'+esc(r.m)+'</div>'+tags
+    +'<div style="margin-top:5px">'+spark(r.y,84,22,'#c4b1f0')+'</div></div>'
+    +'<div class="rowright"><div class="sc" style="color:#5a35b0">'+(r.v==null?'—':r.v)+'</div>'
+    +'<div class="rk">合成总分</div><div class="dft '+dcls+'">'+dtxt+'</div></div>'
+  +'</div>';
+}
 /* ================= 数据 ================= */
 
 /* ================= 专业库 ================= */
@@ -1320,6 +1464,11 @@ function viewAbout(){
 /* ================= 弹层 ================= */
 var mask=document.getElementById('mask'), sheet=document.getElementById('sheet'), sb=document.getElementById('sheetBody');
 function openSheet(html){ sb.innerHTML=html; sb.scrollTop=0; mask.classList.add('on'); sheet.classList.add('on'); }
+function sheetPaint(html){
+  var y=sb.scrollTop;
+  sb.innerHTML=html;
+  sb.scrollTop=y;
+}
 function closeSheet(){ mask.classList.remove('on'); sheet.classList.remove('on'); }
 mask.onclick=closeSheet; document.getElementById('sheetClose').onclick=closeSheet;
 
@@ -1546,6 +1695,10 @@ app.addEventListener('click',function(e){
   }
   var ok2=t.closest('[data-onlyknown]');
   if(ok2){ st.onlyKnown=!st.onlyKnown; saveState(); rerenderAnchored('[data-onlyknown]'); return; }
+  var cop=t.closest('[data-certopen]');
+  if(cop){ openSheet(certPickHTML()); return; }
+  var cdp=t.closest('[data-certdrop]');
+  if(cdp){ st.certDrop=!st.certDrop; refreshBK(); return; }
   var cbk=t.closest('[data-cert]');
   if(cbk){
     var ck=cbk.dataset.cert; st.certs=st.certs||[];
@@ -1616,6 +1769,36 @@ app.addEventListener('click',function(e){
 });
 sheet.addEventListener('click',function(e){
   var t=e.target;
+  var cdo=t.closest('[data-certdone]');
+  if(cdo){ closeSheet(); rerenderAnchored(); return; }
+  var csu=t.closest('[data-ecsub]');
+  if(csu){
+    var sb2=csu.dataset.ecsub; st.certs=st.certs||[];
+    var has=st.certs.some(function(o){return o.k==='eec'&&o.sub===sb2;});
+    if(has) st.certs=st.certs.filter(function(o){return !(o.k==='eec'&&o.sub===sb2);});
+    else st.certs.push({k:'eec',sub:sb2,g:'B'});
+    saveState(); sheetPaint(certPickHTML()); return;
+  }
+  var ceg=t.closest('[data-ecg]');
+  if(ceg){
+    var pp=ceg.dataset.ecg.split('|'), ss=pp[0], gg2=pp[1];
+    (st.certs||[]).forEach(function(o){ if(o.k==='eec'&&o.sub===ss) o.g=gg2; });
+    saveState(); sheetPaint(certPickHTML()); return;
+  }
+  var ctt=t.closest('[data-ct]');
+  if(ctt){
+    var tk=ctt.dataset.ct; st.certs=st.certs||[];
+    var at=null; st.certs.forEach(function(o){ if(o.k===tk) at=o; });
+    if(at){ st.certs=st.certs.filter(function(o){return o.k!==tk;}); }
+    else { var dg=''; CERTTYPES.forEach(function(x){ if(x.k===tk) dg=x.g[0]; }); st.certs.push({k:tk,g:dg}); }
+    saveState(); sheetPaint(certPickHTML()); return;
+  }
+  var ctg=t.closest('[data-ctg]');
+  if(ctg){
+    var pq=ctg.dataset.ctg.split('|'), kk2=pq[0], gv=pq.slice(1).join('|');
+    (st.certs||[]).forEach(function(o){ if(o.k===kk2) o.g=gv; });
+    saveState(); sheetPaint(certPickHTML()); return;
+  }
   var ex=t.closest('[data-export]');
   if(ex){ exportPlan(); return; }
   var ct2=t.closest('[data-city]');

@@ -1686,10 +1686,64 @@ function updCardHTML(){
   h+='</div></div>';
   return h;
 }
+
+/* ================= 强制更新 ================= */
+var FUPDATE_URL = 'https://github.com/jx0529/gdzk-score/releases/latest';
+function doDownloadApk(){
+  if(!hasNative()){ toastMsg('预览模式不能装，装 App 后可直接升级'); return; }
+  var dl=(UPD.latest&&UPD.latest.apkUrl)||UPDATE_URL;
+  var vtag=(UPD.latest&&UPD.latest.versionName)||'';
+  if(dl.indexOf('?')<0 && vtag) dl=dl+'?v='+encodeURIComponent(vtag);
+  try{
+    Android.downloadApk(dl, (UPD.latest&&UPD.latest.versionName)||'');
+    UPD.dl=true; updRender();
+    var t=document.getElementById('fmTip');
+    if(t) t.textContent='正在下载…完成后会自动弹出安装界面';
+  }catch(e){ toastMsg('调起下载失败'); }
+}
+function showForceMask(){
+  if(document.getElementById('forcemask')) return;
+  var v=(UPD.latest&&UPD.latest.versionName)||'';
+  var d=document.createElement('div');
+  d.id='forcemask';
+  d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:#0d1729;'
+    +'display:flex;align-items:center;justify-content:center;padding:26px;';
+  d.innerHTML='<div style="max-width:330px;width:100%;background:#fff;border-radius:20px;padding:26px 22px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)">'
+    +'<div style="width:52px;height:52px;border-radius:26px;background:#eef3ff;color:#1B3F8F;font-size:26px;line-height:52px;margin:0 auto 14px">↑</div>'
+    +'<div style="font-size:17.5px;font-weight:800;color:#1d2a44;letter-spacing:.3px">这个版本需要更新</div>'
+    +'<div style="font-size:13px;color:#5a6b86;line-height:1.85;margin-top:12px">'
+      +'旧版本已经停止服务，更新到 <b>v'+esc(v)+'</b> 后才能继续查询和生成方案。<br>已经填过的分数和收藏都会保留。</div>'
+    +'<button id="fmBtn" style="display:block;width:100%;margin-top:20px;padding:14px 0;border:0;border-radius:12px;'
+      +'background:#1B3F8F;color:#fff;font-size:15.5px;font-weight:700">下载并安装 v'+esc(v)+'</button>'
+    +'<div id="fmTip" style="font-size:11.5px;color:#8d9bb8;margin-top:11px;line-height:1.6">装完会自动弹出安装界面，按提示覆盖安装即可</div>'
+    +'<div id="fmAlt" style="font-size:12px;color:#3157c8;margin-top:12px;text-decoration:underline;cursor:pointer">下载不动？点这里用浏览器打开</div>'
+    +'<div id="fmRe" style="font-size:12px;color:#6b7a94;margin-top:10px">重新检测</div>'
+    +'</div>';
+  document.body.appendChild(d);
+  document.getElementById('fmBtn').onclick=function(){ doDownloadApk(); };
+  document.getElementById('fmAlt').onclick=function(){
+    try{ Android.openUrl((UPD.latest&&UPD.latest.apkUrl)||FUPDATE_URL); }catch(e){ toastMsg('打不开浏览器'); }
+  };
+  document.getElementById('fmRe').onclick=function(){ checkUpdate(false); };
+  if(document.body){ document.body.style.overflow='hidden'; }
+}
+function checkForce(){
+  if(!hasNative()) return;
+  if(!UPD.latest) return;
+  if(!newerEx()) return;
+  /* 只在线上确实更新时才锁 */
+  showForceMask();
+}
+
 function updRender(){
   var box=document.getElementById('updbox');
   if(box){ var y=window.scrollY; box.parentNode.outerHTML=updCardHTML(); window.scrollTo(0,y); }
   var bd=document.getElementById('upbadge'); if(bd){ bd.classList.toggle('on',!!newerEx()); bd.hidden=false; }
+  if(newerEx() && hasNative()) {
+    var fm=document.getElementById('forcemask');
+    if(fm){ var fmb=document.getElementById('fmBtn'); if(fmb && UPD.latest) fmb.textContent='下载并安装 v'+(UPD.latest.versionName||''); }
+    else showForceMask();
+  }
   var ub=document.getElementById('upbtn'); if(ub) ub.classList.toggle('spinning',!!UPD.busy);
 }
 
@@ -2192,13 +2246,7 @@ app.addEventListener('click',function(e){
   if(uck){ checkUpdate(false); return; }
   var udl=t.closest('[data-upddl]');
   if(udl){
-    if(!hasNative()){ toastMsg('预览模式不能装，装 App 后可直接升级'); return; }
-    var dl=(UPD.latest&&UPD.latest.apkUrl)||UPDATE_URL;
-    var vtag=(UPD.latest&&UPD.latest.versionName)||'';
-    if(dl.indexOf('?')<0 && vtag) dl=dl+'?v='+encodeURIComponent(vtag);
-    try{ Android.downloadApk(dl, (UPD.latest&&UPD.latest.versionName)||''); UPD.dl=true; updRender(); }
-    catch(e){ toastMsg('调起下载失败'); }
-    return;
+    doDownloadApk(); return;
   }
   var cop=t.closest('[data-certopen]');
   if(cop){ openSheet(certPickHTML()); return; }

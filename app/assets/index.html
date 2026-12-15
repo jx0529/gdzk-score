@@ -671,6 +671,19 @@ function rowHTML(x){
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
 }
+function bkComp(){
+  var cul=st.score||0;
+  return Math.round((cul*0.5+st.skill*1.8+st.cert)*10)/10;
+}
+function refreshBK(){
+  var comp=bkComp(), cul=st.score||0, bl=P[st.year].bk;
+  var big=document.getElementById('compBig');
+  if(big){ big.textContent=comp; big.style.color=(cul>=bl?'var(--green)':'#c0392b'); }
+  var fm=document.getElementById('compFormula');
+  if(fm) fm.textContent=cul+'×0.5 + '+st.skill+'×1.8 + '+st.cert+' ＝ '+comp;
+  var b=document.getElementById('banner'); if(b) b.innerHTML=bkBanner(comp,cul,bl);
+  var r=document.getElementById('res'); if(r) r.innerHTML=bkRows(comp);
+}
 function refreshRes(){
   var r=document.getElementById('res'); if(r) r.innerHTML=resHTML();
   var b=document.getElementById('banner'); if(b) b.innerHTML=bannerHTML();
@@ -1041,8 +1054,8 @@ function viewBK(){
        +'<input id="certIn" type="text" inputmode="numeric" maxlength="2" value="'+st.cert+'" style="width:100%;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font:inherit;background:#f8fafd;outline:0"></div>'
    +'</div>'
    +'<div style="margin-top:15px;padding-top:13px;border-top:1px dashed #eaeef7;display:flex;align-items:flex-end;justify-content:space-between">'
-     +'<div><div class="muted">预估合成总分（满分 450）</div><div class="muted" style="font-size:11px">'+cul+'×0.5 + '+st.skill+'×1.8 + '+st.cert+' ＝ '+comp+'</div></div>'
-     +'<div style="font-size:34px;font-weight:800;letter-spacing:-1px;color:'+(cul>=bl?'var(--green)':'#c0392b')+'">'+comp+'</div>'
+     +'<div><div class="muted">预估合成总分（满分 450）</div><div class="muted" style="font-size:11px" id="compFormula">'+cul+'×0.5 + '+st.skill+'×1.8 + '+st.cert+' ＝ '+comp+'</div></div>'
+     +'<div id="compBig" style="font-size:34px;font-weight:800;letter-spacing:-1px;color:'+(cul>=bl?'var(--green)':'#c0392b')+'">'+comp+'</div>'
    +'</div>'
    +'<div id="banner">'+bkBanner(comp,cul,bl)+'</div>'
    +'</div>';
@@ -1459,9 +1472,7 @@ function bindView(){
         var g=document.querySelector('.gauge'); if(g) g.innerHTML=gaugeHTML(st.score);
         var r=document.getElementById('res'); if(r) r.innerHTML=resHTML();
       }else if(st.view==='bk'){
-        var comp=Math.round(((st.score||0)*0.5+st.skill*1.8+st.cert)*10)/10;
-        var b2=document.getElementById('banner'); if(b2) b2.innerHTML=bkBanner(comp,st.score||0,P[st.year].bk);
-        var r2=document.getElementById('res'); if(r2) r2.innerHTML=bkRows(comp);
+        refreshBK();
       }
     });
   }
@@ -1479,14 +1490,12 @@ function bindView(){
   var sk=document.getElementById('skillIn');
   if(sk) sk.addEventListener('input',function(){
     var v=clearInput(sk); st.skill=Math.min(100,parseInt(v||0,10)||0);
-    var comp=Math.round(((st.score||0)*0.5+st.skill*1.8+st.cert)*10)/10;
-    var r=document.getElementById('res'); if(r) r.innerHTML=bkRows(comp);
+    saveState(); refreshBK();
   });
   var ce=document.getElementById('certIn');
   if(ce) ce.addEventListener('input',function(){
     var v=clearInput(ce); st.cert=Math.min(45,parseInt(v||0,10)||0);
-    var comp=Math.round(((st.score||0)*0.5+st.skill*1.8+st.cert)*10)/10;
-    var r=document.getElementById('res'); if(r) r.innerHTML=bkRows(comp);
+    saveState(); refreshBK();
   });
   var cs=document.getElementById('cvScore');
   if(cs) cs.addEventListener('input',function(){
@@ -1559,8 +1568,10 @@ app.addEventListener('click',function(e){
   var cfl=t.closest('[data-certfill]');
   if(cfl){
     var b=myBestCert(BKRULES[st.certRule||0]);
-    st.cert=b.score||0; saveState(); render();
-    setTimeout(function(){ var sc=document.getElementById('sl'); if(sc) sc.scrollIntoView({block:'center'}); },60);
+    st.cert=b.score||0; saveState();
+    var ci=document.getElementById('certIn'); if(ci) ci.value=st.cert;
+    refreshBK();
+    var sc=document.getElementById('sl'); if(sc) sc.scrollIntoView({block:'center'});
     return;
   }
   var conly=t.closest('[data-certonly]');

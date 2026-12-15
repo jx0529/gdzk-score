@@ -1,15 +1,15 @@
 {
  "name": "广东3+证书分数线定位",
  "package": "com.gdzk.score",
- "versionName": "6.3",
- "versionCode": 57,
+ "versionName": "6.4",
+ "versionCode": 58,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
- "size": 156615,
+ "size": 164869,
  "updatedAt": "2026-12-16",
- "note": "顶部头像左边显示「某某同学，你好」；网页说明页加安卓安装包下载，并说明苹果设备用网页版",
- "apkUrl": "https://aka.doubaocdn.com/s/4bcxFMNZYT",
+ "note": "学校详情页新增「校情档案」：宿舍几人间、用电限电、免费电量、断网门禁，配校园实景与宿舍照片（首批：广机电、广交、深职）",
+ "apkUrl": "https://aka.doubaocdn.com/s/jhYWrhqLNG",
  "force": false,
  "forceBelow": 40
 }

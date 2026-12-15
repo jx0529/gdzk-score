@@ -494,6 +494,25 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
   polyline.chartline{stroke-dasharray:none;stroke-dashoffset:0}
   .chartdot{opacity:1}
 }
+/* ---------- 校情档案 ---------- */
+.cbanner{position:relative;margin:-6px -2px 12px;border-radius:14px;overflow:hidden;height:132px;background:#e8eefc}
+.cbanner img{width:100%;height:100%;object-fit:cover;display:block}
+.cbshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,60,0) 40%,rgba(10,25,60,.35))}
+.campuscard .cgrade{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.cgrade.ga{background:#e6f7ee;color:#1a9e5c}
+.cgrade.gb{background:#eef3ff;color:#3157c8}
+.cgrade.gc{background:#fff4e5;color:#c07a1a}
+.ctags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.ctag{font-size:11.5px;font-weight:600;color:#3157c8;background:#eef3ff;border-radius:99px;padding:3px 10px}
+.cstrip{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}
+.cph{flex:0 0 68%;margin:0;scroll-snap-align:start}
+.cph img{width:100%;height:132px;object-fit:cover;border-radius:12px;display:block;background:#eef2fa}
+.cph figcaption{font-size:10.5px;color:#8a94a8;margin-top:5px;line-height:1.45}
+.cblk{display:flex;gap:10px;padding:9px 0;border-top:1px solid #eef1f7;font-size:13px;line-height:1.72}
+.cblk:first-of-type{border-top:0}
+.ck{flex:0 0 62px;color:#8a94a8;font-size:12px;font-weight:600;padding-top:1px}
+.cv{flex:1;color:#28324a}
+.csrc{font-size:10.5px;color:#98a2b6;line-height:1.65;margin-top:8px;padding-top:8px;border-top:1px dashed #e6ebf4}
 </style>
 </head>
 <body>
@@ -574,6 +593,7 @@ var PAY_CONF = [
 ];
 </script>
 <script src="data.js"></script>
+<script src="campus.js"></script>
 <script src="license.js"></script>
 <script src="account.js"></script>
 <script>
@@ -2325,6 +2345,38 @@ function closeSheet(){ mask.classList.remove('on'); sheet.classList.remove('on')
 mask.onclick=closeSheet; document.getElementById('sheetClose').onclick=closeSheet;
 
 function avgOf(arr){ var v=arr.filter(function(x){return x!=null&&!isNaN(x);}); if(!v.length) return null; return Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10; }
+/* ================= 校情档案 ================= */
+var CAMPUS_OPEN={};
+function campusOf(code){ try{ return (window.CAMPUS||{})[String(code)]||null; }catch(e){ return null; } }
+function campusBanner(code){
+  var c=campusOf(code); if(!c||!c.bg) return '';
+  var src=(window.IMGBASE||'')+c.bg;
+  return '<div class="cbanner"><img src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+    +'<div class="cbshade"></div></div>';
+}
+function campusHTML(code){
+  var c=campusOf(code); if(!c) return '';
+  var h='<div class="card campuscard"><h2>校情档案 <span class="cgrade '+(c.grade==='A'?'ga':(c.grade==='B'?'gb':'gc'))+'">'+(c.grade==='A'?'学校官方':(c.grade==='B'?'校方公开':'仅供参考'))+'</span></h2>';
+  if(c.photos&&c.photos.length){
+    h+='<div class="cstrip">'+c.photos.map(function(p,i){
+      return '<figure class="cph" data-cph="'+i+'"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy"><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
+    }).join('')+'</div>';
+  }
+  if(c.tags&&c.tags.length){
+    h+='<div class="ctags">'+c.tags.map(function(t){ return '<span class="ctag">'+esc(t)+'</span>'; }).join('')+'</div>';
+  }
+  if(c.dorm) h+='<div class="cblk"><div class="ck">宿舍</div><div class="cv">'+esc(c.dorm)+'</div></div>';
+  if(c.power) h+='<div class="cblk"><div class="ck">用电 / 限电</div><div class="cv">'+esc(c.power)+'</div></div>';
+  if(c.free) h+='<div class="cblk"><div class="ck">免费额度</div><div class="cv">'+esc(c.free)+'</div></div>';
+  if(c.net) h+='<div class="cblk"><div class="ck">网络</div><div class="cv">'+esc(c.net)+'</div></div>';
+  if(c.gate) h+='<div class="cblk"><div class="ck">门禁</div><div class="cv">'+esc(c.gate)+'</div></div>';
+  if(c.src&&c.src.length){
+    h+='<div class="csrc">来源：'+c.src.map(function(x){ return esc(x); }).join('；')+'</div>';
+  }
+  h+='</div>';
+  return h;
+}
+
 function infoHTML(code,kind){
   var m=MT[code]; if(!m) return '';
   var h='';
@@ -2371,6 +2423,7 @@ function openSchool(code, hl, from){
   var m=MT[code]||{};
   var avg5=avgOf(tr), avgG=avgOf(d.groups.map(function(g){return g[4];}));
   var h=(from==='plan')?'<button class="planback" data-planback="1">← 返回我的方案</button>':'';
+  h+=campusBanner(code);
   h+='<h3>'+esc(sc.n)+' <span class="tag '+(sc.t==='公办'?'g':'m')+'">'+esc(sc.t)+'</span>'
    +(m.k?' <span class="tag" style="background:#eef3ff;color:#3157c8">'+esc(m.k)+'</span>':'')+'</h3>'
    +'<div class="muted">院校代码 '+code+' · '+st.year+' 年专科</div>'
@@ -2389,6 +2442,7 @@ function openSchool(code, hl, from){
     }
   }
   h+=infoHTML(code);
+  h+=campusHTML(code);
   h+=majorsHTML(code);
   if(hl){
     var hg=(d.groups||[]).filter(function(g){return String(g[1])===hl;})[0];

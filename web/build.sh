@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 python3 - <<'PY'
 h = open('template.html', encoding='utf-8').read()
-for f in ['site.js', 'data.js', 'license.js']:
+for f in ['site.js', 'data.js', 'campus.js', 'license.js']:
     c = open('src/' + f, encoding='utf-8').read()
     tag = '<script src="%s"></script>' % f
     assert tag in h, f

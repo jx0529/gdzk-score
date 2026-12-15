@@ -252,6 +252,13 @@ header{position:relative}
 .kv .box .v{font-size:16px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
 .grow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #f2f5fa;font-size:13px}
 .warnbox{margin:10px 0 0;padding:9px 11px;background:#fff8e8;border:1px solid #ffe2a8;border-radius:7px;font-size:12px;line-height:1.6;color:#8a5b00}
+.grow.hlg{background:linear-gradient(90deg,#fff6dc,#fffdf5);border-radius:9px;padding:11px 10px;margin:2px -6px;border-bottom:1px solid #ffe9a8;box-shadow:inset 3px 0 0 #f5b301}
+.grow.hlg .g{color:#a06900}
+.grow.hlg .s{color:#a06900}
+.gm.hlgm{background:#fffdf5;margin:0 -6px;padding:2px 10px 9px;border-bottom:1px solid #ffe9a8;border-radius:0 0 9px 9px}
+.hlnote{margin:12px 0 2px;padding:9px 11px;background:#fff8e4;border:1px solid #ffe1a1;border-radius:9px;font-size:12px;line-height:1.6;color:#7a5300}
+.hlnote b{color:#a06900}
+.hlbadge{display:inline-block;font-size:10px;color:#8a5b00;background:#ffe9a8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 .gm{font-size:11px;line-height:1.55;color:#7b869c;padding:0 0 9px 0;border-bottom:1px solid #f2f5fa;margin-top:-4px}
 .grow:last-child{border-bottom:0}
 .grow .g{font-weight:800;color:#3c4a63;width:52px;font-variant-numeric:tabular-nums}
@@ -731,7 +738,7 @@ function rowHTML(x){
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
   if((st.major||dirActive()) && x.noGrp && x.ms==='miss'){ dcls='none'; dtxt='该校该年无此大类'; }
   var faved=st.fav.indexOf(x.code)>=0;
-  return '<div class="row" data-code="'+x.code+'">'
+  return '<div class="row" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
@@ -1696,8 +1703,9 @@ function gmLine(code,grp){
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
   return pre + '含 ' + t + (src==='1' ? '<span style="color:#6b9c6b">（学校官网计划表）</span>' : '<span style="color:#a0a8b8">（征集志愿公布，非全组）</span>');
 }
-function openSchool(code){
+function openSchool(code, hl){
   var sc=S[code], d=IX[st.year][code];
+  hl=(hl==null||hl==='')?null:String(hl);
   if(!d) return;
   var tr=trend(code);
   var faved=st.fav.indexOf(code)>=0;
@@ -1722,15 +1730,23 @@ function openSchool(code){
   }
   h+=infoHTML(code);
   h+=majorsHTML(code);
+  if(hl){
+    var hg=(d.groups||[]).filter(function(g){return String(g[1])===hl;})[0];
+    if(hg){
+      h+='<div class="hlnote">已标出你要上的 <b>'+hg[1]+' 组</b>：'+st.year+' 年最低 <b>'+hg[4]+' 分</b> / 排位 <b>'+fmt(hg[5])+'</b>'
+        +(st.major?('（按「'+esc(st.major)+'」所在组匹配）'):(dirActive()?('（按当前方向筛选的组匹配）'):''))+'</div>';
+    }
+  }
   h+='<div class="muted" style="margin:16px 0 2px">'+st.year+' 年各专业组投档情况（按分数排序）</div>';
   h+='<div class="grow" style="border-bottom:1px solid #eef2f9;padding:6px 0"><span class="g" style="font-size:11px;color:#8d97a9">专业组</span><span class="p" style="font-size:11px">计划 / 投档 / 满档</span><span class="s" style="font-size:11px;color:#8d97a9">最低分</span><span class="r" style="font-size:11px">最低排位</span></div>';
   d.groups.slice().sort(function(a,b){return b[4]-a[4];}).forEach(function(g){
     var gap=(g[3]||0)-(g[2]||0);
     var stat = gap>=0 ? '满档' : '缺 '+(-gap)+' 人';
-    h+='<div class="grow"><span class="g">'+g[1]+' 组</span>'
+    var isHL = hl && String(g[1])===hl;
+    h+='<div class="grow'+(isHL?' hlg':'')+'"><span class="g">'+g[1]+' 组'+(isHL?'<span class="hlbadge">你要上的组</span>':'')+'</span>'
       +'<span class="p">计划 '+g[2]+' · 投档 '+g[3]+' · '+stat+'</span>'
       +'<span class="s">'+g[4]+'</span><span class="r">'+fmt(g[5])+'</span></div>'
-      +'<div class="gm">'+gmLine(code,g[1])+'</div>';
+      +'<div class="gm'+(isHL?' hlgm':'')+'">'+gmLine(code,g[1])+'</div>';
   });
   h+='</div>';
   h+='<div class="muted" style="margin:18px 0 6px">五年最低投档分</div>';
@@ -1986,7 +2002,7 @@ app.addEventListener('click',function(e){
   var row=t.closest('.row');
   if(row){
     if(row.dataset.bk) openBK(row.dataset.bk);
-    else if(row.dataset.code) openSchool(row.dataset.code);
+    else if(row.dataset.code) openSchool(row.dataset.code, row.dataset.hl||null);
   }
 });
 sheet.addEventListener('click',function(e){

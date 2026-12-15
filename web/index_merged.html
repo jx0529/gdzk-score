@@ -395,12 +395,6 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .licinput{width:100%;box-sizing:border-box;margin-top:11px;padding:12px 13px;border:1px solid #d8dfee;border-radius:10px;font-size:14.5px;letter-spacing:1px;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;background:#fff;color:#1d2a44}
 .licbtn{display:block;width:100%;box-sizing:border-box;margin-top:11px;padding:13px;border:0;border-radius:11px;background:#1B3F8F;color:#fff;font-size:15px;font-weight:700}
 .licbtn:active{background:#16336f}
-.licuse{margin-top:12px}
-.licuseh{font-size:12.5px;font-weight:700;color:#2b3550;margin-bottom:6px}
-.licusebox{background:#f6f9ff;border:1px solid #e2ebff;border-radius:10px;padding:9px 11px}
-.licusedim{font-size:11.5px;color:#7a869c;line-height:1.6}
-.licuserow{font-size:12.5px;color:#33405a;padding:6px 0;border-top:1px solid #e8eefb;line-height:1.6}
-.licuserow:first-of-type{border-top:0}
 .licghost{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:600}
 .liclock{margin-top:16px;padding:15px;border:1px dashed #c9d6ee;border-radius:13px;background:#f7f9ff;text-align:center}
 .liclock .lict{font-size:14px;font-weight:800;color:#1d2a44}
@@ -714,7 +708,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
       go2.disabled = true;
       go2.textContent = mode === 'reg' ? '注册中…' : '登录中…';
       post(mode === 'reg' ? '/api/reg' : '/api/auth',
-        { name: name, phone: phone, password: pwd, deviceId: devId() })
+        { name: name, phone: phone, password: pwd, deviceId: devId(), from: 'web' })
         .then(function (d) {
           go2.disabled = false;
           go2.textContent = mode === 'reg' ? '注册并登录' : '登录';
@@ -838,7 +832,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
     try {
       var st = LIC.status();
       if (st && st.active && st.code) {
-        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60) }).catch(function () {});
+        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
         return;
       }
     } catch (e) {}
@@ -1068,7 +1062,7 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk,
+          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk, from: 'web',
           deviceId: ((navigator.userAgent || '') + '|web').slice(0, 60)
         })
       }).catch(function () {});
@@ -2436,7 +2430,6 @@ function licCardHTML(){
     h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+'，完整功能已开放'))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
-      +'<div id="licuse" class="licuse"></div>'
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
@@ -2446,54 +2439,8 @@ function licCardHTML(){
       +'<button class="licbuy" data-buy="1">获取授权码 · ¥4 起</button>'
       +'<div class="note" style="margin-top:10px">授权码与版本无关：以后升级软件，同一个码照样有效。</div>';
   }
-  setTimeout(licUseLoad, 260);
   return h+'</div>';
 }
-
-/* ================= 授权码使用记录 ================= */
-function _esc2(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-function _fmtT(t){
-  if(!t) return '';
-  var d=new Date(t); if(isNaN(d.getTime())) return _esc2(t);
-  function pp(n){ return (n<10?'0':'')+n; }
-  return (d.getMonth()+1)+'-'+pp(d.getDate())+' '+pp(d.getHours())+':'+pp(d.getMinutes());
-}
-function licUseLoad(){
-  var el=document.getElementById('licuse');
-  if(!el) return;
-  var st=null; try{ st=LIC.status(); }catch(e){}
-  if(!st||!st.active||!st.code){ el.innerHTML=''; return; }
-  var token='';
-  try{ token=localStorage.getItem('gdzk_token')||''; }catch(e){}
-  if(token==='guest'||token==='local') token='';
-  var body={ code:st.code, token:token };
-  var paint=function(d){
-    if(!d||!d.ok){ el.innerHTML=''; return; }
-    var h='<div class="licuseh">本卡使用记录</div>';
-    h+='<div class="licusebox"><div class="licusedim">已被 '+(d.users||0)+' 个账号激活，累计 '+(d.count||0)+' 次</div>';
-    var list=d.all||d.mine||[];
-    if(list.length){
-      list.forEach(function(x){
-        h+='<div class="licuserow">'
-          +(x.name?_esc2(x.name):'本人')
-          +(x.phone?' · '+_esc2(x.phone):'')
-          +'<br><span class="licusedim">'+_esc2(String(x.dev||'未知设备').slice(0,26))
-          +' · '+_fmtT(x.last||x.at)+' · '+(x.times||1)+' 次</span></div>';
-      });
-    }else{
-      h+='<div class="licusedim" style="margin-top:4px">还没同步到云端记录，激活后会自动上报。</div>';
-    }
-    h+='</div>';
-    el.innerHTML=h;
-  };
-  var api='https://api.xinyu828.asia';
-  fetch(api+'/api/cardinfo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(function(r){ return r.json(); }).then(paint).catch(function(){
-      fetch('https://gdzk-cloud.qx13715318557.workers.dev/api/cardinfo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-        .then(function(r){ return r.json(); }).then(paint).catch(function(){ el.innerHTML=''; });
-    });
-}
-
 
 /* ================= 设备号 / 联网核销 ================= */
 function devId(){

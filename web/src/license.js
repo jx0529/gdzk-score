@@ -90,7 +90,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk,
+          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk, from: 'web',
           deviceId: ((navigator.userAgent || '') + '|web').slice(0, 60)
         })
       }).catch(function () {});

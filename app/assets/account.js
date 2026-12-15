@@ -300,24 +300,45 @@
     try {
       var st = window.LIC.status();
       if (st && st.active && st.code) {
-        post('/api/activate', { code: st.code, token: tk, deviceId: devId() }).catch(function () {});
+        post('/api/activate', { code: st.code, token: tk, deviceId: devId(), from: 'app' })
+          .then(function (d) {
+            if (d && d.code === 'BOUND_OTHER') {
+              try { window.LIC.clear(); } catch (e) {}
+              toast('这张卡已绑在别的手机，本机授权已收回');
+              try { if (window.render) window.render(); } catch (e) {}
+            }
+          })
+          .catch(function () {});
         return;
       }
     } catch (e) {}
     get('/api/mylic?token=' + encodeURIComponent(tk)).then(function (d) {
       if (!d || !d.ok || !d.list || !d.list.length) return;
-      for (var i = 0; i < d.list.length; i++) {
-        var r = null;
-        try { r = window.LIC.activate(d.list[i].code); } catch (e) { r = null; }
-        if (r && r.ok) {
-          toast('已恢复你的授权');
-          try {
-            if (window.__repaint) window.__repaint();
-            else if (window.render) window.render();
-          } catch (e) {}
-          return;
-        }
-      }
+      var i = 0;
+      var tryNext = function () {
+        if (i >= d.list.length) return;
+        var c = d.list[i++];
+        post('/api/activate', { code: c.code, token: tk, deviceId: devId(), from: 'app' }).then(function (res) {
+          if (res && res.code === 'BOUND_OTHER') { tryNext(); return; }
+          var r = null;
+          try { r = window.LIC.activate(c.code); } catch (e) { r = null; }
+          if (r && r.ok) {
+            toast('已恢复你的授权');
+            try {
+              if (window.__repaint) window.__repaint();
+              else if (window.render) window.render();
+            } catch (e) {}
+            return;
+          }
+          tryNext();
+        }).catch(function () {
+          /* 没网时先按本机恢复 */
+          var r2 = null;
+          try { r2 = window.LIC.activate(c.code); } catch (e) { r2 = null; }
+          if (r2 && r2.ok) { toast('已恢复你的授权'); try { if (window.render) window.render(); } catch (e) {} }
+        });
+      };
+      tryNext();
     }).catch(function () {});
   }
 

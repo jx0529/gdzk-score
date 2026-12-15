@@ -396,12 +396,6 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .licinput{width:100%;box-sizing:border-box;margin-top:11px;padding:12px 13px;border:1px solid #d8dfee;border-radius:10px;font-size:14.5px;letter-spacing:1px;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;background:#fff;color:#1d2a44}
 .licbtn{display:block;width:100%;box-sizing:border-box;margin-top:11px;padding:13px;border:0;border-radius:11px;background:#1B3F8F;color:#fff;font-size:15px;font-weight:700}
 .licbtn:active{background:#16336f}
-.licuse{margin-top:12px}
-.licuseh{font-size:12.5px;font-weight:700;color:#2b3550;margin-bottom:6px}
-.licusebox{background:#f6f9ff;border:1px solid #e2ebff;border-radius:10px;padding:9px 11px}
-.licusedim{font-size:11.5px;color:#7a869c;line-height:1.6}
-.licuserow{font-size:12.5px;color:#33405a;padding:6px 0;border-top:1px solid #e8eefb;line-height:1.6}
-.licuserow:first-of-type{border-top:0}
 .licghost{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:600}
 .liclock{margin-top:16px;padding:15px;border:1px dashed #c9d6ee;border-radius:13px;background:#f7f9ff;text-align:center}
 .liclock .lict{font-size:14px;font-weight:800;color:#1d2a44}
@@ -533,7 +527,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
    填写  = 联网核销：一张码只能在一台设备激活，第二次直接拒绝
            例：'http://47.100.12.34:8899'   （安卓 App 不需要备案域名）
    ============================================================ */
-var SERVER = '';
+var SERVER = 'https://api.xinyu828.asia';
 try { var _sv0 = localStorage.getItem('gdzk_server'); if (_sv0) SERVER = _sv0; } catch (e) {}
 
 var PAY = {
@@ -1879,7 +1873,6 @@ function licCardHTML(){
     h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+'，完整功能已开放'))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
-      +'<div id="licuse" class="licuse"></div>'
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
@@ -1889,58 +1882,8 @@ function licCardHTML(){
       +'<button class="licbuy" data-buy="1">获取授权码 · ¥4 起</button>'
       +'<div class="note" style="margin-top:10px">授权码与版本无关：以后升级软件，同一个码照样有效。</div>';
   }
-  setTimeout(licUseLoad, 260);
   return h+'</div>';
 }
-
-/* ================= 授权码使用记录（谁、什么设备） ================= */
-function _esc2(v){ return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-function _fmtT(t){
-  if(!t) return '';
-  var d=new Date(t); if(isNaN(d.getTime())) return _esc2(t);
-  function pp(n){ return (n<10?'0':'')+n; }
-  return (d.getMonth()+1)+'-'+pp(d.getDate())+' '+pp(d.getHours())+':'+pp(d.getMinutes());
-}
-function licUseLoad(){
-  var el=document.getElementById('licuse');
-  if(!el) return;
-  var st=null; try{ st=LIC.status(); }catch(e){}
-  if(!st||!st.active||!st.code){ el.innerHTML=''; return; }
-  var token='';
-  try{ token=localStorage.getItem('gdzk_token')||''; }catch(e){}
-  if(token==='guest'||token==='local') token='';
-  var body={ code:st.code, token:token };
-  var paint=function(d){
-    if(!d||!d.ok){ el.innerHTML=''; return; }
-    var h='<div class="licuseh">本卡使用记录</div>';
-    h+='<div class="licusebox"><div class="licusedim">已被 '+(d.users||0)+' 个账号激活，累计 '+(d.count||0)+' 次</div>';
-    var list=d.all||d.mine||[];
-    if(list.length){
-      list.forEach(function(x){
-        h+='<div class="licuserow">'
-          +(x.name?_esc2(x.name):'本人')
-          +(x.phone?' · '+_esc2(x.phone):'')
-          +'<br><span class="licusedim">'+_esc2(String(x.dev||'未知设备').slice(0,26))
-          +' · '+_fmtT(x.last||x.at)+' · '+(x.times||1)+' 次</span></div>';
-      });
-    }else{
-      h+='<div class="licusedim" style="margin-top:4px">还没同步到云端记录，激活后会自动上报。</div>';
-    }
-    h+='</div>';
-    el.innerHTML=h;
-  };
-  if(window.__acctPost){
-    window.__acctPost('/api/cardinfo', body).then(paint).catch(function(){ el.innerHTML=''; });
-    return;
-  }
-  var api='https://api.xinyu828.asia';
-  fetch(api+'/api/cardinfo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-    .then(function(r){ return r.json(); }).then(paint).catch(function(){
-      fetch('https://gdzk-cloud.qx13715318557.workers.dev/api/cardinfo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-        .then(function(r){ return r.json(); }).then(paint).catch(function(){ el.innerHTML=''; });
-    });
-}
-
 
 /* ================= 设备号 / 联网核销 ================= */
 function devId(){
@@ -1993,6 +1936,12 @@ function loadPay(){
   next();
 }
 function apiPost(path,data,cb){
+  if(window.__acctPost){
+    var _d=data||{};
+    window.__acctPost(path,_d).then(function(r){ cb(r||{offline:true}); })
+      .catch(function(){ cb({offline:true}); });
+    return;
+  }
   if(!SERVER){ cb({offline:true}); return; }
   var ts=String(Date.now());
   data.ts=ts;
@@ -2236,17 +2185,17 @@ function licActivate(){
   }
   if(!SERVER){ done(''); return; }
   openSheet('<h3>正在核对</h3><div class="note" style="margin-top:10px">正在确认这张授权码是否已被其他设备使用…</div>');
-  apiPost('/api/activate',{ deviceId:devId(), code:v }, function(d){
+  apiPost('/api/activate',{ deviceId:devId(), code:v, from:'app', token:(function(){try{var t=localStorage.getItem('gdzk_token')||'';return (t==='guest'||t==='local')?'':t;}catch(e){return '';}})() }, function(d){
     if(d && d.ok){
       done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 到期。'));
       return;
     }
-    if(d && d.used){
+    if(d && (d.code==='BOUND_OTHER' || d.used)){
       try{ LIC.clear(); }catch(e){}
       render();
       openSheet('<h3>无法激活</h3><div class="note" style="margin-top:10px;line-height:1.8">'
-        +'这张授权码<b>已经在另一台设备上使用过</b>。<br><br>'
-        +'一张授权码只能激活一台设备。如果你换手机了，请联系卖家处理；如果是别人发给你的，这张码不能再用了。</div>');
+        +'这张授权码<b>已经绑定在另一台设备上</b>了。<br><br>'
+        +'一张授权码只能激活一台手机（网页版不受此限制）。换手机请联系卖家解除绑定；如果是别人发给你的，这张码不能用。</div>');
       return;
     }
     if(d && d.offline){

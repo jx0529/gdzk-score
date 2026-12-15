@@ -1,15 +1,15 @@
 {
  "name": "广东3+证书分数线定位",
  "package": "com.gdzk.score",
- "versionName": "5.9",
- "versionCode": 53,
+ "versionName": "6.0",
+ "versionCode": 54,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 156615,
  "updatedAt": "2026-12-16",
- "note": "授权码卡片内显示本卡使用记录：谁用过、什么设备、什么时间、几次",
- "apkUrl": "https://aka.doubaocdn.com/s/AwHkiOJEyl",
+ "note": "一张卡绑定一台手机（网页版不受限）；网页同一账号同时只能一台设备在线",
+ "apkUrl": "https://aka.doubaocdn.com/s/LIOWSUwhrf",
  "force": false,
  "forceBelow": 40
 }

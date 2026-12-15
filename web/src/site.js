@@ -231,7 +231,7 @@
       go2.disabled = true;
       go2.textContent = mode === 'reg' ? '注册中…' : '登录中…';
       post(mode === 'reg' ? '/api/reg' : '/api/auth',
-        { name: name, phone: phone, password: pwd, deviceId: devId() })
+        { name: name, phone: phone, password: pwd, deviceId: devId(), from: 'web' })
         .then(function (d) {
           go2.disabled = false;
           go2.textContent = mode === 'reg' ? '注册并登录' : '登录';
@@ -355,7 +355,7 @@
     try {
       var st = LIC.status();
       if (st && st.active && st.code) {
-        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60) }).catch(function () {});
+        post('/api/activate', { code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
         return;
       }
     } catch (e) {}

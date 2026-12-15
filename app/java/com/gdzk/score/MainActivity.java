@@ -11,6 +11,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import java.util.UUID;
 import android.os.Environment;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
@@ -149,6 +150,35 @@ public class MainActivity extends Activity {
                     @Override
                     public void run() {
                         doPrint(title);
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public String devId() {
+                try {
+                    android.content.SharedPreferences sp = getSharedPreferences("gdzk_id", MODE_PRIVATE);
+                    String id = sp.getString("id", "");
+                    if (id == null || id.length() < 8) {
+                        id = "a" + UUID.randomUUID().toString().replace("-", "").substring(0, 20);
+                        sp.edit().putString("id", id).apply();
+                    }
+                    return id;
+                } catch (Exception e) { return ""; }
+            }
+
+            @JavascriptInterface
+            public void openUrl(final String url) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(i);
+                        } catch (Exception e) {
+                            Toast.makeText(MainActivity.this, "打不开这个链接", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 });
             }

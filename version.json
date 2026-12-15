@@ -1,13 +1,13 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "3.7",
-  "versionCode": 31,
+  "versionName": "3.8",
+  "versionCode": 32,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 127817,
+  "size": 131976,
   "updatedAt": "2026-12-15",
-  "note": "方案里点院校也能进详情并标出对应组，顶部有大号「返回我的方案」",
+  "note": "志愿方案支持授权码解锁：前 5 次完整方案，之后免费看前 10 条；导出 PDF 需授权码。查分、冲稳保、院校详情、五年分数始终免费。",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }

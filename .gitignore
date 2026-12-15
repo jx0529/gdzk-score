@@ -12,3 +12,17 @@ __pycache__/
 
 # 工具临时输出
 .tmp-tool-results/
+
+# ===== 含生成密钥，绝不入库 =====
+keygen/
+卡密工具/
+miniprogram/
+pay/
+授权服务.zip
+/app/assets/license.js
+
+# 二维码等临时图
+*-qr.png
+login-qr.png
+sandbox-qr.png
+小程序上线材料.md

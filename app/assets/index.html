@@ -387,6 +387,36 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .cmt.mb{color:#c2860a}
 .cmt.no{color:#c0392b}
 .cmt.un{color:#98a2b3}
+
+/* ---------- 授权码 ---------- */
+.licon{background:#e9f7ee;color:#0f7a45;border-radius:10px;padding:11px 13px;font-size:13.5px;font-weight:700}
+.licfree{background:#eef3ff;color:#1B3F8F;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:700;margin-top:11px;text-align:center}
+.licinput{width:100%;box-sizing:border-box;margin-top:11px;padding:12px 13px;border:1px solid #d8dfee;border-radius:10px;font-size:14.5px;letter-spacing:1px;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;background:#fff;color:#1d2a44}
+.licbtn{display:block;width:100%;box-sizing:border-box;margin-top:11px;padding:13px;border:0;border-radius:11px;background:#1B3F8F;color:#fff;font-size:15px;font-weight:700}
+.licbtn:active{background:#16336f}
+.licghost{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:600}
+.liclock{margin-top:16px;padding:15px;border:1px dashed #c9d6ee;border-radius:13px;background:#f7f9ff;text-align:center}
+.liclock .lict{font-size:14px;font-weight:800;color:#1d2a44}
+.liclock .lics{font-size:12px;color:#6b7a94;line-height:1.6;margin-top:7px}
+.liclock .licbtn{margin-top:12px}
+
+/* ---------- 购买 ---------- */
+.licbuy{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border:1px solid #1B3F8F;border-radius:11px;background:#fff;color:#1B3F8F;font-size:14px;font-weight:700}
+.licbuy:active{background:#eef3ff}
+.buygrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.buycard{border:1px solid #e2e8f5;border-radius:12px;padding:13px 10px;text-align:center;background:#fbfcff}
+.buycard.on{border-color:#1B3F8F;background:#eef3ff;box-shadow:0 0 0 2px rgba(27,63,143,.12)}
+.buycard .bn{font-size:13px;color:#5a6b86;font-weight:600}
+.buycard .bp{font-size:22px;font-weight:800;color:#e8890c;margin:5px 0 2px}
+.buycard .bd{font-size:11px;color:#8d9bb8;line-height:1.4}
+.buyrow{display:flex;gap:9px;margin-top:14px}
+.buybtn{flex:1;padding:13px 0;border:0;border-radius:11px;font-size:14.5px;font-weight:700;color:#fff}
+.buybtn.wx{background:#22a94f}
+.buybtn.ali{background:#1677ff}
+.buybtn:active{opacity:.85}
+.qrs{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.qrbox{text-align:center;font-size:11.5px;color:#6b7a94}
+.qrbox img{width:132px;height:132px;object-fit:contain;border:1px solid #e2e8f5;border-radius:10px;background:#fff;display:block;margin-bottom:5px}
 </style>
 </head>
 <body>
@@ -427,7 +457,32 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 <div id="mask"></div>
 <div id="sheet"><div class="bar"></div><button class="sheetclose" id="sheetClose">✕</button><div id="sheetBody"></div></div>
 
+<script>
+/* ================= 购买配置（改这里） =================
+   linkWx / linkAli : 你的收款页或商品链接（面包多、爱发电、虎皮椒 H5 都行）
+                      留空的话，点付款按钮会提示"还没配置"
+   contact          : 付款后找不到卡密时联系你的方式
+   qrWx / qrAli     : 收款码图片文件名（放在 assets 目录，例如 'qr_wx.png'）
+                      留空则不显示收款码
+   ===================================================== */
+/* ================= 授权服务器（一机一码用） =================
+   留空  = 纯离线，卡密只在本机校验，同一张码可以到处用
+   填写  = 联网核销：一张码只能在一台设备激活，第二次直接拒绝
+           例：'http://47.100.12.34:8899'   （安卓 App 不需要备案域名）
+   ============================================================ */
+var SERVER = '';
+
+var PAY = {
+  /* 每个套餐一个付款链接；用第三方发卡平台时，把该套餐的商品链接填进来 */
+  wx:  { w1:'', m1:'', m3:'', pm:'' },
+  ali: { w1:'', m1:'', m3:'', pm:'' },
+  contact: '微信联系卖家领取授权码',
+  qrWx: '',
+  qrAli: ''
+};
+</script>
 <script src="data.js"></script>
+<script src="license.js"></script>
 <script>
 (function(){
 "use strict";
@@ -880,6 +935,18 @@ function planRowsHTML(D, mode){
 function openPlan(){
   var D=planData();
   if(!D){ openSheet('<h3>生成志愿方案</h3><div class="note" style="margin-top:10px">请先在“定位”页输入分数，方案会按你的分数排出 35 个院校专业组志愿。</div>'); return; }
+  /* ---- 授权判定：前 5 次给完整方案，之后只显示前 10 条 ---- */
+  var full=LIC.isPro();
+  var trialMsg='';
+  if(!full){
+    var left=LIC.trialLeft();
+    if(left>0){
+      LIC.trialAdd(); full=true;
+      trialMsg = (left===1) ? '这是最后一次完整方案，之后只能看前 10 条' : ('试用中，还能完整看 '+(left-1)+' 次方案');
+    }
+  }
+  if(trialMsg) toastMsg(trialMsg);
+  var Dshow=full?D:trimPlan(D,10);
   var h='<h3>'+esc(planTitle())+'</h3>';
   h+='<div class="guide">'
    +'<div class="gline"><span class="gk">条件</span><span class="gv">'+esc(planCondLine())+'</span></div>'
@@ -901,7 +968,13 @@ function openPlan(){
       +'<button class="chip ghost" data-city="__prd" data-jumpback="1">放宽到珠三角</button>'
       +'<button class="chip ghost" data-city="" data-jumpback="1">不限城市</button></div>';
   }
-  h+=planRowsHTML(D,'screen');
+  h+=planRowsHTML(Dshow,'screen');
+  if(!full){
+    h+='<div class="liclock">'
+     +'<div class="lict">免费版只显示前 <b>'+Dshow.pick.length+'</b> 条（共 <b>'+D.pick.length+'</b> 条）</div>'
+     +'<div class="lics">输入授权码后，完整方案与「导出 PDF」一起打开；查分、冲稳保、院校详情、五年分数一直免费。</div>'
+     +'<button class="licbtn" data-golic="1">去输入授权码</button></div>';
+  }
   h+='<div class="note" style="margin-top:14px"><b>怎么用这份指引</b><br>'
    +'1. 先看「范围」：符合条件有几所，心里有数再看名单。<br>'
    +'2. 冲的放最想去的，别全填同一所学校；稳的是主战场；保的必须有，防止滑档。<br>'
@@ -947,6 +1020,11 @@ function planDocHTML(D){
 function exportPlan(){
   var D=planData();
   if(!D) return;
+  if(!LIC.isPro()){
+    openSheet('<h3>导出 PDF</h3><div class="note" style="margin-top:10px;line-height:1.8">导出 A4 志愿表需要授权码。<br><br>'
+      +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
+    return;
+  }
   var el=document.getElementById('printview');
   el.innerHTML=planDocHTML(D);
   document.body.classList.add('printing');
@@ -1583,8 +1661,8 @@ function notifyUpdate(){
 function updCardHTML(){
   var cur=curVer(), latest=UPD.latest;
   var h='<div class="card" style="padding:14px"><div id="updbox"><h2 style="margin-bottom:4px">版本更新</h2>';
-  h+='<div class="uvrow"><span class="muted">当前版本</span><b>v'+esc(cur)+'（code '+curCode()+'）</b></div>';
-  if(latest) h+='<div class="uvrow"><span class="muted">服务器最新</span><b>v'+esc(latest.versionName||'')+(parseInt(latest.versionCode,10)>0?'（code '+esc(''+latest.versionCode)+'）':'')+(curCode()>(parseInt(latest.versionCode,10)||0)?'<span class="muted" style="font-weight:400;font-size:11px">　源上是旧数据</span>':'')+'</b></div>';
+  h+='<div class="uvrow"><span class="muted">当前版本</span><b>v'+esc(cur)+'</b></div>';
+  if(latest) h+='<div class="uvrow"><span class="muted">最新版本</span><b>v'+esc(latest.versionName||'')+(curCode()>(parseInt(latest.versionCode,10)||0)?'<span class="muted" style="font-weight:400;font-size:11px">　已比线上新</span>':'')+'</b></div>';
   if(!hasNative()){
     h+='<div class="uvstat">网页预览模式：检测更新需要装 App。装好后点右上角 ⟳ 或这里就能查。</div>';
   }else if(UPD.busy){
@@ -1614,8 +1692,178 @@ function updRender(){
   var bd=document.getElementById('upbadge'); if(bd){ bd.classList.toggle('on',!!newerEx()); bd.hidden=false; }
   var ub=document.getElementById('upbtn'); if(ub) ub.classList.toggle('spinning',!!UPD.busy);
 }
+
+/* ================= 授权码（本地校验，离线可用） ================= */
+function trimPlan(D,n){
+  var o={},k;
+  for(k in D){ if(Object.prototype.hasOwnProperty.call(D,k)) o[k]=D[k]; }
+  o.pick=D.pick.slice(0,n);
+  return o;
+}
+function licCardHTML(){
+  var stt=null;
+  try{ stt=LIC.status(); }catch(e){}
+  var act=!!(stt&&stt.active);
+  var h='<div class="card" id="liccard"><h2>授权码</h2>';
+  if(act){
+    h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+'，完整功能已开放'))
+      +'</div>'
+      +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
+      +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
+  }else{
+    h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
+      +'<div class="licfree">还可完整使用 '+LIC.trialLeft()+' 次方案</div>'
+      +'<input id="licIn" class="licinput" placeholder="粘贴授权码" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">'
+      +'<button class="licbtn" data-licok="1">激活</button>'
+      +'<button class="licbuy" data-buy="1">获取授权码 · ¥4 起</button>'
+      +'<div class="note" style="margin-top:10px">授权码与版本无关：以后升级软件，同一个码照样有效。</div>';
+  }
+  return h+'</div>';
+}
+
+
+/* ================= 设备号 / 联网核销 ================= */
+function devId(){
+  try{ if(window.Android && Android.devId){ var d=Android.devId(); if(d && d.length>=8) return d; } }catch(e){}
+  var id='';
+  try{ id=localStorage.getItem('gdzk_dev')||''; }catch(e){}
+  if(!id || id.length<8){
+    id='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    try{ localStorage.setItem('gdzk_dev',id); }catch(e){}
+  }
+  return id;
+}
+function apiPost(path,data,cb){
+  if(!SERVER){ cb({offline:true}); return; }
+  var ts=String(Date.now());
+  data.ts=ts;
+  try{ data.sign=LIC.sign(devId()+'|'+ts); }catch(e){}
+  var done=false, xhr=null;
+  var finish=function(d){ if(done) return; done=true; cb(d); };
+  try{
+    xhr=new XMLHttpRequest();
+    xhr.open('POST', SERVER.replace(/\/+$/,'')+path, true);
+    xhr.setRequestHeader('Content-Type','application/json');
+    xhr.timeout=9000;
+    xhr.onreadystatechange=function(){
+      if(xhr.readyState!==4) return;
+      if(xhr.status>=200 && xhr.status<300){
+        var d={}; try{ d=JSON.parse(xhr.responseText); }catch(e){ finish({offline:true}); return; }
+        finish(d);
+      }else{ finish({offline:true}); }
+    };
+    xhr.ontimeout=function(){ finish({offline:true}); };
+    xhr.onerror=function(){ finish({offline:true}); };
+    xhr.send(JSON.stringify(data));
+  }catch(e){ finish({offline:true}); }
+}
+
+/* ================= 购买授权码 ================= */
+var PLANS = [
+  { id:'w1',  name:'1 周',   price:4,  days:7,   desc:'临时查一轮' },
+  { id:'m1',  name:'1 个月', price:8,  days:30,  desc:'够用一整个填报季' },
+  { id:'m3',  name:'3 个月', price:15, days:90,  desc:'最划算的限时' },
+  { id:'pm',  name:'永久',   price:20, days:0,   desc:'一次买断，永久有效' }
+];
+var BUY = { plan: 'pm' };
+function setPlan(id){
+  BUY.plan = id;
+  try{ localStorage.setItem('gdzk_buy_plan', id); }catch(e){}
+  openBuy();
+}
+function openBuy(){
+  var act=false;
+  try{ var r=LIC.status(); act=!!(r&&r.active); }catch(e){}
+  var h='<h3>获取授权码</h3>';
+  h+='<div class="note" style="margin-top:8px">选一个套餐，付款后拿到授权码，回到「说明 → 授权码」粘贴激活即可。</div>';
+  h+='<div class="buygrid">';
+  PLANS.forEach(function(p){
+    h+='<div class="buycard'+(p.id===BUY.plan?' on':'')+'" data-pickplan="'+p.id+'"><div class="bn">'+p.name+'</div>'
+     +'<div class="bp">¥'+p.price+'</div>'
+     +'<div class="bd">'+p.desc+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="note" style="margin-top:14px;font-size:12.5px;line-height:1.7">'
+   +'· 换手机请联系卖家换绑；同一台手机重装后重新输入即可。<br>'
+   +'· <b>一机一码</b>：一张授权码只能激活一台设备，激活后别人再输会提示已使用。<br>'
+   +'· 前 5 次方案本来就是免费的，觉得好用再买。</div>';
+  h+='<div class="buyrow">';
+  var cur=null; PLANS.forEach(function(q){ if(q.id===BUY.plan) cur=q; });
+  h+='<button class="buybtn wx" data-pay="wx">微信付款 ¥'+(cur?cur.price:'')+'</button>';
+  h+='<button class="buybtn ali" data-pay="ali">支付宝付款 ¥'+(cur?cur.price:'')+'</button>';
+  h+='</div>';
+  if(PAY.qrWx||PAY.qrAli){
+    h+='<div class="qrs">';
+    if(PAY.qrWx) h+='<div class="qrbox"><img src="'+PAY.qrWx+'"><div>微信收款码</div></div>';
+    if(PAY.qrAli) h+='<div class="qrbox"><img src="'+PAY.qrAli+'"><div>支付宝收款码</div></div>';
+    h+='</div>';
+  }
+  h+='<div class="note" style="margin-top:12px;font-size:12.5px">付款后请把<b>付款截图</b>发给我：'+esc(PAY.contact)+'</div>';
+  openSheet(h);
+}
+function doPay(ch){
+  var map = ch==='wx' ? (PAY.wx||{}) : (PAY.ali||{});
+  var url = map[BUY.plan] || '';
+  if(!url){
+    toastMsg('这个套餐的收款链接还没配置，请先联系卖家');
+    return;
+  }
+  try{
+    if(window.Android && Android.openUrl){ Android.openUrl(url); return; }
+  }catch(e){}
+  window.open(url,'_blank');
+}
+
+function licActivate(){
+  var el=document.getElementById('licIn');
+  var v=el?el.value:'';
+  if(!v){ toastMsg('请先输入授权码'); return; }
+  var r=null;
+  try{ r=LIC.activate(v); }catch(e){ r={ok:false,reason:'校验出错'}; }
+  if(!r || !r.ok){
+    openSheet('<h3>激活失败</h3><div class="note" style="margin-top:10px">'+esc((r&&r.reason)||'授权码无效')+'</div>');
+    return;
+  }
+  function done(msgExtra){
+    render();
+    openSheet('<h3>激活成功</h3><div class="note" style="margin-top:10px;line-height:1.8">'
+      +(r.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+r.exp+'</b>。'))
+      +(msgExtra?('<br>'+msgExtra):'')
+      +'<br><br>现在可以看完整方案、导出 PDF 了。</div>');
+  }
+  if(!SERVER){ done(''); return; }
+  openSheet('<h3>正在核对</h3><div class="note" style="margin-top:10px">正在确认这张授权码是否已被其他设备使用…</div>');
+  apiPost('/api/activate',{ deviceId:devId(), code:v }, function(d){
+    if(d && d.ok){
+      done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 到期。'));
+      return;
+    }
+    if(d && d.used){
+      try{ LIC.clear(); }catch(e){}
+      render();
+      openSheet('<h3>无法激活</h3><div class="note" style="margin-top:10px;line-height:1.8">'
+        +'这张授权码<b>已经在另一台设备上使用过</b>。<br><br>'
+        +'一张授权码只能激活一台设备。如果你换手机了，请联系卖家处理；如果是别人发给你的，这张码不能再用了。</div>');
+      return;
+    }
+    if(d && d.offline){
+      done('当前没有联网，只在本机生效，没有和服务器核对。');
+      return;
+    }
+    try{ LIC.clear(); }catch(e){}
+    render();
+    openSheet('<h3>激活失败</h3><div class="note" style="margin-top:10px">'+esc((d&&d.msg)||'授权码无效')+'</div>');
+  });
+}
+function licClear(){
+  openSheet('<h3>清除授权码</h3><div class="note" style="margin-top:10px">清除后完整功能会关闭，确定吗？</div>'
+    +'<div style="display:flex;gap:8px;margin-top:14px">'
+    +'<button class="chip" data-licdo="1" style="background:#c0392b;color:#fff;border-color:#c0392b">确定清除</button>'
+    +'<button class="chip ghost" data-licno="1">再想想</button></div>');
+}
+
 function viewAbout(){
-  return updCardHTML()
+  return updCardHTML()+licCardHTML()
   +'<div class="card"><h2>数据来源</h2><div class="note">'
   +'<b>专科投档分</b>：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》官方公告表，2022–2026 共 5 年，合计 1819 条院校专业组记录。<br><br>'
   +'<b>本科录取分</b>：2026 年各院校录取最低分汇总 + 2022–2025 年本科院校录取分数线汇总（满分 450 的合成总分）。<br><br>'
@@ -1899,6 +2147,22 @@ app.addEventListener('click',function(e){
   if(nb){ st.nature=nb.dataset.n; render(); return; }
   var fb=t.closest('[data-fav]');
   if(fb){ st.deploy=!st.deploy; render(); return; }
+  var pick=t.closest('[data-pickplan]');
+  if(pick){ setPlan(pick.dataset.pickplan); return; }
+  var buyb=t.closest('[data-buy]');
+  if(buyb){ openBuy(); return; }
+  var payb=t.closest('[data-pay]');
+  if(payb){ doPay(payb.dataset.pay); return; }
+  var licok=t.closest('[data-licok]');
+  if(licok){ licActivate(); return; }
+  var licclr=t.closest('[data-licclr]');
+  if(licclr){ licClear(); return; }
+  var licdo=t.closest('[data-licdo]');
+  if(licdo){ try{ LIC.clear(); }catch(e){} closeSheet(); render(); return; }
+  var licno=t.closest('[data-licno]');
+  if(licno){ closeSheet(); return; }
+  var golic=t.closest('[data-golic]');
+  if(golic){ closeSheet(); st.view='about'; render(); setTimeout(function(){ var e=document.getElementById('liccard'); if(e) e.scrollIntoView({block:'center'}); },80); return; }
   var pb=t.closest('[data-plan]');
   if(pb){ openPlan(); return; }
   var starb=t.closest('[data-favcode]');
@@ -2018,6 +2282,23 @@ app.addEventListener('click',function(e){
 });
 sheet.addEventListener('click',function(e){
   var t=e.target;
+  /* 授权相关：弹层里的按钮（清除确认 / 再想想 / 去输入授权码 / 激活） */
+  var sdo=t.closest('[data-licdo]');
+  if(sdo){ try{ LIC.clear(); }catch(err){} closeSheet(); st.view='about'; render(); return; }
+  var sno=t.closest('[data-licno]');
+  if(sno){ closeSheet(); return; }
+  var sgolic=t.closest('[data-golic]');
+  if(sgolic){ closeSheet(); st.view='about'; render(); setTimeout(function(){ var e3=document.getElementById('liccard'); if(e3) e3.scrollIntoView({block:'center'}); },80); return; }
+  var spick=t.closest('[data-pickplan]');
+  if(spick){ setPlan(spick.dataset.pickplan); return; }
+  var sbuy=t.closest('[data-buy]');
+  if(sbuy){ openBuy(); return; }
+  var spay=t.closest('[data-pay]');
+  if(spay){ doPay(spay.dataset.pay); return; }
+  var sok=t.closest('[data-licok]');
+  if(sok){ licActivate(); return; }
+  var scolr=t.closest('[data-licclr]');
+  if(scolr){ licClear(); return; }
   var pbk3=t.closest('[data-planback]');
   if(pbk3){ openPlan(); return; }
   var cdo=t.closest('[data-certdone]');

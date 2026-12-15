@@ -226,6 +226,7 @@
           var m2 = document.getElementById('gzMask');
           if (m2) m2.remove();
           paintUser();
+          syncLic(d.token);
         })
         .catch(function () {
           go2.disabled = false;
@@ -334,6 +335,35 @@
     }
   }
 
+  /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
+  function syncLic(tk) {
+    /* 本机已有授权：先把它绑到你账号上，换设备才能带过去 */
+    try {
+      var st = LIC.status();
+      if (st && st.active && st.code) {
+        fetch(API_BASE + '/api/activate', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60) })
+        }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    fetch(API_BASE + '/api/mylic?token=' + encodeURIComponent(tk))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || !d.list || !d.list.length) return;
+        for (var i = 0; i < d.list.length; i++) {
+          var res = null;
+          try { res = LIC.activate(d.list[i].code); } catch (e) { res = null; }
+          if (res && res.ok) {
+            try { if (W.refresh) W.refresh(); } catch (e) {}
+            return;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
   function boot() {
     injectCss();
     /* 网页版没有安装包：去掉右上角「检测更新」转圈按钮 */
@@ -355,6 +385,7 @@
           u.name = d.user.name; u.phone = d.user.phone;
           try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
           paintUser();
+          syncLic(tk);
         })
         .catch(function () {});
     }

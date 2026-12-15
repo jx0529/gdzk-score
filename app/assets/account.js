@@ -226,6 +226,7 @@
         close();
         paint();
         toast('已登录' + ((d.user && d.user.name) ? '：' + d.user.name : ''));
+        syncLic(d.token);
       })
       .catch(function () {
         go.disabled = false;
@@ -273,6 +274,34 @@
     setTimeout(function () { t.remove(); }, 1800);
   }
 
+  /* 登录后把云端绑定的卡密带过来（本机没激活时才做） */
+  function syncLic(tk) {
+    if (!window.LIC || !window.LIC.status) return;
+    /* 本机已有授权：先绑到账号上 */
+    try {
+      var st = window.LIC.status();
+      if (st && st.active && st.code) {
+        post('/api/activate', { code: st.code, token: tk, deviceId: devId() }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    get('/api/mylic?token=' + encodeURIComponent(tk)).then(function (d) {
+      if (!d || !d.ok || !d.list || !d.list.length) return;
+      for (var i = 0; i < d.list.length; i++) {
+        var r = null;
+        try { r = window.LIC.activate(d.list[i].code); } catch (e) { r = null; }
+        if (r && r.ok) {
+          toast('已恢复你的授权');
+          try {
+            if (window.__repaint) window.__repaint();
+            else if (window.render) window.render();
+          } catch (e) {}
+          return;
+        }
+      }
+    }).catch(function () {});
+  }
+
   /* ---------------- 启动 ---------------- */
   function boot() {
     injectCss();
@@ -286,6 +315,7 @@
       if (d && d.ok && d.user) {
         saveLogin(tk, d.user);
         paint();
+        syncLic(tk);
       } else if (d && d.ok === false) {
         clearLogin(); saveLogin('guest', { name: '游客', phone: '' }); paint();
       }

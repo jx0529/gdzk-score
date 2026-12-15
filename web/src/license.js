@@ -116,7 +116,7 @@
       if (!rmReady) { loadRemote(); return { ok: false, reason: '正在下载卡密清单，暂停 2 秒再点一次' }; }
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
     }
-    _set(PRO_KEY, JSON.stringify({ h: h, at: Date.now(), src: 'code' }));
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'code' }));
     reportUse(n);
     return { ok: true, forever: true };
   }
@@ -126,7 +126,7 @@
   function trialGet() { return tg(); }
   function trialAdd() { var n = tg() + 1; _set(TRIAL_KEY, String(n)); return n; }
   function trialLeft() { return Math.max(0, TRIAL_MAX - tg()); }
-  function status() { var r = proRec(); return r ? { active: true, forever: true, code: '' } : { active: false, reason: '未激活' }; }
+  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || '') } : { active: false, reason: '未激活' }; }
 
   window.LIC = {
     TRIAL_MAX: TRIAL_MAX,

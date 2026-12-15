@@ -703,6 +703,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
           var m2 = document.getElementById('gzMask');
           if (m2) m2.remove();
           paintUser();
+          syncLic(d.token);
         })
         .catch(function () {
           go2.disabled = false;
@@ -811,6 +812,35 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
     }
   }
 
+  /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
+  function syncLic(tk) {
+    /* 本机已有授权：先把它绑到你账号上，换设备才能带过去 */
+    try {
+      var st = LIC.status();
+      if (st && st.active && st.code) {
+        fetch(API_BASE + '/api/activate', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: LIC.norm(st.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60) })
+        }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    fetch(API_BASE + '/api/mylic?token=' + encodeURIComponent(tk))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || !d.list || !d.list.length) return;
+        for (var i = 0; i < d.list.length; i++) {
+          var res = null;
+          try { res = LIC.activate(d.list[i].code); } catch (e) { res = null; }
+          if (res && res.ok) {
+            try { if (W.refresh) W.refresh(); } catch (e) {}
+            return;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
   function boot() {
     injectCss();
     /* 网页版没有安装包：去掉右上角「检测更新」转圈按钮 */
@@ -832,6 +862,7 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
           u.name = d.user.name; u.phone = d.user.phone;
           try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
           paintUser();
+          syncLic(tk);
         })
         .catch(function () {});
     }
@@ -1046,7 +1077,7 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
       if (!rmReady) { loadRemote(); return { ok: false, reason: '正在下载卡密清单，暂停 2 秒再点一次' }; }
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
     }
-    _set(PRO_KEY, JSON.stringify({ h: h, at: Date.now(), src: 'code' }));
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'code' }));
     reportUse(n);
     return { ok: true, forever: true };
   }
@@ -1056,7 +1087,7 @@ var DATA={"prov":{"2022":{"bk":260,"zk":100},"2023":{"bk":260,"zk":100},"2024":{
   function trialGet() { return tg(); }
   function trialAdd() { var n = tg() + 1; _set(TRIAL_KEY, String(n)); return n; }
   function trialLeft() { return Math.max(0, TRIAL_MAX - tg()); }
-  function status() { var r = proRec(); return r ? { active: true, forever: true, code: '' } : { active: false, reason: '未激活' }; }
+  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || '') } : { active: false, reason: '未激活' }; }
 
   window.LIC = {
     TRIAL_MAX: TRIAL_MAX,

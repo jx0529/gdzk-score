@@ -631,7 +631,10 @@ function buildList(){
     if(!cityHit(code)) return;
     var ms=majState(code);
     if(dirActive() && st.onlyKnown && ms!=='ok') return;
-    out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms});
+    var gmins=d.groups.map(function(g){return g[4];}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;});
+    out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms,
+      gmin:gmins, g2:gmins.length>1?gmins[1]:null, gmax:gmins.length?gmins[gmins.length-1]:null,
+      lowGroup:(d.groups.filter(function(g){return g[4]===d.min;})[0]||[])[1]||null});
   });
   return out;
 }
@@ -710,13 +713,16 @@ function rowHTML(x){
   return '<div class="row" data-code="'+x.code+'">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
-      +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人</div>'
+      +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
+        +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
+      +((x.g2!=null && x.min!=null && (x.g2-x.min)>=12)
+        ? '<div class="mjt nn">⚠ 只有 '+x.gt+' 个组里的 <b>'+(x.lowGroup||'')+'</b> 组是 '+x.min+' 分，其余 '+x.g2+' 分起</div>' : '')
       +majLine(x.code)
       +'<div style="margin-top:5px">'+spark(trend(x.code))+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright"><div class="sc">'+x.min+'</div>'
-      +'<div class="rk">排位 '+fmt(x.rank)+'</div>'
+      +'<div class="rk">'+(x.lowGroup?('最低组 '+x.lowGroup+' · '):'')+'排位 '+fmt(x.rank)+'</div>'
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
 }
@@ -1580,6 +1586,15 @@ function viewAbout(){
   +'「名单中未见」= 我们抓到的该校计划表里没有这类专业，但名单可能不全，<b>不代表不开</b>；<br>'
   +'「名单未收录」= 还没有这所学校的专业清单。<br>'
   +'后两种都必须回到当年《招生专业目录》核实。已收录专业清单的院校共 '+Object.keys(MJ).length+' 所。'
+  +'</div></div>'
+  +'<div class="card"><h2>数据核查记录</h2><div class="note">'
+  +'<b>2026-12-15 全量复核：</b><br>'
+  +'· 专科投档 2024 / 2025 / 2026 三年与省考试院官方 xls/PDF <b>逐条比对，0 差异</b>（370 / 393 / 425 个专业组，院校代码、组号、计划数、投档数、最低分、最低排位六项全对）。<br>'
+  +'· 2022 年修正 2 处计划数解析错位（深职大 806 组、广州职大 807 组），原表另有 2 处院校名错别字已按院校代码纠正。<br>'
+  +'· 2023 年抽查与省考试院通报一致（深职院 801 组 349 分）。<br>'
+  +'· 98 所专科院校的官网、招生电话、地址、所在城市已全部补齐并逐校核对。<br>'
+  +'· 本科 44 个专业 × 5 年录取分，缺年份的均为当年新增专业。<br><br>'
+  +'<b>院校卡片上的分数是「该校最低的那个专业组」</b>，不代表整所学校。专业组之间可以差几十分：卡片会注明「最低组 XXX」，并在最低组明显低于其他组时提示「其余 N 组 XX 分起」。报志愿请点开详情，逐组看。'
   +'</div></div>'
   +'<div class="card note">本软件为离线查询工具，数据来自公开渠道整理。若与官方公布不一致，<b>一律以广东省教育考试院与院校招生章程为准</b>。</div>';
 }

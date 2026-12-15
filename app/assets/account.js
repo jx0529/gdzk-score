@@ -18,9 +18,17 @@
   function clearLogin() {
     try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {}
   }
+  function bridge() {
+    try { if (window.Android && window.Android.post) return window.Android; } catch (e) {}
+    try { if (window.Native && window.Native.post) return window.Native; } catch (e) {}
+    return null;
+  }
+
   function devId() {
     try {
-      if (window.Native && window.Native.devId) return String(window.Native.devId() || 'app');
+      var _b = bridge();
+      if (!_b) { try { _b = window.Android || window.Native; } catch (e) { _b = null; } }
+      if (_b && _b.devId) return String(_b.devId() || 'app');
     } catch (e) {}
     var s = '';
     try { s = localStorage.getItem('gdzk_dev') || ''; } catch (e) {}
@@ -47,7 +55,7 @@
         try { resolve(JSON.parse(text)); } catch (e) { reject(new Error('bad json')); }
       };
       try {
-        window.Native.post(API + path, JSON.stringify(body || {}), id);
+        bridge().post(API + path, JSON.stringify(body || {}), id);
       } catch (e) {
         clearTimeout(t);
         delete window.__acctCb[id];
@@ -63,15 +71,17 @@
     }).then(function (r) { return r.json(); });
   }
   function post(path, body) {
-    if (window.Native && window.Native.post) return nativePost(path, body);
+    if (bridge()) return nativePost(path, body);
     return webPost(path, body);
   }
 
   function get(path) {
-    if (window.Native && window.Native.httpGet) {
+    var br = null;
+    try { br = window.Android || window.Native; } catch (e) { br = null; }
+    if (br && br.httpGet) {
       try {
-        var s = window.Native.httpGet(API + path);
-        return Promise.resolve(JSON.parse(s));
+        var s = br.httpGet(API + path);
+        if (s && s.length) return Promise.resolve(JSON.parse(s));
       } catch (e) { /* 落到 fetch */ }
     }
     return fetch(API + path).then(function (r) { return r.json(); });
@@ -264,7 +274,8 @@
   }
   function toast(msg) {
     try {
-      if (window.Native && window.Native.toast) { window.Native.toast(msg); return; }
+      var _b2 = window.Android || window.Native;
+      if (_b2 && _b2.toast) { _b2.toast(msg); return; }
     } catch (e) {}
     var t = document.createElement('div');
     t.textContent = msg;
@@ -327,6 +338,8 @@
   } else {
     setTimeout(boot, 120);
   }
+
+  try { window.__acctPost = post; } catch (e) {}
 
   window.ACC = {
     api: API, getToken: getToken, getUser: getUser,

@@ -1,15 +1,15 @@
 {
  "name": "广东3+证书分数线定位",
  "package": "com.gdzk.score",
- "versionName": "5.6",
- "versionCode": 50,
+ "versionName": "5.7",
+ "versionCode": 51,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 152519,
  "updatedAt": "2026-12-15",
- "note": "登录后自动把账号绑定的卡密同步过来；本机已有授权会反向绑定到账号",
- "apkUrl": "https://aka.doubaocdn.com/s/XtUYcDA3i9",
+ "note": "修复 App 内登录一直提示连不上服务器：改为走原生网络通道",
+ "apkUrl": "https://aka.doubaocdn.com/s/n6t5MZS3dE",
  "force": false,
  "forceBelow": 40
 }

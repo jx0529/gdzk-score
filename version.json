@@ -1,13 +1,13 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "3.6",
-  "versionCode": 30,
+  "versionName": "3.7",
+  "versionCode": 31,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 127817,
   "updatedAt": "2026-12-15",
-  "note": "标黄的组固定住：点组行、点收藏都不会丢掉高亮",
+  "note": "方案里点院校也能进详情并标出对应组，顶部有大号「返回我的方案」",
   "apkUrl": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"
 }

@@ -256,6 +256,8 @@ header{position:relative}
 .grow.hlg .g{color:#a06900}
 .grow.hlg .s{color:#a06900}
 .gm.hlgm{background:#fffdf5;margin:0 -6px;padding:2px 10px 9px;border-bottom:1px solid #ffe9a8;border-radius:0 0 9px 9px}
+.planback{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;padding:13px 14px;border:none;border-radius:11px;background:#1B3F8F;color:#fff;font-size:15px;font-weight:600;letter-spacing:.5px;box-shadow:0 3px 10px rgba(27,63,143,.25)}
+.planback:active{background:#16336f;transform:translateY(1px)}
 .hlnote{margin:12px 0 2px;padding:9px 11px;background:#fff8e4;border:1px solid #ffe1a1;border-radius:9px;font-size:12px;line-height:1.6;color:#7a5300}
 .hlnote b{color:#a06900}
 .hlbadge{display:inline-block;font-size:10px;color:#8a5b00;background:#ffe9a8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
@@ -865,7 +867,7 @@ function planRowsHTML(D, mode){
       lastTier=tier;
     }
     n++;
-    out+='<div class="planline"><span class="idx">'+n+'</span>'
+    out+='<div class="planline" data-code="'+x.code+'" data-hl="'+x.g+'" data-from="plan"><span class="idx">'+n+'</span>'
       +'<span class="nm">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'" style="margin-left:5px">'+x.t+'</span>'
       +'<div class="muted" style="font-size:11px;font-weight:400">'+esc(x.city||'')+' · '+x.g+' 组 · 计划 '+x.plan+' 人</div>'
       +majLine(x.code)+'</span>'
@@ -1703,7 +1705,7 @@ function gmLine(code,grp){
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
   return pre + '含 ' + t + (src==='1' ? '<span style="color:#6b9c6b">（学校官网计划表）</span>' : '<span style="color:#a0a8b8">（征集志愿公布，非全组）</span>');
 }
-function openSchool(code, hl){
+function openSchool(code, hl, from){
   var sc=S[code], d=IX[st.year][code];
   hl=(hl==null||hl==='')?null:String(hl);
   if(!d) return;
@@ -1711,7 +1713,8 @@ function openSchool(code, hl){
   var faved=st.fav.indexOf(code)>=0;
   var m=MT[code]||{};
   var avg5=avgOf(tr), avgG=avgOf(d.groups.map(function(g){return g[4];}));
-  var h='<h3>'+esc(sc.n)+' <span class="tag '+(sc.t==='公办'?'g':'m')+'">'+esc(sc.t)+'</span>'
+  var h=(from==='plan')?'<button class="planback" data-planback="1">← 返回我的方案</button>':'';
+  h+='<h3>'+esc(sc.n)+' <span class="tag '+(sc.t==='公办'?'g':'m')+'">'+esc(sc.t)+'</span>'
    +(m.k?' <span class="tag" style="background:#eef3ff;color:#3157c8">'+esc(m.k)+'</span>':'')+'</h3>'
    +'<div class="muted">院校代码 '+code+' · '+st.year+' 年专科</div>'
    +'<div class="kv"><div class="box"><div class="k">最低投档分</div><div class="v" style="color:#2f5cf6">'+d.min+'</div></div>'
@@ -1754,7 +1757,7 @@ function openSchool(code, hl){
     +tr.map(function(v){return '<td><b>'+(v==null?'—':v)+'</b></td>';}).join('')+'</tr></table>';
   h+='<div class="btnline"><button class="'+(faved?'':'pri')+'" data-favcode="'+code+'">'+(faved?'★ 已收藏':'☆ 收藏这所学校')+'</button></div>';
   h+='<div class="note" style="margin-top:14px">最低分是该年该校<b>最低的一个专业组</b>，组内不同专业实际录取分可能更高；招生专业名单取自该校官方招生计划表，具体分到哪个组以当年《招生专业目录》为准。</div>';
-  sheet.dataset.code=code; sheet.dataset.hl=(hl||'');
+  sheet.dataset.code=code; sheet.dataset.hl=(hl||''); sheet.dataset.from=(from||'');
   openSheet(h);
 }
 function openMajor(major){
@@ -2002,11 +2005,21 @@ app.addEventListener('click',function(e){
   var row=t.closest('.row');
   if(row){
     if(row.dataset.bk) openBK(row.dataset.bk);
-    else if(row.dataset.code) openSchool(row.dataset.code, row.dataset.hl||null);
+    else if(row.dataset.code) openSchool(row.dataset.code, row.dataset.hl||null, row.dataset.from||null);
+    return;
   }
+  var pl=t.closest('.planline');
+  if(pl){
+    openSchool(pl.dataset.code, pl.dataset.hl||null, 'plan');
+    return;
+  }
+  var pbk=t.closest('[data-planback]');
+  if(pbk){ openPlan(); return; }
 });
 sheet.addEventListener('click',function(e){
   var t=e.target;
+  var pbk3=t.closest('[data-planback]');
+  if(pbk3){ openPlan(); return; }
   var cdo=t.closest('[data-certdone]');
   if(cdo){ closeSheet(); rerenderAnchored(); return; }
   var csu=t.closest('[data-ecsub]');
@@ -2077,7 +2090,7 @@ sheet.addEventListener('click',function(e){
   var gl=t.closest('[data-code]');
   if(gl){
     if(gl===sheet) return;                       /* 点详情页内的组行/空白：保持当前页与高亮，不重开 */
-    openSchool(gl.dataset.code, gl.dataset.hl||null);
+    openSchool(gl.dataset.code, gl.dataset.hl||null, gl.dataset.from||null);
     return;
   }
 });

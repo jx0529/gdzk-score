@@ -7,7 +7,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.util.Base64;
+import org.json.JSONObject;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -36,6 +43,9 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 public class MainActivity extends Activity {
+    private String pickCb = null;
+    private static final int REQ_PICK = 9013;
+
 
     private WebView web;
     private long dlId = -1L;
@@ -173,6 +183,24 @@ public class MainActivity extends Activity {
                     }
                     return id;
                 } catch (Exception e) { return ""; }
+            }
+
+            @JavascriptInterface
+            public void pickImage(final String cbId) {
+                pickCb = cbId;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            Intent it = new Intent(Intent.ACTION_GET_CONTENT);
+                            it.setType("image/*");
+                            it.addCategory(Intent.CATEGORY_OPENABLE);
+                            startActivityForResult(Intent.createChooser(it, "\u9009\u62e9\u5934\u50cf"), REQ_PICK);
+                        } catch (Exception e) {
+                            replyPick("");
+                        }
+                    }
+                });
             }
 
             @JavascriptInterface
@@ -653,5 +681,48 @@ public class MainActivity extends Activity {
             web = null;
         }
         super.onDestroy();
+    }
+
+    /* ---------- 选头像：相册取图 → 裁成 192 方图 → base64 回传前端 ---------- */
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != REQ_PICK) return;
+        if (res != RESULT_OK || data == null || data.getData() == null) { replyPick(""); return; }
+        try {
+            InputStream in = getContentResolver().openInputStream(data.getData());
+            Bitmap src = BitmapFactory.decodeStream(in);
+            if (in != null) in.close();
+            if (src == null) { replyPick(""); return; }
+            int S = 192;
+            int m = Math.min(src.getWidth(), src.getHeight());
+            int sx = (src.getWidth() - m) / 2, sy = (src.getHeight() - m) / 2;
+            Bitmap out = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888);
+            Canvas cv = new Canvas(out);
+            cv.drawBitmap(src, new Rect(sx, sy, sx + m, sy + m), new Rect(0, 0, S, S), new Paint(Paint.FILTER_BITMAP_FLAG));
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            out.compress(Bitmap.CompressFormat.JPEG, 82, bo);
+            String b64 = Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+            replyPick("data:image/jpeg;base64," + b64);
+        } catch (Exception e) {
+            replyPick("");
+        }
+    }
+
+    private void replyPick(final String data) {
+        final String cb = pickCb;
+        pickCb = null;
+        if (cb == null) return;
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    String q = JSONObject.quote(data == null ? "" : data);
+                    String js = "if(window.__pickCb&&window.__pickCb['" + cb + "']){window.__pickCb['" + cb + "'](" + q + ");delete window.__pickCb['" + cb + "'];}"
+                              + "else if(window.__pickCb&&window.__pickCb.inbox){window.__pickCb.inbox(" + q + ");}";
+                    web.evaluateJavascript(js, null);
+                } catch (Exception e) { }
+            }
+        });
     }
 }

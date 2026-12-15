@@ -102,11 +102,19 @@
 
   /* ---------------- 样式 ---------------- */
   var CSS = ''
-    + '#acPill{position:absolute;right:58px;top:14px;height:34px;padding:0 12px;border-radius:17px;'
-    + 'border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14);color:#fff;'
-    + 'font:inherit;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px;'
-    + 'cursor:pointer;white-space:nowrap;z-index:5;max-width:96px;overflow:hidden;text-overflow:ellipsis}'
-    + '#acPill:active{background:rgba(255,255,255,.26)}'
+    + '#acPill{position:absolute;right:56px;top:12px;width:34px;height:34px;padding:0;border-radius:50%;'
+    + 'border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;'
+    + 'font:inherit;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;'
+    + 'cursor:pointer;z-index:5;overflow:hidden;padding:0}'
+    + '#acPill.wide{width:auto;padding:0 13px;border-radius:17px;font-size:12.5px}'
+    + '#acPill img{width:100%;height:100%;object-fit:cover;display:block}'
+    + '#acPill:active{background:rgba(255,255,255,.3)}'
+    + '.acav{width:64px;height:64px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#3f6fff,#6a8dff);'
+    + 'color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;flex:0 0 auto}'
+    + '.acav img{width:100%;height:100%;object-fit:cover;display:block}'
+    + '.acrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}'
+    + '.aclink{background:none;border:0;color:#3f6fff;font:inherit;font-size:12.5px;font-weight:700;padding:4px 0;cursor:pointer}'
+    + '.acgreet{font-size:12.5px;color:rgba(255,255,255,.9);font-weight:700;margin:2px 0 0;letter-spacing:.2px}'
     + '#acMask{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;'
     + 'padding:20px;background:linear-gradient(160deg,#1b3f8f 0%,#2f5cf6 55%,#4a7cff 100%);overflow:auto}'
     + '#acMask .accard{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:22px 20px 18px;'
@@ -155,17 +163,43 @@
     });
     return el;
   }
+  function initial(nm) {
+    nm = String(nm || '').trim();
+    if (!nm) return '我';
+    return nm.length > 1 ? nm.slice(-1) : nm;
+  }
   function paint() {
     var el = pill();
-    var u = getUser();
-    var tk = getToken();
-    if (u && tk && tk !== 'guest' && tk !== 'local') {
-      el.textContent = (u.name || '已登录');
-      el.style.maxWidth = '110px';
+    var u = getUser() || {};
+    if (isReal()) {
+      el.className = '';
+      el.title = u.name || '';
+      el.innerHTML = u.avatar ? ('<img src="' + u.avatar + '">') : esc(initial(u.name));
+      el.style.fontSize = '13px';
     } else {
-      el.textContent = '登录';
-      el.style.maxWidth = '96px';
+      el.className = 'wide';
+      el.innerHTML = '登录';
     }
+    paintGreet();
+  }
+  /* 头部问候：某某某同学，你好 */
+  function paintGreet() {
+    var el = document.getElementById('acGreet');
+    if (!el) {
+      var h = document.querySelector('header h1');
+      if (!h) return;
+      el = document.createElement('p');
+      el.id = 'acGreet';
+      el.className = 'acgreet';
+      h.parentNode.insertBefore(el, h.nextSibling);
+    }
+    var u = getUser() || {};
+    if (!isReal()) { el.style.display = 'none'; return; }
+    var nm = String(u.name || '').trim();
+    if (!nm) { el.style.display = 'none'; return; }
+    if (!/同学$/.test(nm)) nm += '同学';
+    el.textContent = nm + '，你好';
+    el.style.display = '';
   }
 
   /* ---------------- 浮层 ---------------- */
@@ -261,15 +295,89 @@
     d.id = 'acMask';
     d.innerHTML = ''
       + '<div class="accard">'
-      + '  <h2 class="ach1">我的账号</h2>'
-      + '  <p class="acsub">这个账号在 App 和网页版通用</p>'
-      + '  <div class="acinfo"><div>姓名：<b>' + esc(u.name || '—') + '</b></div>'
-      + '  <div>手机号：<b>' + esc(u.phone || '—') + '</b></div></div>'
+      + '  <h2 class="ach1">我的资料</h2>'
+      + '  <p class="acsub">App 和网页版是同一个账号，改完两边都会变</p>'
+      + '  <div class="acrow">'
+      + '    <div class="acav" id="acAv">' + (u.avatar ? ('<img src="' + u.avatar + '">') : esc(initial(u.name))) + '</div>'
+      + '    <div><div style="font-size:15px;font-weight:700;color:#131a26">' + esc(u.name || '') + '</div>'
+      + '    <div style="font-size:12px;color:#8a94a8;margin-top:2px">' + esc(String(u.phone || '').replace(/^(\d{3})\d{4}(\d{4})$/, '$1****$2')) + '</div>'
+      + '    <button class="aclink" id="acPick">换个头像</button></div>'
+      + '  </div>'
+      + '  <div class="acfield"><label>昵称</label><input id="acPn" maxlength="20" value="' + esc(u.name || '') + '"></div>'
+      + '  <div class="acfield"><label>原密码</label><input id="acPo" type="password" placeholder="改密码时才填"></div>'
+      + '  <div class="acfield"><label>新密码</label><input id="acPnw" type="password" placeholder="至少 6 位"></div>'
+      + '  <button class="acbtn" id="acSave">保存资料</button>'
+      + '  <button class="acbtn acgray" id="acPwd">修改密码</button>'
       + '  <button class="acbtn acgray" id="acOut">退出登录</button>'
       + '  <button class="acskip" id="acBack">关闭</button>'
+      + '  <div class="acerr" id="acErr2"></div>'
       + '</div>';
     document.body.appendChild(d);
+
+    var pending = null;
+    var say = function (t, bad) {
+      var e2 = document.getElementById('acErr2');
+      if (e2) { e2.textContent = t; e2.style.color = bad ? '#d93f3f' : '#2a9d5c'; }
+    };
+
     document.getElementById('acBack').addEventListener('click', close);
+
+    document.getElementById('acPick').addEventListener('click', function () {
+      var b2 = window.Android || window.Native;
+      if (!b2 || !b2.pickImage) { say('这个版本不支持换头像，更新一下软件', true); return; }
+      say('正在打开相册…');
+      window.__pickCb = window.__pickCb || {};
+      window.__pickCb['av1'] = function (data) {
+        if (!data) { say('没选到图片', true); return; }
+        pending = data;
+        document.getElementById('acAv').innerHTML = '<img src="' + data + '">';
+        say('头像选好了，点「保存资料」上传');
+      };
+      try { b2.pickImage('av1'); } catch (e) { say('打不开相册', true); }
+    });
+
+    document.getElementById('acSave').addEventListener('click', function () {
+      var btn = this;
+      var nm = (document.getElementById('acPn').value || '').trim();
+      if (!nm) { say('昵称不能空', true); return; }
+      var body = { token: getToken(), name: nm };
+      if (pending) body.avatar = pending;
+      btn.disabled = true; btn.textContent = '保存中…';
+      post('/api/profile', body).then(function (d2) {
+        btn.disabled = false; btn.textContent = '保存资料';
+        if (!d2 || !d2.ok) { say((d2 && d2.msg) || '保存失败', true); return; }
+        var u2 = getUser() || {};
+        u2.name = d2.user.name;
+        if (d2.user.avatar !== undefined) u2.avatar = d2.user.avatar;
+        try { localStorage.setItem('gdzk_user', JSON.stringify(u2)); } catch (e) {}
+        pending = null;
+        paint();
+        say('已保存');
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = '保存资料';
+        say('网络不通，保存失败', true);
+      });
+    });
+
+    document.getElementById('acPwd').addEventListener('click', function () {
+      var btn = this;
+      var o = document.getElementById('acPo').value || '';
+      var nw = document.getElementById('acPnw').value || '';
+      if (!o || !nw) { say('原密码和新密码都要填', true); return; }
+      if (nw.length < 6) { say('新密码至少 6 位', true); return; }
+      btn.disabled = true; btn.textContent = '提交中…';
+      post('/api/pwd', { token: getToken(), old: o, new: nw }).then(function (d2) {
+        btn.disabled = false; btn.textContent = '修改密码';
+        if (!d2 || !d2.ok) { say((d2 && d2.msg) || '修改失败', true); return; }
+        document.getElementById('acPo').value = '';
+        document.getElementById('acPnw').value = '';
+        say('密码已改，下次用新密码登录');
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = '修改密码';
+        say('网络不通，改密码失败', true);
+      });
+    });
+
     document.getElementById('acOut').addEventListener('click', function () {
       clearLogin(); close(); paint(); toast('已退出登录');
     });

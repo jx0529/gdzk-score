@@ -473,6 +473,26 @@ body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!import
   user-select:none;
   -webkit-user-select:none;
 }
+/* ---------- 动效 ---------- */
+@keyframes gzIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gzDraw{to{stroke-dashoffset:0}}
+@keyframes gzFade{from{opacity:0}to{opacity:1}}
+@keyframes gzPop{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+#app.vin{animation:gzIn .3s cubic-bezier(.22,.8,.3,1) both}
+#app.vin .card{animation:gzIn .34s cubic-bezier(.22,.8,.3,1) both}
+#app.vin .card:nth-child(2){animation-delay:.04s}
+#app.vin .card:nth-child(3){animation-delay:.08s}
+#app.vin .card:nth-child(n+4){animation-delay:.1s}
+polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);animation:gzDraw 1.05s cubic-bezier(.4,0,.2,1) forwards}
+.chartdot{opacity:0;animation:gzFade .45s ease forwards}
+#sheet.on #sheetBody{animation:gzFade .22s ease both}
+#mask.on{animation:gzFade .2s ease both}
+.nav-enter{animation:gzIn .26s ease both}
+@media (prefers-reduced-motion: reduce){
+  #app.vin,#app.vin .card,polyline.chartline,.chartdot,#sheet.on #sheetBody,#mask.on{animation:none!important}
+  polyline.chartline{stroke-dasharray:none;stroke-dashoffset:0}
+  .chartdot{opacity:1}
+}
 </style>
 <script src="site.js"></script>
 </head>
@@ -1693,10 +1713,10 @@ function lineChart(vals,label){
   vals.forEach(function(v,i){
     var x=pad+i*step, y=h-pad-(v-lo)/(hi-lo)*(h-pad*2);
     pts.push(x.toFixed(1)+','+y.toFixed(1));
-    dots.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="#2f5cf6"/>'
-      +'<text x="'+x.toFixed(1)+'" y="'+(y-10).toFixed(1)+'" font-size="11" fill="#6b7688" text-anchor="middle">'+v+'</text>');
+    dots.push('<circle class="chartdot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="#2f5cf6"/>'
+      +'<text class="chartdot" x="'+x.toFixed(1)+'" y="'+(y-10).toFixed(1)+'" font-size="11" fill="#6b7688" text-anchor="middle">'+v+'</text>');
   });
-  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto"><polyline fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'+dots.join('')+'</svg>'
+  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto"><polyline class="chartline" fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'+dots.join('')+'</svg>'
     +'<div class="glab" style="margin-top:2px">'+Y.slice().reverse().map(function(y){return '<span>'+y.slice(2)+'年</span>';}).join('')+'</div>';
 }
 
@@ -2412,6 +2432,17 @@ function openBK(key){
 /* ================= 渲染 ================= */
 var app=document.getElementById('app');
 var _lastView=null;
+var _lastView='', _lastYear='';
+function animateCharts(){
+  requestAnimationFrame(function(){
+    var ls=document.querySelectorAll('polyline.chartline');
+    for(var i=0;i<ls.length;i++){
+      try{ var L=ls[i].getTotalLength(); ls[i].style.setProperty('--L',L.toFixed(0)); }catch(e){}
+    }
+    var ds=document.querySelectorAll('.chartdot');
+    for(var j=0;j<ds.length;j++){ ds[j].style.animationDelay=(0.2+j*0.045).toFixed(2)+'s'; }
+  });
+}
 function render(keepY){
   renderYears();
   var h='';
@@ -2421,7 +2452,11 @@ function render(keepY){
   else if(st.view==='bk') h=viewBK();
   else if(st.view==='data') h=viewData();
   else h=viewAbout();
+  var _vchg=(_lastView!==st.view || _lastYear!==st.year);
   app.innerHTML=h;
+  _lastView=st.view; _lastYear=st.year;
+  if(_vchg){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
+  animateCharts();
   document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===st.view); });
   var bdn=document.getElementById('upbadge'); if(bdn) bdn.classList.toggle('on',!!newerEx());
   if(st.view==='zk') refreshRes();

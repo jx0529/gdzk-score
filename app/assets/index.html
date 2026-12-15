@@ -417,6 +417,20 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .qrs{display:flex;gap:12px;justify-content:center;margin-top:14px}
 .qrbox{text-align:center;font-size:11.5px;color:#6b7a94}
 .qrbox img{width:132px;height:132px;object-fit:contain;border:1px solid #e2e8f5;border-radius:10px;background:#fff;display:block;margin-bottom:5px}
+
+/* ---------- 免费版模糊 ---------- */
+.planline.blurme{pointer-events:none}
+.planline.blurme .idx,
+.planline.blurme .nm,
+.planline.blurme .nm *,
+.planline.blurme .sc,
+.planline.blurme .ds{
+  filter:blur(3.6px);
+  -webkit-filter:blur(3.6px);
+  opacity:.72;
+  user-select:none;
+  -webkit-user-select:none;
+}
 </style>
 </head>
 <body>
@@ -879,7 +893,8 @@ function planCondLine(){
   return st.year+' 年 · '+(st.rank?'排位 '+fmt(st.rank):(st.score?st.score+' 分':'未填'))+' · '
     +'专业 '+(st.major?st.major:(dirActive()?dirLabel():'不限'))+' · 城市 '+cityLabel()+' · '+st.nature;
 }
-function planRowsHTML(D, mode){
+function planRowsHTML(D, mode, freeLimit){
+  var limit=freeLimit||0;
   var n=0,out='',lastTier='';
   D.pick.forEach(function(x){
     var tier=D.chong.indexOf(x)>=0?'冲':(D.wen.indexOf(x)>=0?'稳':'保');
@@ -922,7 +937,8 @@ function planRowsHTML(D, mode){
       lastTier=tier;
     }
     n++;
-    out+='<div class="planline" data-code="'+x.code+'" data-hl="'+x.g+'" data-from="plan"><span class="idx">'+n+'</span>'
+    var bl=(limit && n>limit) ? ' blurme' : '';
+    out+='<div class="planline'+bl+'" data-code="'+x.code+'" data-hl="'+x.g+'" data-from="plan"><span class="idx">'+n+'</span>'
       +'<span class="nm">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'" style="margin-left:5px">'+x.t+'</span>'
       +'<div class="muted" style="font-size:11px;font-weight:400">'+esc(x.city||'')+' · '+x.g+' 组 · 计划 '+x.plan+' 人</div>'
       +majLine(x.code)+'</span>'
@@ -946,7 +962,8 @@ function openPlan(){
     }
   }
   if(trialMsg) toastMsg(trialMsg);
-  var Dshow=full?D:trimPlan(D,10);
+  var FREE_SHOW=3;
+  var Dshow=full?D:blurPlan(D);   /* 免费：全部渲染，前 3 条清晰，其余糊掉 */
   var h='<h3>'+esc(planTitle())+'</h3>';
   h+='<div class="guide">'
    +'<div class="gline"><span class="gk">条件</span><span class="gv">'+esc(planCondLine())+'</span></div>'
@@ -968,11 +985,11 @@ function openPlan(){
       +'<button class="chip ghost" data-city="__prd" data-jumpback="1">放宽到珠三角</button>'
       +'<button class="chip ghost" data-city="" data-jumpback="1">不限城市</button></div>';
   }
-  h+=planRowsHTML(Dshow,'screen');
+  h+=planRowsHTML(Dshow,'screen', full?0:3);
   if(!full){
     h+='<div class="liclock">'
-     +'<div class="lict">免费版只显示前 <b>'+Dshow.pick.length+'</b> 条（共 <b>'+D.pick.length+'</b> 条）</div>'
-     +'<div class="lics">输入授权码后，完整方案与「导出 PDF」一起打开；查分、冲稳保、院校详情、五年分数一直免费。</div>'
+     +'<div class="lict">前 3 条免费，后面 '+Math.max(0,D.pick.length-3)+' 条已模糊</div>'
+     +'<div class="lics">输入授权码后全部清晰显示，并能导出 A4 PDF 志愿表。查分、冲稳保、院校详情、五年分数一直免费。</div>'
      +'<button class="licbtn" data-golic="1">去输入授权码</button></div>';
   }
   h+='<div class="note" style="margin-top:14px"><b>怎么用这份指引</b><br>'
@@ -1748,10 +1765,10 @@ function updRender(){
 }
 
 /* ================= 授权码（本地校验，离线可用） ================= */
-function trimPlan(D,n){
+function blurPlan(D){
   var o={},k;
   for(k in D){ if(Object.prototype.hasOwnProperty.call(D,k)) o[k]=D[k]; }
-  o.pick=D.pick.slice(0,n);
+  o.pick=D.pick;
   return o;
 }
 function licCardHTML(){
@@ -2418,6 +2435,7 @@ sheet.addEventListener('click',function(e){
   }
   var gl=t.closest('[data-code]');
   if(gl){
+    if(gl.classList && gl.classList.contains('blurme')){ toastMsg('前 3 条免费，输入授权码可看全部'); return; }
     if(gl===sheet) return;                       /* 点详情页内的组行/空白：保持当前页与高亮，不重开 */
     openSchool(gl.dataset.code, gl.dataset.hl||null, gl.dataset.from||null);
     return;

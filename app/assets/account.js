@@ -626,6 +626,9 @@
 
   /* 授权页「已购买未生效」→ 绑定手机号，立刻自助开通 */
   function claimPhone(ph) {
+    /* 已停用：不需要登录就能按手机号拿卡，等于白送会员。现在必须登录后由账号决定授权。 */
+    return Promise.resolve({ ok: false, needLogin: true, msg: '现在必须登录账号才能使用授权：用买卡时的手机号登录即可，换绑请用「申请换绑」' });
+    /* eslint-disable no-unreachable */
     var p = String(ph || '').replace(/\D/g, '');
     if (!/^1\d{10}$/.test(p)) return Promise.resolve({ ok: false, msg: '手机号格式不对' });
     try { localStorage.setItem('gdzk_claim_phone', p); localStorage.removeItem('gdzk_claim_at'); } catch (e) {}

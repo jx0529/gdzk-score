@@ -2701,7 +2701,7 @@ function licCardHTML(){
       +'<input id="licIn" class="licinput" placeholder="粘贴授权码" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">'
       +'<button class="licbtn" data-licok="1">激活</button>'
       +'<button class="licbuy" data-buy="1">获取授权码 · ¥4 起</button>'
-      +'<button class="licghost" data-claim="1" style="margin-top:9px">已购买但没生效？绑定手机号自助开通</button>'
+
       +'<button class="licghost" data-rebind="1" style="margin-top:7px">卡密在别的手机号？申请换绑到当前账号</button>'
       +'<div class="note" style="margin-top:10px">授权码与版本无关：以后升级软件，同一个码照样有效。</div>';
   }
@@ -2999,25 +2999,37 @@ function licActivate(){
   var el=document.getElementById('licIn');
   var v=el?el.value:'';
   if(!v){ toastMsg('请先输入授权码'); return; }
-  var r=null;
-  try{ r=LIC.activate(v); }catch(e){ r={ok:false,reason:'校验出错'}; }
-  if(!r || !r.ok){
-    openSheet('<h3>激活失败</h3><div class="note" style="margin-top:10px">'+esc((r&&r.reason)||'授权码无效')+'</div>');
+  var tk='';
+  try{ tk=localStorage.getItem('gdzk_token')||''; }catch(e){}
+  if(!tk || tk==='guest' || tk==='local'){
+    openSheet('<h3>请先登录账号</h3><div class="note" style="margin-top:10px;line-height:1.85">'
+      +'授权是按<b>手机号</b>存在云端的：登录哪个号，用的就是这个号名下的卡。<br><br>'
+      +'没登录时不能激活，否则同一张卡会被别的账号白用。</div>'
+      +'<div class="btnline"><button class="pri" data-gologin="1">去登录</button></div>');
     return;
   }
-  function done(msgExtra){
-    render();
-    openSheet('<h3>激活成功</h3><div class="note" style="margin-top:10px;line-height:1.8">'
-      +(r.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+r.exp+' 00:00</b>。'))
-      +((r.atStr&&!r.atStr.length)?'':'')
-      +(msgExtra?('<br>'+msgExtra):'')
-      +'<br><br>现在可以看完整方案、导出 PDF 了。</div>');
-  }
-  if(!SERVER){ done(''); return; }
-  openSheet('<h3>正在核对</h3><div class="note" style="margin-top:10px">正在确认这张授权码是否已被其他设备使用…</div>');
-  apiPost('/api/activate',{ deviceId:devId(), devName:devName(), code:v, from:'app', token:(function(){try{var t=localStorage.getItem('gdzk_token')||'';return (t==='guest'||t==='local')?'':t;}catch(e){return '';}})() }, function(d){
+  openSheet('<h3>正在核对</h3><div class="note" style="margin-top:10px">正在确认这张授权码是否属于你的手机号…</div>');
+  apiPost('/api/activate',{ deviceId:devId(), devName:devName(), code:v, from:'app', token:tk }, function(d){
     if(d && d.ok){
-      done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 00:00 到期。'));
+      var r=null;
+      try{ r=LIC.activate(v); }catch(e){ r=null; }
+      render();
+      openSheet('<h3>激活成功</h3><div class="note" style="margin-top:10px;line-height:1.8">'
+        +(d.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+esc(d.exp||'')+' 00:00</b>。'))
+        +'<br><br>这张卡已经绑定到你的账号，换手机登录同一账号也能直接用。'
+        +'<br>现在可以看完整方案、导出 PDF 了。</div>');
+      return;
+    }
+    if(d && d.code==='NEED_LOGIN'){
+      openSheet('<h3>请先登录账号</h3><div class="note" style="margin-top:10px;line-height:1.85">'
+        +'授权只认登录的手机号，请登录后再点激活。</div>'
+        +'<div class="btnline"><button class="pri" data-gologin="1">去登录</button></div>');
+      return;
+    }
+    if(d && d.code==='BOUND_PHONE'){
+      openSheet('<h3>这张卡属于别的手机号</h3><div class="note" style="margin-top:10px;line-height:1.85">'
+        +esc((d&&d.msg)||'')+'<br><br>如果这张卡是你买的、只是换了手机号，点下面的「申请换绑」，管理员确认后会自动转到当前账号。</div>'
+        +'<div class="btnline"><button class="pri" data-rebind="1">申请换绑</button></div>');
       return;
     }
     if(d && (d.code==='BOUND_OTHER' || d.used)){
@@ -3026,10 +3038,6 @@ function licActivate(){
       openSheet('<h3>无法激活</h3><div class="note" style="margin-top:10px;line-height:1.8">'
         +'这张授权码<b>已经绑定在另一台设备上</b>了。<br><br>'
         +'一张授权码只能激活一台手机（网页版不受此限制）。换手机请联系卖家解除绑定；如果是别人发给你的，这张码不能用。</div>');
-      return;
-    }
-    if(d && d.offline){
-      done('当前没有联网，只在本机生效，没有和服务器核对。');
       return;
     }
     try{ LIC.clear(); }catch(e){}
@@ -3538,7 +3546,12 @@ app.addEventListener('click',function(e){
   var licok=t.closest('[data-licok]');
   if(licok){ licActivate(); return; }
   var claimb=t.closest('[data-claim]');
-  if(claimb){ openClaim(); return; }
+  if(claimb){ openSheet('<h3>请先登录账号</h3><div class="note" style="margin-top:10px;line-height:1.85">'
+      +'授权只按<b>登录的手机号</b>判定，免登录的「绑定手机号自助开通」已经取消。<br><br>'
+      +'用你买卡时的手机号登录，授权会自动出现；如果卡其实在别的号上，用「申请换绑」提交给管理员。</div>'
+      +'<div class="btnline"><button class="pri" data-gologin="1">去登录</button></div>'); return; }
+  var glog=t.closest('[data-gologin]');
+  if(glog){ try{ if(window.ACC && ACC.show) ACC.show(); }catch(e){} return; }
   var rbnd=t.closest('[data-rebind]');
   if(rbnd){ openRebind(); return; }
   var lref=t.closest('[data-licrefresh]');
@@ -3747,7 +3760,9 @@ sheet.addEventListener('click',function(e){
   var sok=t.closest('[data-licok]');
   if(sok){ licActivate(); return; }
   var sclm=t.closest('[data-claim]');
-  if(sclm){ openClaim(); return; }
+  if(sclm){ openSheet('<h3>请先登录账号</h3><div class="note" style="margin-top:10px;line-height:1.85">'
+      +'授权只按<b>登录的手机号</b>判定，请先登录你买卡时用的手机号。</div>'
+      +'<div class="btnline"><button class="pri" data-gologin="1">去登录</button></div>'); return; }
   var srb=t.closest('[data-rebind]');
   if(srb){ openRebind(); return; }
   var sref=t.closest('[data-licrefresh]');

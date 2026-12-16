@@ -729,6 +729,7 @@
     return false;
   }
   window.__openChat = chatPanel;
+  window.__showLogin = function () { try { showMask(); } catch (e) {} };
 
   function showBanOverlay(info) {
     if (document.getElementById(BAN_ID)) return;

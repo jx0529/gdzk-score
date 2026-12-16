@@ -282,6 +282,7 @@
         paint();
         toast('已登录' + ((d.user && d.user.name) ? '：' + d.user.name : ''));
         syncLic(d.token);
+        watchSession(d.token);
       })
       .catch(function () {
         go.disabled = false;
@@ -422,36 +423,210 @@
           .catch(function () {});
       }
     } catch (e) {}
-    /* 账号名下任意一张能用的卡都算授权：本机已经能用就不动，否则从云端恢复 */
-    get('/api/mylic?token=' + encodeURIComponent(tk)).then(function (d) {
-      if (!d || !d.ok || !d.list || !d.list.length) return;
-      try { var s0 = window.LIC.status(); if (s0 && s0.active) return; } catch (e) {}
-      var i = 0;
-      var tryNext = function () {
-        if (i >= d.list.length) return;
-        var c = d.list[i++];
-        post('/api/activate', { code: c.code, token: tk, deviceId: devId(), devName: dname(), from: 'app' }).then(function (res) {
-          if (res && res.code === 'BOUND_OTHER') { tryNext(); return; }
-          var r = null;
-          try { r = window.LIC.activate(c.code); } catch (e) { r = null; }
-          if (r && r.ok) {
-            toast('已恢复你的授权');
-            try {
-              if (window.__repaint) window.__repaint();
-              else if (window.render) window.render();
-            } catch (e) {}
-            return;
-          }
-          tryNext();
-        }).catch(function () {
-          /* 没网时先按本机恢复 */
-          var r2 = null;
-          try { r2 = window.LIC.activate(c.code); } catch (e) { r2 = null; }
-          if (r2 && r2.ok) { toast('已恢复你的授权'); try { if (window.render) window.render(); } catch (e) {} }
-        });
+    pullLic(tk);
+  }
+
+  /* 把云端给的卡列表尝试激活（本机已激活就不动） */
+  function restore(list, tk) {
+    if (!list || !list.length) return false;
+    try { var s0 = window.LIC.status(); if (s0 && s0.active) return true; } catch (e) {}
+    var i = 0;
+    var done = false;
+    var go = function () {
+      if (done || i >= list.length) return;
+      var c = list[i++];
+      var fin = function (res) {
+        if (res && res.code === 'BOUND_OTHER') { go(); return; }
+        var r = null;
+        try { r = window.LIC.activate(c.code); } catch (e) { r = null; }
+        if (r && r.ok) {
+          done = true;
+          toast('已恢复你的授权');
+          try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e) {}
+          return;
+        }
+        go();
       };
-      tryNext();
+      if (tk && tk !== 'guest' && tk !== 'local') {
+        post('/api/activate', { code: c.code, token: tk, deviceId: devId(), devName: dname(), from: 'app' })
+          .then(fin).catch(function () { fin(null); });
+      } else {
+        fin(null);
+      }
+    };
+    go();
+    return true;
+  }
+
+  /* 只从云端拉「名下可用的卡」并恢复授权；本机已激活就什么都不做。
+     管理员远程授权后靠它自动开通，不用重装或重登。登录与未登录都跑。 */
+  function pullLic(tk) {
+    var dev = devId();
+    if (tk && tk !== 'guest' && tk !== 'local') {
+      get('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dev))
+        .then(function (d) { if (d && d.ok && d.list && d.list.length) restore(d.list, tk); })
+        .catch(function () {});
+      return;
+    }
+    pullDev(true);
+  }
+
+  /* 设备通道：本机没登录也能领到「发给这台设备」的授权 */
+  function pullDev(withClaim) {
+    var dev = devId();
+    if (!dev) return;
+    var ph = '';
+    try { ph = localStorage.getItem('gdzk_claim_phone') || ''; } catch (e) {}
+    if (ph && withClaim) {
+      var k = 'gdzk_claim_at';
+      var last = 0;
+      try { last = +(localStorage.getItem(k) || 0); } catch (e) {}
+      if (Date.now() - last > 180000) {
+        try { localStorage.setItem(k, String(Date.now())); } catch (e) {}
+        post('/api/devclaim', { dev: dev, phone: ph }).then(function (d) {
+          if (d && d.ok && d.list && d.list.length) restore(d.list, '');
+        }).catch(function () {});
+      }
+    }
+    get('/api/mylic?dev=' + encodeURIComponent(dev)).then(function (d) {
+      if (d && d.ok && d.list && d.list.length) restore(d.list, '');
     }).catch(function () {});
+  }
+
+  /* 主动刷新：立刻查一次云端是否有授权，查到就当场激活 */
+  function refreshLic() {
+    var tk = getToken();
+    var dev = devId();
+    var ph = '';
+    try { ph = localStorage.getItem('gdzk_claim_phone') || ''; } catch (e) {}
+    var localAct = function (code) {
+      var r = null;
+      try { r = window.LIC.activate(code); } catch (e) { r = null; }
+      return !!(r && r.ok);
+    };
+    var takeList = function (d) {
+      if (!d || !d.ok || !d.list || !d.list.length) return null;
+      return d.list;
+    };
+    var logged = !!(tk && tk !== 'guest' && tk !== 'local');
+
+    var step = Promise.resolve(null);
+    /* 未登录但填过手机号：再认领一次（管理员可能刚授权） */
+    if (!logged && ph) {
+      step = post('/api/devclaim', { dev: dev, phone: ph }).then(function (d) {
+        return takeList(d) || 'CLAIMED';
+      }).catch(function () { return null; });
+    }
+    return step.then(function (pre) {
+      if (pre && pre !== 'CLAIMED') return pre;
+      if (logged) {
+        return get('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dev))
+          .then(takeList).catch(function () { return null; });
+      }
+      return get('/api/mylic?dev=' + encodeURIComponent(dev)).then(takeList).catch(function () { return null; });
+    }).then(function (list) {
+      if (!list || !list.length) {
+        return { ok: false, msg: logged || ph ? '云端还没有给你开通，等管理员处理后再点一次'
+          : '还没绑定手机号：先点「已购买但没生效？绑定手机号自助开通」' };
+      }
+      var hit = '';
+      for (var i = 0; i < list.length; i++) {
+        if (localAct(list[i].code)) { hit = list[i].code; break; }
+      }
+      if (!hit) return { ok: false, msg: '查到了授权但本机校验不通过，请联系管理员' };
+      if (logged) {
+        post('/api/activate', { code: hit, token: tk, deviceId: dev, devName: dname(), from: 'app' }).catch(function () {});
+      }
+      try {
+        if (window.__repaint) window.__repaint();
+        else if (window.render) window.render();
+      } catch (e) {}
+      return { ok: true, code: hit };
+    });
+  }
+
+  /* 换绑：卡在别的手机号名下 → 申请绑到当前登录账号 */
+  function rebindRequest(fromPhone, code) {
+    var tk = getToken();
+    if (!tk || tk === 'guest' || tk === 'local') {
+      return Promise.resolve({ ok: false, msg: '请先登录你要使用的账号，再申请换绑' });
+    }
+    return post('/api/rebindreq', { token: tk, fromPhone: String(fromPhone || '').replace(/\D/g, ''), code: String(code || '') })
+      .then(function (d) {
+        if (d && d.ok) return { ok: true };
+        return { ok: false, msg: (d && d.msg) || '提交失败，稍后再试' };
+      }).catch(function () { return { ok: false, msg: '网络不太好，稍后再试' }; });
+  }
+
+  /* 授权页「已购买未生效」→ 绑定手机号，立刻自助开通 */
+  function claimPhone(ph) {
+    var p = String(ph || '').replace(/\D/g, '');
+    if (!/^1\d{10}$/.test(p)) return Promise.resolve({ ok: false, msg: '手机号格式不对' });
+    try { localStorage.setItem('gdzk_claim_phone', p); localStorage.removeItem('gdzk_claim_at'); } catch (e) {}
+    return post('/api/devclaim', { dev: devId(), phone: p }).then(function (d) {
+      if (d && d.ok && d.list && d.list.length) { restore(d.list, ''); return { ok: true, active: true }; }
+      return { ok: true, active: false };
+    }).catch(function () { return { ok: false, msg: '网络不太好，稍后再试' }; });
+  }
+
+  /* ---------------- 会话看守：同账号在别处登录，本机立刻退出 ---------------- */
+  var watchTimer = null;
+  function watchSession(tk) {
+    if (watchTimer) { clearTimeout(watchTimer); watchTimer = null; }
+    var tick = function () {
+      var cur = getToken();
+      if (!cur || cur !== tk) return;                  /* 已换号或登出，停 */
+      try { pullLic(cur); } catch (e) {}          /* 授权/收回都能在 1 分钟内自动生效 */
+      get('/api/me?token=' + encodeURIComponent(cur)).then(function (d) {
+        if (d && d.ok && d.revoked) { try { showRevoked(d.revoked); } catch (e) {} }
+        if (d && d.ok === false && d.code === 'KICKED') {
+          clearLogin(); saveLogin('guest', { name: '游客', phone: '' });
+          paint();
+          toast('这个账号刚在另一台设备登录，本机已退出');
+          try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e) {}
+          return;
+        }
+        watchTimer = setTimeout(tick, 45000);
+      }).catch(function () {
+        watchTimer = setTimeout(tick, 45000);          /* 断网不退出，稍后再看 */
+      });
+    };
+    watchTimer = setTimeout(tick, 8000);
+  }
+
+  /* ---------------- 卡密被移除后的提示 ---------------- */
+  function showRevoked(rev) {
+    try {
+      var sig = String((rev && rev.at) || '') + '|' + String((rev && rev.code) || '');
+      if (localStorage.getItem('gdzk_revseen') === sig) return;
+      localStorage.setItem('gdzk_revseen', sig);
+    } catch (e) {}
+
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(10,20,44,.45);'
+      + 'display:flex;align-items:center;justify-content:center;padding:22px';
+    d.innerHTML = '<div style="width:100%;max-width:336px;background:#fff;border-radius:18px;padding:20px 20px 16px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.3)">'
+      + '<div style="font-size:16px;font-weight:800;color:#17213a">卡密已被移除</div>'
+      + '<div style="font-size:13.5px;line-height:1.8;color:#3c4a63;margin-top:9px">'
+      + '你账号下的卡密已被管理员移除，本机已回到免费版。\n'
+      + '如果这不是你自己操作的，或者想重新开通，请联系管理员。</div>'
+      + '<button data-chat="1" style="width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;'
+      + 'background:linear-gradient(135deg,#2f5cf6,#5b7cff);color:#fff;font:inherit;font-size:14.5px;font-weight:700">'
+      + '联系管理员（在线客服）</button>'
+      + '<button data-ok="1" style="width:100%;margin-top:9px;padding:11px;border:1px solid #e6ebf5;border-radius:12px;'
+      + 'background:#fff;color:#5a6880;font:inherit;font-size:14px">知道了</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (b && b.hasAttribute('data-chat')) {
+        d.remove();
+        try { if (window.Android && Android.openChat) { Android.openChat(); return; } } catch (x) {}
+        try { if (window.Native && Native.openChat) Native.openChat(); } catch (x) {}
+        return;
+      }
+      if ((b && b.hasAttribute('data-ok')) || e.target === d) d.remove();
+    });
   }
 
   /* ---------------- 启动 ---------------- */
@@ -461,6 +636,14 @@
     var tk = getToken();
     if (!tk || tk === 'guest' || tk === 'local') {
       if (!tk) saveLogin('guest', { name: '游客', phone: '' });
+      /* 没登录：走设备通道，管理员把卡授权到这台设备后照样能开通 */
+      setTimeout(function () { pullDev(true); }, 1500);
+      if (!window.__devLicTimer) {
+        window.__devLicTimer = setInterval(function () {
+          try { if (document.visibilityState === 'hidden') return; } catch (e) {}
+          pullDev(false);
+        }, 60000);
+      }
       return;
     }
     get('/api/me?token=' + encodeURIComponent(tk)).then(function (d) {
@@ -468,8 +651,11 @@
         saveLogin(tk, d.user);
         paint();
         syncLic(tk);
+        watchSession(tk);
+        if (d.revoked) setTimeout(function () { showRevoked(d.revoked); }, 900);
       } else if (d && d.ok === false) {
         clearLogin(); saveLogin('guest', { name: '游客', phone: '' }); paint();
+        if (d.code === 'KICKED') toast('这个账号刚在另一台设备登录，本机已退出');
       }
     }).catch(function () {});
   }
@@ -484,6 +670,7 @@
 
   window.ACC = {
     api: API, getToken: getToken, getUser: getUser,
-    show: showMask, info: showInfo, boot: boot, paint: paint
+    show: showMask, info: showInfo, boot: boot, paint: paint,
+    pullLic: pullLic, pullDev: pullDev, claimPhone: claimPhone, rebindRequest: rebindRequest, refreshLic: refreshLic
   };
 })();

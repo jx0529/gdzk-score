@@ -168,6 +168,27 @@ public class MainActivity extends Activity {
                 openExternal(u);
                 return true;
             }
+
+            /* 首屏加载失败（补丁目录被清、文件写坏等）不要停在 WebView 的错误码页面，直接回退内置页 */
+            @Override
+            public void onReceivedError(WebView v, int errorCode, String desc, String failingUrl) {
+                if (failingUrl != null && failingUrl.equals(v.getUrl())) fallbackBuiltin();
+            }
+
+            @Override
+            @android.annotation.TargetApi(23)
+            public void onReceivedError(WebView v, WebResourceRequest req, android.webkit.WebResourceError err) {
+                try {
+                    if (req != null && req.isForMainFrame()) fallbackBuiltin();
+                } catch (Throwable ignored) {}
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView v, WebResourceRequest req, android.webkit.WebResourceResponse res) {
+                try {
+                    if (req != null && req.isForMainFrame()) fallbackBuiltin();
+                } catch (Throwable ignored) {}
+            }
         });
 
         web.setWebChromeClient(new WebChromeClient() {
@@ -448,8 +469,12 @@ public class MainActivity extends Activity {
                             public void run() {
                                 if (after > before || after > pagePatchV) {
                                     pagePatchV = after;
-                                    toast("界面已更新到 " + (after / 100) + "." + (after % 100) + "，正在重载");
-                                    try { web.reload(); } catch (Throwable t) {}
+                                    toast("界面已更新到 " + (after / 100) + "." + (after % 100));
+                                    String nu = patchUrlOf(after);
+                                    try {
+                                        if (nu != null) web.loadUrl(nu);
+                                        else web.reload();
+                                    } catch (Throwable t) {}
                                 } else {
                                     toast("界面已是最新（补丁 " + (after > 0 ? ((after / 100) + "." + (after % 100)) : "内置") + "）");
                                 }
@@ -516,6 +541,21 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     return "0";
                 }
+            }
+
+            /* 打开在线客服（独立页面） */
+            @JavascriptInterface
+            public void openChat() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            startActivity(new Intent(MainActivity.this, ChatActivity.class));
+                        } catch (Exception e) {
+                            Toast.makeText(MainActivity.this, "打开客服失败", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
             }
 
             @JavascriptInterface
@@ -670,6 +710,7 @@ public class MainActivity extends Activity {
         web.loadUrl(patchUrl != null ? patchUrl : "file:///android_asset/index.html");
         setContentView(web);
         if (patchUrl != null) patchReady = true;
+        cleanupOldPatches();
         new Thread(new Runnable() { public void run() { checkPatch(); } }).start();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
@@ -890,6 +931,61 @@ public class MainActivity extends Activity {
 
     private File patchRoot() { return new File(getFilesDir(), "patch"); }
 
+    /** 页面当前正在用的补丁目录名（如 v6624），删除旧目录时不能碰它 */
+    private String currentPatchDirName() {
+        try {
+            String u = (web == null) ? null : web.getUrl();
+            if (u == null) return null;
+            int i = u.lastIndexOf("/patch/");
+            if (i < 0) return null;
+            String rest = u.substring(i + "/patch/".length());
+            int j = rest.indexOf('/');
+            return j > 0 ? rest.substring(0, j) : null;
+        } catch (Throwable t) { return null; }
+    }
+
+    /** 某版本补丁首页的 file:// 地址，文件不完整就返回 null */
+    private String patchUrlOf(int v) {
+        try {
+            File idx = new File(new File(patchRoot(), "v" + v), "index.html");
+            if (!idx.exists() || idx.length() < 20000) return null;
+            return "file://" + idx.getAbsolutePath();
+        } catch (Throwable t) { return null; }
+    }
+
+    /** 启动后清理除了当前版本以外的旧补丁目录（这时页面已经在新目录上） */
+    private void cleanupOldPatches() {
+        try {
+            JSONObject o = new JSONObject(readTxt(patchStateFile()));
+            String cur = "v" + o.optInt("v", 0);
+            File[] all = patchRoot().listFiles();
+            if (all == null) return;
+            for (File f : all) {
+                if (!f.isDirectory()) continue;
+                if (f.getName().equals(cur)) continue;
+                deleteTree(f);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    /** 首屏打不开时回到内置页面，并清掉坏掉的补丁状态，避免下次继续踩同一个坑 */
+    private void fallbackBuiltin() {
+        try {
+            if (web == null) return;
+            final String cur = web.getUrl();
+            if (cur != null && cur.contains("android_asset/index.html")) return;   // 内置页也失败就不要再循环
+            File st = patchStateFile();
+            if (st != null && st.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                st.delete();
+            }
+            patchReady = false;
+            pagePatchV = 0;
+            patchVerStr = "内置";
+            web.loadUrl("file:///android_asset/index.html");
+        } catch (Throwable ignored) {}
+    }
+
     private File patchStateFile() { return new File(patchRoot(), "state.json"); }
 
     private String readTxt(File f) {
@@ -997,16 +1093,28 @@ public class MainActivity extends Activity {
             FileOutputStream so = new FileOutputStream(patchStateFile());
             so.write(stt.toString().getBytes("UTF-8"));
             so.close();
-            // 清掉旧补丁目录
+            // 清掉旧补丁目录；正在显示的那一份先留着，否则页面会当场变成 ERR_FILE_NOT_FOUND
+            final String inUse = currentPatchDirName();
             File[] all = patchRoot().listFiles();
-            if (all != null) for (File f : all) if (f.isDirectory() && !f.getName().equals("v" + v)) deleteTree(f);
+            if (all != null) for (File f : all) {
+                if (!f.isDirectory()) continue;
+                if (f.getName().equals("v" + v)) continue;
+                if (inUse != null && f.getName().equals(inUse)) continue;
+                deleteTree(f);
+            }
 
-            // 下载完成即刻热重载：界面当场生效，用户不必手动重启
+            // 下载完成即刻切换：直接载入新补丁的首页（不能 reload，旧目录已被替换）
             if (v > pagePatchV && !patchReloaded) {
                 patchReloaded = true;
                 pagePatchV = v;
+                final String nu = patchUrlOf(v);
                 runOnUiThread(new Runnable() {
-                    public void run() { try { web.reload(); } catch (Throwable t) {} }
+                    public void run() {
+                        try {
+                            if (nu != null) web.loadUrl(nu);
+                            else web.reload();
+                        } catch (Throwable t) {}
+                    }
                 });
             }
         } catch (Throwable t) {

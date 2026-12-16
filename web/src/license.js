@@ -146,7 +146,32 @@
     var t = _get(PRO_KEY); if (!t) return null;
     try { return JSON.parse(t); } catch (e) { return null; }
   }
-  function isPro() { var r = proRec(); return !!(r && r.h); }
+  var TK_KEY = 'gzw_tk';   /* 次卡已用次数：{ 指纹: 次数 } */
+  function tkMap() {
+    try { var o = JSON.parse(_get(TK_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+  }
+  function tkUsed(h) { var m = tkMap(); var n = parseInt(m[h], 10); return isNaN(n) || n < 0 ? 0 : n; }
+  function tkSetUsed(h, n) { var m = tkMap(); m[h] = n; _set(TK_KEY, JSON.stringify(m)); }
+  function isPro() {
+    var r = proRec();
+    if (!r || !r.h) return false;
+    if (r.ticket) return ((r.total || 0) - tkUsed(r.h)) > 0;
+    return true;
+  }
+  function tkLeft() { var r = proRec(); if (!r || !r.ticket) return 0; return Math.max(0, (r.total || 0) - tkUsed(r.h)); }
+  function useOnce() { var r = proRec(); if (!r || !r.ticket) return 0; var n = tkUsed(r.h) + 1; tkSetUsed(r.h, n); return Math.max(0, (r.total || 0) - n); }
+  /* 从远程清单里判断这张卡是不是次卡 */
+  function metaOf(h) {
+    var c = RM[h];
+    if (!c) return null;
+    var total = parseInt(c.n, 10);
+    if (isNaN(total)) {
+      var m = /次卡\s*(\d+)\s*次/.exec(String(c.m || ''));
+      if (m) total = parseInt(m[1], 10);
+    }
+    var isT = (c.k === 'k') || (!isNaN(total) && total > 0);
+    return isT ? { ticket: true, total: total || 0 } : null;
+  }
 
   function activate(code) {
     var n = norm(code);
@@ -158,7 +183,9 @@
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
     }
     var at0 = Date.now();
-    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at0, src: 'code' }));
+    var mt = metaOf(h);
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at0, src: 'code',
+      ticket: !!(mt && mt.ticket), total: (mt && mt.total) || 0 }));
     reportUse(n);
     return { ok: true, forever: true, at: at0, atStr: fmtSec(at0) };
   }
@@ -169,7 +196,9 @@
     var h = sha256hex(n);
     if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废' };
     var at1 = Date.now();
-    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at1, src: 'acct' }));
+    var mt1 = metaOf(h);
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at1, src: 'acct',
+      ticket: !!(mt1 && mt1.ticket), total: (mt1 && mt1.total) || 0 }));
     return { ok: true, forever: true, at: at1, atStr: fmtSec(at1) };
   }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
@@ -178,12 +207,23 @@
   function trialGet() { return tg(); }
   function trialAdd() { var n = tg() + 1; _set(TRIAL_KEY, String(n)); return n; }
   function trialLeft() { return Math.max(0, TRIAL_MAX - tg()); }
-  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at) } : { active: false, reason: '未激活' }; }
+  function status() {
+    var r = proRec();
+    if (!r) return { active: false, reason: '未激活' };
+    if (r.ticket) {
+      var used = tkUsed(r.h), total = r.total || 0, left = Math.max(0, total - used);
+      return { active: left > 0, forever: false, ticket: true, total: total, used: used, left: left,
+        code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at),
+        reason: left > 0 ? '' : '次卡次数已用完' };
+    }
+    return { active: true, forever: true, ticket: false, code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at) };
+  }
 
   window.LIC = {
     TRIAL_MAX: TRIAL_MAX,
     isPro: isPro, canFull: function () { return isPro() || trialLeft() > 0; },
     trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd,
+    useOnce: useOnce, tkLeft: tkLeft,
     activate: activate, acctActivate: acctActivate, status: status, clear: clear,
     norm: norm, sha256hex: sha256hex,
     loadRemote: loadRemote, checkRevoked: checkRevoked, cardMeta: cardMeta,

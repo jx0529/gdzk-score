@@ -1,22 +1,20 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.10",
-  "versionCode": 74,
+  "versionName": "7.18",
+  "versionCode": 82,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
-  "size": 382105,
+  "size": 402647,
   "updatedAt": "2026-12-16",
-  "note": "导出改成先预览再导出；可选手机文件夹保存；已导出 PDF 列表可删除",
-  "apkUrl": "https://aka.doubaocdn.com/s/SIilVXY3sd",
+  "note": "次卡授权上线（永久/自定天数/次卡），刷新授权即刻生效",
+  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "点击「导出 A4 PDF」先看预览，确认后再生成文件",
-    "可选手机里的任意文件夹保存（系统目录选择器），记住上次选择",
-    "预览页列出该文件夹已导出的 PDF，可删除，且会连手机里的原文件一起删",
-    "在系统文件管理里删掉的，列表刷新后同步消失",
-    "导出在本地完成，不经过系统打印，文件名沿用「广东3+证书-2026-…-报考指引」"
+    "次卡上线：一张卡按次数用（如 20 次卡用 20 次完整方案），永久 / 自定义天数 / 次卡三种都支持",
+    "授权码页点「刷新授权」立刻去云端查询并开通，不用等一分钟",
+    "网页版登录不再把手机 App 挤下线，两端各留一台设备"
   ]
 }

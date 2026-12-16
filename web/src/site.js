@@ -516,10 +516,10 @@
   }
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
-  function syncLic(tk) {
+  function syncLic(tk, skipReport) {
     /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
     try {
-      var st0 = LIC.status();
+      var st0 = skipReport ? null : LIC.status();
       if (st0 && st0.active && st0.code) {
         post('/api/activate', { code: LIC.norm(st0.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
       }
@@ -565,23 +565,43 @@
     try { if (window.LIC && LIC.checkRevoked) setTimeout(LIC.checkRevoked, 800); } catch (e) {}
     var tk = getToken();
     if (API_BASE && tk && tk !== 'local' && tk !== 'guest') {
-      apiGet('/api/me?token=' + encodeURIComponent(tk))
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d || !d.ok) {
-            clearLogin(); showMask(); paintUser();
-            if (W.toastMsg) { try { W.toastMsg('这个账号已在另一台设备登录，这里已退出'); } catch (e) {} }
-            return;
-          }
-          var u = getUser() || {};
-          u.name = d.user.name; u.phone = d.user.phone;
-          if (d.user.avatar !== undefined) u.avatar = d.user.avatar;
-          try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
-          paintUser();
-          syncLic(tk);
-        })
-        .catch(function () {});
+      checkSession(tk, true);
     }
+  }
+
+  /* 会话看守：同一账号在别的设备登录（管理员默认只允许一台），这里立刻退出 */
+  var watchTimer = null;
+  function checkSession(tk, first) {
+    apiGet('/api/me?token=' + encodeURIComponent(tk))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) {
+          clearLogin(); showMask(); paintUser();
+          if (d && d.code === 'KICKED' && W.toastMsg) {
+            try { W.toastMsg('这个账号刚在另一台设备登录，这里已退出'); } catch (e) {}
+          }
+          return;
+        }
+        var u = getUser() || {};
+        u.name = d.user.name; u.phone = d.user.phone;
+        if (d.user.avatar !== undefined) u.avatar = d.user.avatar;
+        try { localStorage.setItem(UK, JSON.stringify(u)); } catch (e) {}
+        paintUser();
+        syncLic(tk, !first);          /* 每次轮询都同步一次：管理员远程授权后 1 分钟内自动开通 */
+        if (watchTimer) clearTimeout(watchTimer);
+        watchTimer = setTimeout(function () {
+          var cur = getToken();
+          if (!cur || cur !== tk) return;
+          checkSession(cur, false);
+        }, 60000);
+      })
+      .catch(function () {
+        if (watchTimer) clearTimeout(watchTimer);
+        watchTimer = setTimeout(function () {
+          var cur = getToken();
+          if (cur && cur === tk) checkSession(cur, false);
+        }, 60000);
+      });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

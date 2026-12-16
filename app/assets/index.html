@@ -355,6 +355,9 @@ header{position:relative}
 
 /* 打印 / 导出 PDF */
 #printview{display:none}
+/* 生成 PDF 时固定成 A4 内容宽度，避免手机窄视口把内容拉成长条、页数暴涨 */
+body.printing #printview{width:822px;box-sizing:border-box}
+body.printing #printview .pdoc{width:794px;max-width:794px}
 body.printing #app,body.printing #nav,body.printing #mask,body.printing #sheet,body.printing header{display:none!important}
 body.printing{background:#eef1f6}
 body.printing #printview{display:block;background:#fff;padding:14px}
@@ -369,7 +372,10 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .pvdir .dl{color:#8d97a9;flex:none}
 .pvdir .dp{flex:1;color:#22314e;font-weight:700;word-break:break-all}
 .pvdir .dx{flex:none;color:#2f5cf6;font-weight:700}
-.pvacts{display:flex;gap:9px;margin:12px 0 2px}
+.pvacts{display:flex;gap:9px;margin:12px 0 2px;flex-wrap:wrap}
+.pvacts .expb{flex:1 1 30%}
+.shotwrap{max-height:64vh;overflow:auto;border:1px solid #e2e8f4;border-radius:12px;background:#eef2fa;padding:8px;-webkit-overflow-scrolling:touch}
+.shotwrap img{width:100%;display:block;border-radius:8px;background:#fff}
 .pvfl{margin-top:16px}
 .pvft{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#5a6b86;margin-bottom:2px}
 .pvft .pvr{font-weight:600;color:#2f5cf6}
@@ -380,6 +386,7 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 .pvf-d{flex:none;border:1px solid #f2d4d4;background:#fff6f6;color:#c0392b;font-size:12px;font-weight:700;border-radius:9px;padding:7px 11px}
 .pvfnone{font-size:12px;color:#98a2b3;padding:12px 0}
 .pvtip{font-size:11px;color:#98a2b3;line-height:1.6;margin-top:8px}
+.pvtip .lnk{color:#2f5cf6;font-weight:700;text-decoration:underline}
 .phead{background:linear-gradient(135deg,#1B3F8F,#2f5cf6);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .phead1{font-size:18px;font-weight:800;letter-spacing:.3px}
 .phead2{font-size:11px;opacity:.86;margin-top:3px}
@@ -426,6 +433,8 @@ body.printing #printview{display:block;background:#fff;padding:14px}
   #printview,#printview *{visibility:visible!important}
   #printview{position:absolute;left:0;top:0;width:100%;display:block!important;padding:0}
   @page{size:A4;margin:13mm}
+  body.printing #printview{width:auto}
+  body.printing #printview .pdoc{width:auto;max-width:100%}
   .pdoc{font-size:10.5px}
   .phead{padding:12px 14px}
   .ptab tr.prow{page-break-inside:avoid;break-inside:avoid}
@@ -633,6 +642,31 @@ html.ios circle.spkd{animation:none!important;opacity:1!important}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.5"/><circle cx="12" cy="8.2" r=".9" fill="currentColor" stroke="none"/></svg>
     更多</button>
 </nav>
+
+<button id="chatFab" aria-label="在线客服">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 9 9 0 0 1-3.2-.6L3 21l1.7-5.2a8.3 8.3 0 0 1-.7-3.4A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+  客服
+</button>
+<style>
+#chatFab{position:fixed;right:13px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;display:none;
+  align-items:center;gap:5px;padding:10px 14px;border:0;border-radius:99px;font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:#fff;background:linear-gradient(135deg,#2f5cf6,#5b7cff);box-shadow:0 8px 22px rgba(47,92,246,.35)}
+#chatFab svg{width:16px;height:16px}
+#chatFab:active{transform:scale(.96)}
+body.printing #chatFab{display:none!important}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('chatFab');
+  if(!b) return;
+  var ok=false;
+  try{ ok = !!(window.Android && window.Android.openChat); }catch(e){}
+  if(ok) b.style.display='inline-flex';
+  b.addEventListener('click',function(){
+    try{ if(window.Android && Android.openChat){ Android.openChat(); return; } }catch(e){}
+  });
+})();
+</script>
 
 <div id="printview"></div>
 <div id="mask"></div>
@@ -1248,7 +1282,15 @@ function openPlan(){
   /* ---- 授权判定：前 5 次给完整方案，之后只显示前 10 条 ---- */
   var full=LIC.isPro();
   var trialMsg='';
-  if(!full){
+  var stk=null;
+  try{ stk=LIC.status(); }catch(e){ stk=null; }
+  if(full && stk && stk.ticket){
+    var rest=LIC.useOnce();
+    full=true;                                   /* 本次已扣，本次照样给完整方案 */
+    trialMsg = (rest>0)
+      ? ('次卡：本次已用 1 次，还剩 '+rest+' 次完整方案')
+      : '这是次卡的最后一次完整方案，之后可联系客服续次';
+  }else if(!full){
     var left=LIC.trialLeft();
     if(left>0){
       LIC.trialAdd(); full=true;
@@ -1331,6 +1373,9 @@ function planDocHTML(D){
   return h;
 }
 /* ---------- 导出：先预览内容，确认后再导出 ---------- */
+function isMobileWeb(){
+  try{ return !appBridge() && /Android|iPhone|iPad|iPod|Mobile|HarmonyOS|MicroMessenger|UCBrowser|MiuiBrowser/i.test(navigator.userAgent||''); }catch(e){ return false; }
+}
 function appBridge(){ try{ return (window.Android && window.Android.savePdf) ? window.Android : null; }catch(e){ return null; } }
 function appExportDir(){
   var A=appBridge(); if(!A) return '浏览器下载目录';
@@ -1366,14 +1411,23 @@ function openExportPreview(){
     return;
   }
   var A=appBridge();
-  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):'浏览器下载目录';
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):(isMobileWeb()?'系统打印 → 另存为 PDF':'浏览器下载目录');
   var h='<h3>导出前预览</h3>'
-   +'<div class="pvnote">下面是导出的 A4 表格实际内容，共 <b>'+D.pick.length+'</b> 条志愿。看完没问题点底部「确认导出」。</div>'
+   +'<div class="pvnote">'+(A?'下面是导出的 A4 表格实际内容':'下面是导出内容预览')
+     +'，共 <b>'+D.pick.length+'</b> 条志愿。'
+     +(A?'看完没问题点底部「确认导出」。':(isMobileWeb()
+        ?'看完没问题点底部「系统打印存 PDF」，在打印界面里选「另存为 PDF」就存进手机了。'
+        :'看完没问题点底部「确认导出」，会直接下载 PDF 文件。'))+'</div>'
    +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
    +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
    +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
    +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
-   +'<button class="expb pri" data-pvgo="1">确认导出 PDF</button></div>';
+   +(!A?'<button class="expb" data-pvimg="1">存成图片</button>':'')
+   +((!A&&isMobileWeb())
+      ?'<button class="expb pri" data-pvprint="1">系统打印存 PDF</button>'
+      :'<button class="expb pri" data-pvgo="1">'+(A?'确认导出 PDF':'确认导出 PDF')+'</button>')
+   +'</div>'
+   +((!A&&isMobileWeb())?'<div class="pvtip">打印界面没弹出来？<span class="lnk" data-pvgo2="1">改用网页直接生成 PDF 文件</span></div>':'');
   if(A){
     h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
       +'<div id="pvFiles"></div>'
@@ -1425,9 +1479,122 @@ function buildPdf(el){
     return pdf;
   });
 }
+function isInAppBrowser(){
+  try{ return /MicroMessenger|QQ\/|Weibo|DingTalk|AlipayClient|baiduboxapp|FBAN|Instagram/i.test(navigator.userAgent||''); }catch(e){ return false; }
+}
+function printPdf(){
+  var D=planData(); if(!D) return;
+  if(isInAppBrowser()){
+    openSheet('<h3>这里调不起打印</h3><div class="note" style="margin-top:10px;line-height:1.8">你现在是在 App 内打开的网页（微信/QQ 这类），它们不给网页调系统打印。<br><br>两个办法：<br>1. 点右上角「···」→ <b>用浏览器打开</b>，再点导出就行；<br>2. 或者下面直接<b>存成图片</b>，长按保存到相册。</div>'
+      +'<div class="pvacts"><button class="expb" data-pvcancel="1">知道了</button>'
+      +'<button class="expb pri" data-pvimg="1">存成图片</button></div>');
+    return;
+  }
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  var rawTitle=document.title;
+  try{ document.title=title; }catch(e){}
+  window.__pvPrinting=true;
+  _pdfTip('正在调起打印…',true);
+  var restored=false;
+  function restore(){
+    if(restored) return; restored=true;
+    try{ document.title=rawTitle; }catch(e){}
+    window.__pvPrinting=false;
+    window.__printDone();
+  }
+  window.onafterprint=function(){ window.onafterprint=null; restore(); };
+  setTimeout(function(){
+    try{ window.print(); }catch(e){ restore(); }
+  },150);
+  setTimeout(restore,25000);
+}
+function exportPdfMobile(){
+  var D=planData(); if(!D) return;
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  _pdfTip('正在生成 PDF，约 10 秒，请别关页面…',true);
+  var title=shotTitle();
+  buildPdf(el.querySelector('.pdoc')).then(function(pdf){
+    var n=pdf.getNumberOfPages();
+    var data='';
+    try{ data=pdf.output('datauristring'); }catch(e){}
+    window.__lastPdf={data:data,name:title+'.pdf',pages:n};
+    window.__printDone();
+    showPdfDone(n);
+    setTimeout(tryDownloadPdf,260);
+  }).catch(function(){
+    window.__printDone();
+    _pdfTip('生成失败，可试「系统打印」或「存成图片」');
+  });
+}
+function tryDownloadPdf(){
+  var o=window.__lastPdf;
+  if(!o||!o.data){ _pdfTip('没有可下载的 PDF'); return; }
+  try{
+    var arr=o.data.split(','), b64=arr[arr.length-1];
+    var bin=atob(b64), u8=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));
+    var a=document.createElement('a');
+    a.href=url; a.download=o.name; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },12000);
+    _pdfTip('已生成 '+o.pages+' 页 PDF，请看浏览器下载列表');
+  }catch(e){
+    _pdfTip('这台浏览器不让网页下载文件，请用「系统打印」或「存成图片」');
+  }
+}
+function pdfParts(){
+  var o=window.__lastPdf;
+  if(!o||!o.data) return null;
+  try{
+    var arr=o.data.split(','), bin=atob(arr[arr.length-1]);
+    var u8=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    return {o:o,u8:u8};
+  }catch(e){ return null; }
+}
+function sharePdf(){
+  var p2=pdfParts();
+  if(!p2){ _pdfTip('没有可分享的 PDF'); return; }
+  try{
+    var f=new File([p2.u8],p2.o.name,{type:'application/pdf'});
+    if(navigator.canShare && navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:p2.o.name});
+    }else{
+      _pdfTip('这台浏览器不支持分享，试试「保存 PDF 文件」');
+    }
+  }catch(e){ _pdfTip('分享失败，试试「保存 PDF 文件」'); }
+}
+function openPdfView(){
+  var p2=pdfParts();
+  if(!p2){ _pdfTip('没有可打开的 PDF'); return; }
+  try{
+    var url=URL.createObjectURL(new Blob([p2.u8],{type:'application/pdf'}));
+    window.open(url,'_blank');
+  }catch(e){ _pdfTip('打不开新窗口，试试「系统打印」'); }
+}
+function showPdfDone(n){
+  var o=window.__lastPdf||{};
+  var h='<h3>PDF 已生成</h3>'
+   +'<div class="note" style="line-height:1.8;margin-top:8px">共 <b>'+n+'</b> 页 A4 · <b>'+esc(o.name||'')+'</b><br>'
+   +'手机浏览器拦网页存文件是常事，下面四条路总有一条能成。</div>'
+   +'<div class="pvacts"><button class="expb pri" data-shotdl2="1">保存 PDF 文件</button>'
+   +'<button class="expb" data-pvshare="1">分享保存</button></div>'
+   +'<div class="pvacts"><button class="expb" data-pvopen="1">浏览器打开</button>'
+   +'<button class="expb" data-pvprint="1">系统打印</button>'
+   +'<button class="expb" data-pvimg="1">存成图片</button></div>'
+   +'<div class="pvtip">① 保存后去通知栏/文件管理的 Download 里看；② 分享里选「保存到文件」最稳；③ 浏览器打开后右上角可以下载；④ 全不行就用「存成图片」长按保存。</div>';
+  openSheet(h);
+}
 function doExportPdf(){
   var D=planData(); if(!D) return;
   var A=appBridge();
+  if(!A && isMobileWeb()){ printPdf(); return; }
   if(A && !appExportDir()){
     window.__pvPendingExport=true;
     setTimeout(function(){ window.__pvPendingExport=false; },15000);
@@ -1496,6 +1663,55 @@ function _wmFoot(cv){
     return nc;
   }catch(e){ return cv; }
 }
+function shotTitle(){
+  return ('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
+}
+function genShotJpeg(){
+  var D=planData();
+  if(!D) return Promise.reject(new Error('no plan'));
+  var el=document.getElementById('printview');
+  el.innerHTML=planDocHTML(D);
+  document.body.classList.add('printing');
+  _pdfTip('正在生成图片，约 10 秒，请别关页面…',true);
+  return ensurePdfLibs().then(function(){
+    return html2canvas(el.querySelector('.pdoc'),{scale:(isMobileWeb()?1.2:1.5),backgroundColor:'#ffffff',useCORS:true,logging:false});
+  }).then(function(cv){
+    _wm(cv);
+    var out=_wmFoot(cv);
+    window.__printDone();
+    return out.toDataURL('image/jpeg',0.88);
+  }).catch(function(e){
+    window.__printDone();
+    throw e;
+  });
+}
+function showShot(b64){
+  window.__lastShot=b64;
+  _pdfTip('图片已生成，长按即可保存');
+  var h='<h3>长图已生成</h3>'
+   +'<div class="shotwrap"><img src="'+b64+'" alt="报考指引长图"></div>'
+   +'<div class="pvtip" style="margin-top:10px">手机浏览器一般不允许网页直接存文件：<b>长按上面这张图 → 保存图片</b>，就到相册里了。</div>'
+   +'<div class="pvacts"><button class="expb" data-pvcancel="1">关闭</button>'
+   +'<button class="expb pri" data-shotdl="1">再试一次下载</button></div>';
+  openSheet(h);
+}
+function shotDownload(){
+  var b64=window.__lastShot;
+  if(!b64){ _pdfTip('没有可下载的图片'); return; }
+  try{
+    var arr=b64.split(','), mime=(arr[0].match(/:(.*?);/)||[,'image/jpeg'])[1], bin=atob(arr[1]);
+    var u8=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([u8],{type:mime}));
+    var a=document.createElement('a');
+    a.href=url; a.download=shotTitle()+'.jpg'; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} },8000);
+    _pdfTip('已开始下载；若没反应就长按图片保存');
+  }catch(e){
+    _pdfTip('这台浏览器不支持下载，请长按图片保存');
+  }
+}
 function exportPlanImg(){
   var D=planData(); if(!D) return;
   if(!LIC.isPro()){
@@ -1503,32 +1719,15 @@ function exportPlanImg(){
       +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
     return;
   }
-  var el=document.getElementById('printview');
-  el.innerHTML=planDocHTML(D);
-  document.body.classList.add('printing');
-  _pdfTip('正在生成长图…',true);
-  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
-  ensurePdfLibs().then(function(){
-    return html2canvas(el.querySelector('.pdoc'),{scale:1.5,backgroundColor:'#ffffff',logging:false});
-  }).then(function(cv){
-    _wm(cv);
-    var out=_wmFoot(cv);
-    var b64=out.toDataURL('image/jpeg',0.9);
-    _pdfTip('长图已生成');
-    window.__printDone();
-    try{
-      if(window.Android && window.Android.saveImage){
-        window.__clbSaved=function(id,res){ _pdfTip(res==='ok'?'已保存到相册':'保存失败，可试导出 PDF'); };
-        window.Android.saveImage(b64,'plan');
-        return;
-      }
-    }catch(e){}
-    try{
-      var a=document.createElement('a'); a.href=b64; a.download=title+'.jpg';
-      document.body.appendChild(a); a.click(); a.remove();
-    }catch(e2){ _pdfTip('生成失败，可试导出 PDF'); }
+  var A=appBridge();
+  genShotJpeg().then(function(b64){
+    if(A && A.saveImage){
+      window.__clbSaved=function(id,res){ _pdfTip(res==='ok'?'已保存到相册':'保存失败，可长按图片保存'); };
+      try{ A.saveImage(b64,'plan'); return; }catch(e){}
+    }
+    showShot(b64);
   }).catch(function(){
-    window.__printDone(); _pdfTip('长图生成失败，改用导出 PDF');
+    _pdfTip('生成失败：可试试「系统打印存 PDF」，或稍后再点');
   });
 }
 
@@ -1544,7 +1743,7 @@ var _pdfLibs=null;
 function ensurePdfLibs(){
   if(window.html2canvas && window.jspdf) return Promise.resolve();
   if(_pdfLibs) return _pdfLibs;
-  var _lb=(window.Android?'file:///android_asset/lib/':'https://xinyu828.asia/lib/');
+  var _lb=((location.protocol==='file:')||(window.Android&&window.Android.savePdf))?'file:///android_asset/lib/':'https://xinyu828.asia/lib/';
   _pdfLibs=_ldjs(_lb+'html2canvas.min.js')
     .then(function(){ return _ldjs(_lb+'jspdf.umd.min.js'); })
     .catch(function(e){ _pdfLibs=null; throw e; });
@@ -1561,6 +1760,8 @@ function _pdfTip(txt,keep){
   if(!keep){ clearTimeout(_pdfTip._t); _pdfTip._t=setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },2800); }
 }
 window.webExportPdf=webExportPdf;
+/* 提前把生成库拉下来，等用户点导出时不用干等 */
+setTimeout(function(){ try{ ensurePdfLibs().then(function(){},function(){}); }catch(e){} }, 2200);
 function webExportPdf(title){
   var el=document.querySelector('#printview .pdoc');
   if(!el){ window.__printDone(); return; }
@@ -2379,23 +2580,126 @@ function blurPlan(D){
   o.pick=D.pick;
   return o;
 }
+function openClaim(){
+  var old=document.getElementById('claimBox'); if(old) old.remove();
+  var d=document.createElement('div');
+  d.id='claimBox';
+  d.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(12,24,50,.42);display:flex;align-items:center;justify-content:center;padding:22px';
+  d.innerHTML='<div style="width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(10,25,60,.28)">'
+    +'<div style="font-size:16.5px;font-weight:800;color:#17213a">绑定购买手机号</div>'
+    +'<div style="font-size:13px;line-height:1.75;color:#5a6880;margin-top:8px">填你下单时留的手机号，云端有你名下的授权码就会自动开通，不用再粘贴卡密。</div>'
+    +'<input id="claimPh" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" style="width:100%;margin-top:13px;padding:12px 13px;border:1px solid #dfe6f2;border-radius:12px;font-size:15px;color:#17213a;outline:none;box-sizing:border-box">'
+    +'<div id="claimMsg" style="font-size:12.5px;color:#e0453a;min-height:17px;margin-top:7px"></div>'
+    +'<button id="claimGo" style="width:100%;margin-top:4px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#2f5cf6,#5b7cff);color:#fff;font-size:15px;font-weight:700">立即开通</button>'
+    +'<button id="claimNo" style="width:100%;margin-top:9px;padding:11px;border:1px solid #e6ebf5;border-radius:12px;background:#fff;color:#5a6880;font-size:14px">先不用</button>'
+    +'</div>';
+  document.body.appendChild(d);
+  var inp=document.getElementById('claimPh'); setTimeout(function(){ try{inp.focus();}catch(e){} },80);
+  function close(){ d.remove(); }
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  document.getElementById('claimNo').onclick=close;
+  document.getElementById('claimGo').onclick=function(){
+    var v=(document.getElementById('claimPh').value||'').replace(/\D/g,'');
+    var msg=document.getElementById('claimMsg');
+    if(!/^1\d{10}$/.test(v)){ msg.textContent='手机号格式不对，请检查'; return; }
+    msg.style.color='#5a6880'; msg.textContent='正在核对…';
+    var go=document.getElementById('claimGo'); go.disabled=true;
+    (window.ACC && ACC.claimPhone ? ACC.claimPhone(v) : Promise.resolve({ok:false,msg:'版本太旧，请更新'}))
+      .then(function(r){
+        go.disabled=false;
+        if(!r || !r.ok){ msg.style.color='#e0453a'; msg.textContent=(r&&r.msg)||'网络不太好，稍后再试'; return; }
+        if(r.active){ close(); try{ render(); }catch(e){} toast('授权已开通，感谢支持'); }
+        else { msg.style.color='#1f7a3f'; msg.textContent='已登记，管理员开通后本机自动生效（约 1 分钟）'; setTimeout(close,1800); }
+      });
+  };
+}
+
+function _tip(m){
+  try{ if(typeof toast==='function'){ toast(m); return; } }catch(e){}
+  try{ if(window.toast){ window.toast(m); return; } }catch(e){}
+  try{
+    var d=document.createElement('div');
+    d.textContent=m;
+    d.style.cssText='position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:99999;background:rgba(18,26,40,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:20px;max-width:80vw';
+    document.body.appendChild(d); setTimeout(function(){d.remove();},1800);
+  }catch(e){}
+}
+function licRefresh(btn){
+  if(!(window.ACC && ACC.refreshLic)){ _tip('版本太旧，请更新后再试'); return; }
+  var old=btn.textContent;
+  btn.disabled=true; btn.textContent='检测中…';
+  var back=function(){ btn.disabled=false; btn.textContent=old; };
+  ACC.refreshLic().then(function(r){
+    back();
+    if(r && r.ok){ try{ render(); }catch(e){} _tip('已获取授权，感谢支持'); }
+    else { try{ render(); }catch(e){} _tip((r&&r.msg)||'还没查到授权'); }
+  }).catch(function(){ back(); _tip('网络不太好，稍后再试'); });
+}
+
+function openRebind(){
+  var old=document.getElementById('rebindBox'); if(old) old.remove();
+  var d=document.createElement('div');
+  d.id='rebindBox';
+  d.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(12,24,50,.42);display:flex;align-items:center;justify-content:center;padding:22px';
+  d.innerHTML='<div style="width:100%;max-width:334px;background:#fff;border-radius:18px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(10,25,60,.28)">'
+    +'<div style="font-size:16.5px;font-weight:800;color:#17213a">申请换绑到当前账号</div>'
+    +'<div style="font-size:13px;line-height:1.75;color:#5a6880;margin-top:8px">用 A 手机号买的卡，想用 B 手机号登录使用？登好 B 账号后在这里填：买卡时用的手机号（或直接填 20 位卡密），管理员同意后自动换绑过来。</div>'
+    +'<input id="rbFrom" inputmode="numeric" maxlength="11" placeholder="买卡时的手机号（可留空）" style="width:100%;margin-top:13px;padding:12px 13px;border:1px solid #dfe6f2;border-radius:12px;font-size:15px;color:#17213a;outline:none;box-sizing:border-box">'
+    +'<input id="rbCode" maxlength="24" placeholder="或粘贴 20 位卡密（可留空）" autocapitalize="characters" spellcheck="false" style="width:100%;margin-top:9px;padding:12px 13px;border:1px solid #dfe6f2;border-radius:12px;font-size:15px;color:#17213a;outline:none;box-sizing:border-box;letter-spacing:.5px">'
+    +'<div id="rbMsg" style="font-size:12.5px;color:#e0453a;min-height:17px;margin-top:7px"></div>'
+    +'<button id="rbGo" style="width:100%;margin-top:4px;padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#2f5cf6,#5b7cff);color:#fff;font-size:15px;font-weight:700">提交申请</button>'
+    +'<button id="rbNo" style="width:100%;margin-top:9px;padding:11px;border:1px solid #e6ebf5;border-radius:12px;background:#fff;color:#5a6880;font-size:14px">先不用</button>'
+    +'</div>';
+  document.body.appendChild(d);
+  function close(){ d.remove(); }
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  document.getElementById('rbNo').onclick=close;
+  document.getElementById('rbGo').onclick=function(){
+    var from=(document.getElementById('rbFrom').value||'').replace(/\D/g,'');
+    var cd=(document.getElementById('rbCode').value||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+    var msg=document.getElementById('rbMsg');
+    if(!from && !cd){ msg.style.color='#e0453a'; msg.textContent='手机号或卡密至少填一项'; return; }
+    if(from && !/^1\d{10}$/.test(from)){ msg.style.color='#e0453a'; msg.textContent='手机号格式不对'; return; }
+    if(cd && cd.length!==20){ msg.style.color='#e0453a'; msg.textContent='卡密应为 20 位'; return; }
+    msg.style.color='#5a6880'; msg.textContent='正在提交…';
+    var go=document.getElementById('rbGo'); go.disabled=true;
+    (window.ACC && ACC.rebindRequest ? ACC.rebindRequest(from, cd) : Promise.resolve({ok:false,msg:'版本太旧，请更新'}))
+      .then(function(r){
+        go.disabled=false;
+        if(!r || !r.ok){ msg.style.color='#e0453a'; msg.textContent=(r&&r.msg)||'提交失败，稍后再试'; return; }
+        msg.style.color='#1f7a3f'; msg.textContent='已提交，管理员同意后 1 分钟内自动生效';
+        setTimeout(close,1800);
+      });
+  };
+}
+
 function licCardHTML(){
   var stt=null;
   try{ stt=LIC.status(); }catch(e){}
   var act=!!(stt&&stt.active);
   var h='<div class="card" id="liccard"><h2>授权码</h2>';
   if(act){
-    h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+' 00:00，完整功能已开放'))
+    h+='<div class="licon">'+(stt.ticket
+      ? ('次卡授权：还剩 '+stt.left+' 次完整方案（共 '+stt.total+' 次）')
+      : (stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+' 00:00，完整功能已开放')))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
       +(stt.atStr?('<div class="note" style="margin-top:6px;font-size:11.5px;opacity:.75">激活时间 '+stt.atStr+'</div>'):'')
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
+    if(stt && stt.ticket && stt.left===0){
+      h+='<div class="note" style="color:#c53030">这张次卡的次数已经用完了，联系客服可以续次。</div>';
+    }
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
-      +'<div class="licfree">还可完整使用 '+LIC.trialLeft()+' 次方案</div>'
+      +'<div class="licfree" style="display:flex;align-items:center;justify-content:space-between;gap:10px">'
+      +'<span>还可完整使用 '+LIC.trialLeft()+' 次方案</span>'
+      +'<button data-licrefresh="1" style="border:1px solid #cdd9f2;background:#fff;color:#2f5cf6;font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:20px;white-space:nowrap">刷新授权</button>'
+      +'</div>'
       +'<input id="licIn" class="licinput" placeholder="粘贴授权码" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">'
       +'<button class="licbtn" data-licok="1">激活</button>'
       +'<button class="licbuy" data-buy="1">获取授权码 · ¥4 起</button>'
+      +'<button class="licghost" data-claim="1" style="margin-top:9px">已购买但没生效？绑定手机号自助开通</button>'
+      +'<button class="licghost" data-rebind="1" style="margin-top:7px">卡密在别的手机号？申请换绑到当前账号</button>'
       +'<div class="note" style="margin-top:10px">授权码与版本无关：以后升级软件，同一个码照样有效。</div>';
   }
   return h+'</div>';
@@ -3242,6 +3546,12 @@ app.addEventListener('click',function(e){
   if(payb){ doPay(payb.dataset.pay); return; }
   var licok=t.closest('[data-licok]');
   if(licok){ licActivate(); return; }
+  var claimb=t.closest('[data-claim]');
+  if(claimb){ openClaim(); return; }
+  var rbnd=t.closest('[data-rebind]');
+  if(rbnd){ openRebind(); return; }
+  var lref=t.closest('[data-licrefresh]');
+  if(lref){ licRefresh(lref); return; }
   var licclr=t.closest('[data-licclr]');
   if(licclr){ licClear(); return; }
   var licdo=t.closest('[data-licdo]');
@@ -3380,6 +3690,20 @@ sheet.addEventListener('click',function(e){
     if(scx.closest('.blurme')){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
     scx.parentNode.classList.toggle('open'); return;
   }
+  var shotdl=t.closest('[data-shotdl]');
+  if(shotdl){ shotDownload(); return; }
+  var sdl2=t.closest('[data-shotdl2]');
+  if(sdl2){ tryDownloadPdf(); return; }
+  var pvsh=t.closest('[data-pvshare]');
+  if(pvsh){ sharePdf(); return; }
+  var pvop=t.closest('[data-pvopen]');
+  if(pvop){ openPdfView(); return; }
+  var pvpr=t.closest('[data-pvprint]');
+  if(pvpr){ printPdf(); return; }
+  var pvgo2=t.closest('[data-pvgo2]');
+  if(pvgo2){ exportPdfMobile(); return; }
+  var pvimg=t.closest('[data-pvimg]');
+  if(pvimg){ genShotJpeg().then(showShot).catch(function(){ _pdfTip('生成失败，可试试系统打印'); }); return; }
   var pvgo=t.closest('[data-pvgo]');
   if(pvgo){ doExportPdf(); return; }
   var pvc=t.closest('[data-pvcancel]');
@@ -3431,6 +3755,12 @@ sheet.addEventListener('click',function(e){
   if(spay){ doPay(spay.dataset.pay); return; }
   var sok=t.closest('[data-licok]');
   if(sok){ licActivate(); return; }
+  var sclm=t.closest('[data-claim]');
+  if(sclm){ openClaim(); return; }
+  var srb=t.closest('[data-rebind]');
+  if(srb){ openRebind(); return; }
+  var sref=t.closest('[data-licrefresh]');
+  if(sref){ licRefresh(sref); return; }
   var scolr=t.closest('[data-licclr]');
   if(scolr){ licClear(); return; }
   var pbk3=t.closest('[data-planback]');

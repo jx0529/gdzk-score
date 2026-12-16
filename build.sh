@@ -37,7 +37,7 @@ echo "[2/6] aapt2 link"
 
 echo "[3/6] javac"
 javac -source 8 -target 8 -nowarn -classpath "$AJ" -d build/classes \
-  java/com/gdzk/score/MainActivity.java gen/com/gdzk/score/R.java
+  java/com/gdzk/score/*.java gen/com/gdzk/score/R.java
 
 echo "[4/6] d8"
 java -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 \

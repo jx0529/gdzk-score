@@ -1288,8 +1288,8 @@ function openPlan(){
     var rest=LIC.useOnce();
     full=true;                                   /* 本次已扣，本次照样给完整方案 */
     trialMsg = (rest>0)
-      ? ('次卡：本次已用 1 次，还剩 '+rest+' 次完整方案')
-      : '这是次卡的最后一次完整方案，之后可联系客服续次';
+      ? ('限次授权：本次已用 1 次，还剩 '+rest+' 次完整方案')
+      : '这是限次卡的最后一次完整方案，之后可联系客服续次';
   }else if(!full){
     var left=LIC.trialLeft();
     if(left>0){
@@ -2679,16 +2679,18 @@ function licCardHTML(){
   var act=!!(stt&&stt.active);
   var h='<div class="card" id="liccard"><h2>授权码</h2>';
   if(act){
-    h+='<div class="licon">'+(stt.ticket
-      ? ('次卡授权：还剩 '+stt.left+' 次完整方案（共 '+stt.total+' 次）')
-      : (stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+' 00:00，完整功能已开放')))
+    h+='<div class="licon">'+(stt.both
+      ? ('限时+限次授权：还剩 '+stt.left+' 次（共 '+stt.total+' 次）· 有效期至 '+stt.exp+' 00:00')
+      : (stt.ticket
+        ? ('限次授权：还剩 '+stt.left+' 次完整方案（共 '+stt.total+' 次），不限时间')
+        : (stt.forever?'永久授权，完整功能已开放':('限时授权：有效期至 '+stt.exp+' 00:00，不限次数，完整功能已开放'))))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
       +(stt.atStr?('<div class="note" style="margin-top:6px;font-size:11.5px;opacity:.75">激活时间 '+stt.atStr+'</div>'):'')
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
     if(stt && stt.ticket && stt.left===0){
-      h+='<div class="note" style="color:#c53030">这张次卡的次数已经用完了，联系客服可以续次。</div>';
+      h+='<div class="note" style="color:#c53030">这张限次卡的次数已经用完了，联系客服可以续次。</div>';
     }
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
       +'<div class="licfree" style="display:flex;align-items:center;justify-content:space-between;gap:10px">'

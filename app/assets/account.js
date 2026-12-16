@@ -263,7 +263,10 @@
     var pwd = document.getElementById('acPwd').value || '';
     err.textContent = '';
     if (!/^1[3-9]\d{9}$/.test(phone)) { err.textContent = '手机号填 11 位数字'; return; }
-    if (pwd.length < 6) { err.textContent = '密码至少 6 位'; return; }
+    if (mode === 'reg') {
+      var w0 = pwdWeak(pwd);
+      if (w0) { err.textContent = '密码要' + w0 + '（不少于 6 位，含大写、小写、数字）'; return; }
+    } else if (pwd.length < 6) { err.textContent = '密码至少 6 位'; return; }
     if (mode === 'reg' && !name) { err.textContent = '请填姓名'; return; }
 
     go.disabled = true;
@@ -283,6 +286,7 @@
         toast('已登录' + ((d.user && d.user.name) ? '：' + d.user.name : ''));
         syncLic(d.token);
         watchSession(d.token);
+        if (d.needPwd) setTimeout(function () { try { forcePwd(d.token, pwd); } catch (e) {} }, 400);
       })
       .catch(function () {
         go.disabled = false;
@@ -579,6 +583,11 @@
       try { pullLic(cur); } catch (e) {}          /* 授权/收回都能在 1 分钟内自动生效 */
       get('/api/me?token=' + encodeURIComponent(cur)).then(function (d) {
         if (d && d.ok && d.revoked) { try { showRevoked(d.revoked); } catch (e) {} }
+        if (d && d.ok) {
+          if (d.banned) { try { showBanned(d.banned); } catch (e) {} }
+          else { try { hideBanned(); } catch (e) {} }
+          if (d.needPwd) { try { forcePwd(cur, ''); } catch (e) {} }
+        }
         if (d && d.ok === false && d.code === 'KICKED') {
           clearLogin(); saveLogin('guest', { name: '游客', phone: '' });
           paint();
@@ -593,6 +602,123 @@
     };
     watchTimer = setTimeout(tick, 8000);
   }
+
+  /* ---------------- 密码强度：不少于 6 位，且含大写、小写、数字 ---------------- */
+  function pwdWeak(s) {
+    s = String(s || '');
+    if (s.length < 6) return '密码至少 6 位';
+    if (!/[A-Z]/.test(s)) return '要带一个大写字母';
+    if (!/[a-z]/.test(s)) return '要带一个小写字母';
+    if (!/[0-9]/.test(s)) return '要带一个数字';
+    return '';
+  }
+  window.__pwdWeak = pwdWeak;
+
+  /* ---------------- 强制改密：密码不合规，改完才能继续用 ---------------- */
+  var FPW_ID = 'gdzk_forcepwd';
+  function forcePwd(tk, knownOld) {
+    if (document.getElementById(FPW_ID)) return;
+    var d = document.createElement('div');
+    d.id = FPW_ID;
+    d.style.cssText = 'position:fixed;inset:0;z-index:99997;background:#f4f7fc;display:flex;'
+      + 'align-items:center;justify-content:center;padding:20px';
+    d.innerHTML = '<div style="width:100%;max-width:348px;background:#fff;border-radius:18px;padding:20px 18px 16px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.16)">'
+      + '<div style="font-size:16.5px;font-weight:800;color:#17213a">先把密码改成安全密码</div>'
+      + '<div style="font-size:12.8px;line-height:1.8;color:#5a6880;margin-top:8px">'
+      + '为了账号安全，密码要求：<b>不少于 6 位，同时包含大写字母、小写字母和数字</b>。<br>'
+      + '例如 <b>Gdzk2026</b>。改完就能继续用。</div>'
+      + '<input id="fpOld" placeholder="当前密码' + (knownOld ? '（已自动带入）' : '') + '" type="password" '
+      + 'value="' + (knownOld ? String(knownOld).replace(/"/g, '&quot;') : '') + '" autocomplete="off" '
+      + 'style="width:100%;margin-top:12px;padding:11px 12px;border:1px solid #e2e9f5;border-radius:11px;'
+      + 'background:#f7f9fd;font:inherit;font-size:14.5px;color:#17213a;outline:none">'
+      + '<input id="fpNew" placeholder="新密码，如 Gdzk2026" type="password" autocomplete="off" '
+      + 'style="width:100%;margin-top:8px;padding:11px 12px;border:1px solid #e2e9f5;border-radius:11px;'
+      + 'background:#f7f9fd;font:inherit;font-size:14.5px;color:#17213a;outline:none">'
+      + '<input id="fpNew2" placeholder="再输一次新密码" type="password" autocomplete="off" '
+      + 'style="width:100%;margin-top:8px;padding:11px 12px;border:1px solid #e2e9f5;border-radius:11px;'
+      + 'background:#f7f9fd;font:inherit;font-size:14.5px;color:#17213a;outline:none">'
+      + '<div id="fpErr" style="min-height:17px;font-size:12px;color:#c53030;margin-top:7px"></div>'
+      + '<button id="fpGo" style="width:100%;padding:12px;border:0;border-radius:12px;'
+      + 'background:linear-gradient(135deg,#2f5cf6,#5b7cff);color:#fff;font:inherit;font-size:15px;font-weight:700">'
+      + '确认修改并继续</button>'
+      + '</div>';
+    document.body.appendChild(d);
+    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    var oldI = d.querySelector('#fpOld'), n1 = d.querySelector('#fpNew'), n2 = d.querySelector('#fpNew2');
+    var errB = d.querySelector('#fpErr'), goB = d.querySelector('#fpGo');
+    goB.addEventListener('click', function () {
+      var oldV = oldI.value || '', nv = n1.value || '', nv2 = n2.value || '';
+      var w = pwdWeak(nv);
+      if (!oldV) { errB.textContent = '请填当前密码'; return; }
+      if (w) { errB.textContent = '新密码不合规：' + w; return; }
+      if (nv !== nv2) { errB.textContent = '两次输入的新密码不一样'; return; }
+      goB.disabled = true; goB.textContent = '提交中…';
+      post('/api/pwd', { token: tk, old: oldV, new: nv }).then(function (r) {
+        goB.disabled = false; goB.textContent = '确认修改并继续';
+        if (!r || !r.ok) { errB.textContent = (r && r.msg) || '修改失败，稍后再试'; return; }
+        d.remove();
+        try { document.body.style.overflow = ''; } catch (e) {}
+        toast('密码已更新');
+      }).catch(function () {
+        goB.disabled = false; goB.textContent = '确认修改并继续';
+        errB.textContent = '连不上服务器，检查网络后重试';
+      });
+    });
+  }
+  window.__forcePwd = forcePwd;
+
+  /* ---------------- 账号被封禁：全站停用，只留客服 ---------------- */
+  var BAN_ID = 'gdzk_banmask';
+  function hideBanned() {
+    var d = document.getElementById(BAN_ID);
+    if (d) d.remove();
+    try { document.body.style.overflow = ''; } catch (e) {}
+  }
+  function showBanned(info) {
+    if (document.getElementById(BAN_ID)) return;
+    var at = '';
+    try {
+      var ts = Number((info && info.at) || 0);
+      if (ts) {
+        var dd = new Date(ts);
+        var pp = function (n) { return (n < 10 ? '0' : '') + n; };
+        at = dd.getFullYear() + '-' + pp(dd.getMonth() + 1) + '-' + pp(dd.getDate()) + ' ' + pp(dd.getHours()) + ':' + pp(dd.getMinutes());
+      }
+    } catch (e) {}
+    var why = String((info && info.reason) || '账号异常');
+    var d = document.createElement('div');
+    d.id = BAN_ID;
+    d.style.cssText = 'position:fixed;inset:0;z-index:99998;background:#f4f7fc;'
+      + 'display:flex;align-items:center;justify-content:center;padding:22px';
+    d.innerHTML = '<div style="width:100%;max-width:340px;background:#fff;border-radius:18px;padding:22px 20px 18px;'
+      + 'box-shadow:0 24px 60px rgba(10,25,60,.16);text-align:center">'
+      + '<div style="width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:#fdecec;'
+      + 'display:flex;align-items:center;justify-content:center;font-size:26px;color:#d33">!</div>'
+      + '<div style="font-size:17px;font-weight:800;color:#17213a">账号已被封禁</div>'
+      + '<div style="font-size:13.5px;line-height:1.85;color:#4a5872;margin-top:9px">'
+      + '这个账号目前不能使用查分数、看方案、导出等功能。<br>'
+      + '封禁原因：<b style="color:#b91c1c">' + why + '</b>'
+      + (at ? ('<br>封禁时间：' + at) : '')
+      + '<br><br>如果觉得是误封，可以在下面联系客服申诉，管理员解封后这里会自动恢复。'
+      + '</div>'
+      + '<button data-chat="1" style="width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;'
+      + 'background:linear-gradient(135deg,#2f5cf6,#5b7cff);color:#fff;font:inherit;font-size:15px;font-weight:700">'
+      + '联系客服申诉</button>'
+      + '<div style="font-size:11.5px;color:#98a4b8;margin-top:10px">每 45 秒自动检查一次，解封后无需重装</div>'
+      + '</div>';
+    document.body.appendChild(d);
+    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (b && b.hasAttribute('data-chat')) {
+        try { if (window.Android && Android.openChat) { Android.openChat(); return; } } catch (x) {}
+        try { if (window.Native && Native.openChat) Native.openChat(); } catch (x) {}
+      }
+    });
+  }
+  window.__showBanned = showBanned;
+  window.__hideBanned = hideBanned;
 
   /* ---------------- 卡密被移除后的提示 ---------------- */
   function showRevoked(rev) {

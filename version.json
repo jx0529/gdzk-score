@@ -1,20 +1,21 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.19",
-  "versionCode": 83,
+  "versionName": "7.21",
+  "versionCode": 85,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 402647,
   "updatedAt": "2026-12-16",
-  "note": "去掉手动同步授权码，App 与网页版登录同一账号即自动同步",
+  "note": "密码强制升级：老账号登录后必须改成「不小 6 位 + 大小写 + 数字」的密码",
   "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "授权码不用再手动同步：App 和网页版登录同一个账号，授权状态自动同步",
-    "说明页去掉「同步授权码到网页版」按钮，只保留「打开网页版」",
-    "根域名 xinyu828.asia 首页换成最新版，下载按钮给最新安装包并显示版本号"
+    "密码新规则：不少于 6 位，且同时包含大写字母、小写字母和数字（例：Gdzk2026）",
+    "密码不合规的账号，登录后会被强制要求改密，改完才能继续用",
+    "注册、管理员重置密码都按这套规则校验",
+    "账号被封禁时网页与 App 全站停用，只保留客服申诉入口"
   ]
 }

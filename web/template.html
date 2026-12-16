@@ -1312,7 +1312,7 @@ function openPlan(){
   var _st0=LIC.status();
   if(_st0 && _st0.ticket && full){
     var nl0=LIC.useOnce();
-    trialMsg = nl0>0 ? ('次卡授权：本次用掉 1 次，还剩 '+nl0+' 次') : '次卡最后一次已经用掉，之后只能看前 10 条';
+    trialMsg = nl0>0 ? ('限次授权：本次用掉 1 次，还剩 '+nl0+' 次') : '限次卡最后一次已经用掉，之后只能看前 10 条';
   } else if(!full){
     var left=LIC.trialLeft();
     if(left>0){
@@ -2600,15 +2600,16 @@ function licCardHTML(){
   var act=!!(stt&&stt.active);
   var h='<div class="card" id="liccard"><h2>授权码</h2>';
   if(act){
-    h+='<div class="licon">'+(stt.ticket ? ('次卡授权：还剩 '+(stt.left||0)+' 次（共 '+(stt.total||0)+' 次）')
-      : (stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+' 00:00，完整功能已开放')))
+    h+='<div class="licon">'+(stt.both ? ('限时+限次授权：还剩 '+(stt.left||0)+' 次（共 '+(stt.total||0)+' 次）· 有效期至 '+stt.exp+' 00:00')
+      : (stt.ticket ? ('限次授权：还剩 '+(stt.left||0)+' 次（共 '+(stt.total||0)+' 次），不限时间')
+        : (stt.forever?'永久授权，完整功能已开放':('限时授权：有效期至 '+stt.exp+' 00:00，不限次数，完整功能已开放'))))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
       +(stt.atStr?('<div class="note" style="margin-top:6px;font-size:11.5px;opacity:.75">激活时间 '+stt.atStr+'</div>'):'')
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
-      +((function(){ try{ var q=LIC.status(); if(q&&q.ticket) return '<div class="licfree" style="color:#c53030">次卡次数已用完（共 '+(q.total||0)+' 次），可再激活一张新卡</div>'; }catch(e){} return ''; })())
+      +((function(){ try{ var q=LIC.status(); if(q&&q.ticket) return '<div class="licfree" style="color:#c53030">限次卡次数已用完（共 '+(q.total||0)+' 次），可再激活一张新卡</div>'; }catch(e){} return ''; })())
       +'<div class="licfree">还可完整使用 '+LIC.trialLeft()+' 次方案</div>'
       +'<input id="licIn" class="licinput" placeholder="粘贴授权码" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false">'
       +'<button class="licbtn" data-licok="1">激活</button>'

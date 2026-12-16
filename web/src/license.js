@@ -144,7 +144,19 @@
 
   function proRec() {
     var t = _get(PRO_KEY); if (!t) return null;
-    try { return JSON.parse(t); } catch (e) { return null; }
+    var r = null;
+    try { r = JSON.parse(t); } catch (e) { return null; }
+    if (!r || !r.h) return r;
+    /* 以云端指纹清单为准：纠正历史误标（永久卡被当成次卡等） */
+    var mt = metaOf(r.h);
+    if (mt) {
+      r.ticket = mt.ticket; r.both = mt.both; r.total = mt.total;
+      r.exp = mt.exp; r.forever = mt.forever; r.kind = mt.kind;
+    } else if (r.forever === true) {
+      /* 兜底：永久卡永远不带次数（清掉历史脏数据） */
+      r.ticket = false; r.both = false; r.total = 0;
+    }
+    return r;
   }
   var TK_KEY = 'gzw_tk';   /* 次卡已用次数：{ 指纹: 次数 } */
   function tkMap() {
@@ -155,22 +167,44 @@
   function isPro() {
     var r = proRec();
     if (!r || !r.h) return false;
-    if (r.ticket) return ((r.total || 0) - tkUsed(r.h)) > 0;
+    if (r.exp && expiredAt(r.exp)) return false;
+    if (r.ticket) {
+      if (((r.total || 0) - tkUsed(r.h)) <= 0) return false;
+    }
     return true;
   }
   function tkLeft() { var r = proRec(); if (!r || !r.ticket) return 0; return Math.max(0, (r.total || 0) - tkUsed(r.h)); }
   function useOnce() { var r = proRec(); if (!r || !r.ticket) return 0; var n = tkUsed(r.h) + 1; tkSetUsed(r.h, n); return Math.max(0, (r.total || 0) - n); }
   /* 从远程清单里判断这张卡是不是次卡 */
+  /* 卡型解析：k 是权威（p 永久 / d 限时 / k 限次 / b 限时+限次）。
+     老记录没有 k 时才退回按文案 m 猜，且永久卡一律不带次数。 */
   function metaOf(h) {
     var c = RM[h];
     if (!c) return null;
+    var exp = String(c.e || '').slice(0, 10);
     var total = parseInt(c.n, 10);
-    if (isNaN(total)) {
-      var m = /次卡\s*(\d+)\s*次/.exec(String(c.m || ''));
-      if (m) total = parseInt(m[1], 10);
+    if (isNaN(total) || total < 0) total = 0;
+    var k = String(c.k || '');
+    var txt = String(c.m || '');
+    if (k !== 'p' && k !== 'd' && k !== 'k' && k !== 'b') {
+      var m = /限次卡?\s*(\d+)\s*次|次卡\s*(\d+)\s*次/.exec(txt);
+      if (m) total = parseInt(m[1] || m[2], 10) || total;
+      if (/限时\s*\+\s*限次|限时＋限次/.test(txt)) k = 'b';
+      else if (/限次|次卡/.test(txt)) k = 'k';
+      else if (/永久/.test(txt)) k = 'p';
+      else k = 'd';
     }
-    var isT = (c.k === 'k') || (!isNaN(total) && total > 0);
-    return isT ? { ticket: true, total: total || 0 } : null;
+    if (k === 'p') return { ticket: false, both: false, total: 0, exp: '', forever: true, kind: 'p' };
+    if (k === 'k') return { ticket: true, both: false, total: total, exp: '', forever: false, kind: 'k' };
+    if (k === 'b') return { ticket: true, both: true, total: total, exp: exp, forever: false, kind: 'b' };
+    return { ticket: false, both: false, total: 0, exp: exp, forever: false, kind: 'd' };
+  }
+  /* 限时是否已过期（exp 为 YYYY-MM-DD，当天有效） */
+  function expiredAt(exp) {
+    if (!exp) return false;
+    var d = new Date(exp + 'T00:00:00+08:00').getTime();
+    if (isNaN(d)) return false;
+    return (Date.now() >= d + 86400000);
   }
 
   function activate(code) {
@@ -185,7 +219,8 @@
     var at0 = Date.now();
     var mt = metaOf(h);
     _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at0, src: 'code',
-      ticket: !!(mt && mt.ticket), total: (mt && mt.total) || 0 }));
+      ticket: !!(mt && mt.ticket), both: !!(mt && mt.both), total: (mt && mt.total) || 0,
+      exp: (mt && mt.exp) || '', forever: !(mt && mt.exp) }));
     reportUse(n);
     return { ok: true, forever: true, at: at0, atStr: fmtSec(at0) };
   }
@@ -198,7 +233,8 @@
     var at1 = Date.now();
     var mt1 = metaOf(h);
     _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at1, src: 'acct',
-      ticket: !!(mt1 && mt1.ticket), total: (mt1 && mt1.total) || 0 }));
+      ticket: !!(mt1 && mt1.ticket), both: !!(mt1 && mt1.both), total: (mt1 && mt1.total) || 0,
+      exp: (mt1 && mt1.exp) || '', forever: !(mt1 && mt1.exp) }));
     return { ok: true, forever: true, at: at1, atStr: fmtSec(at1) };
   }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
@@ -210,13 +246,20 @@
   function status() {
     var r = proRec();
     if (!r) return { active: false, reason: '未激活' };
+    var expd = (r.exp && expiredAt(r.exp));
+    if (expd) {
+      return { active: false, forever: false, ticket: !!r.ticket, both: !!r.both, total: r.total || 0,
+        left: 0, exp: r.exp, code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at),
+        reason: '已于 ' + r.exp + ' 到期' };
+    }
     if (r.ticket) {
       var used = tkUsed(r.h), total = r.total || 0, left = Math.max(0, total - used);
-      return { active: left > 0, forever: false, ticket: true, total: total, used: used, left: left,
-        code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at),
-        reason: left > 0 ? '' : '次卡次数已用完' };
+      return { active: left > 0, forever: false, ticket: true, both: !!r.both, total: total, used: used, left: left,
+        exp: r.exp || '', code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at),
+        reason: left > 0 ? '' : (r.both ? '次数已用完（共 ' + total + ' 次）' : '限次卡次数已用完') };
     }
-    return { active: true, forever: true, ticket: false, code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at) };
+    return { active: true, forever: !r.exp, ticket: false, both: false, exp: r.exp || '',
+      code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at) };
   }
 
   window.LIC = {

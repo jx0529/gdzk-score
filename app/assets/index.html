@@ -1770,21 +1770,22 @@ function czTrend(name,t){
   if(got.length<2) return '';
   var mn=Math.min.apply(null,got), mx=Math.max.apply(null,got);
   if(mx-mn<10){ mn-=5; mx+=5; }
-  var W=300,Hh=96,pad=22;
+  var W=300,Hh=100,pad=32;
   var X=function(i){ return pad + i*(W-pad*2)/(ys.length-1); };
-  var Y=function(v){ return Hh-24 - (v-mn)/(mx-mn)*(Hh-44); };
+  var Y=function(v){ return Hh-26 - (v-mn)/(mx-mn)*(Hh-50); };
   var h='<div class="cztrend"><div class="cztrendhd"><span>近五年录取线走势</span><span>'+mn+'–'+mx+' 分</span></div>';
-  h+='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" height="'+Hh+'">';
-  h+='<line x1="'+pad+'" y1="'+(Hh-24)+'" x2="'+(W-pad)+'" y2="'+(Hh-24)+'" stroke="#e6ebf3" stroke-width="1"/>';
+  h+='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" height="'+Hh+'" style="overflow:visible">';
+  h+='<line x1="'+pad+'" y1="'+(Hh-26)+'" x2="'+(W-pad)+'" y2="'+(Hh-26)+'" stroke="#e6ebf3" stroke-width="1"/>';
   var d='',last=null;
   vs.forEach(function(v,i){ if(!v) return; var x=X(i),y=Y(v); d+=(d?' L':'M')+x+' '+y; });
   if(d) h+='<path d="'+d+'" fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
   vs.forEach(function(v,i){
     var x=X(i);
-    if(v){ h+='<circle cx="'+x+'" cy="'+Y(v)+'" r="3.4" fill="#fff" stroke="#2f5cf6" stroke-width="2"/>'
-          +'<text x="'+x+'" y="'+(Y(v)-8)+'" font-size="9.5" fill="#2f5cf6" text-anchor="middle">'+v+'</text>'; }
+    if(v){ var _a=(i===0?'start':(i===vs.length-1?'end':'middle'));
+      h+='<circle cx="'+x+'" cy="'+Y(v)+'" r="3.4" fill="#fff" stroke="#2f5cf6" stroke-width="2"/>'
+          +'<text x="'+(x+(i===0?1:(i===vs.length-1?-1:0)))+'" y="'+(Y(v)-8)+'" font-size="9.5" fill="#2f5cf6" text-anchor="'+_a+'">'+v+'</text>'; }
     else { h+='<text x="'+x+'" y="'+(Hh-30)+'" font-size="9.5" fill="#c3cad6" text-anchor="middle">—</text>'; }
-    h+='<text x="'+x+'" y="'+(Hh-8)+'" font-size="9" fill="#8b95a6" text-anchor="middle">'+String(ys[i]).slice(2)+'年</text>';
+    h+='<text x="'+x+'" y="'+(Hh-9)+'" font-size="9" fill="#8b95a6" text-anchor="middle">'+String(ys[i]).slice(2)+'年</text>';
   });
   h+='</svg></div>';
   return h;

@@ -762,7 +762,7 @@ body.printing #chatFab{display:none!important}
 /* ===== 平板横屏 / 电脑宽屏 ===== */
 @media (min-width:820px){
   body{padding-bottom:112px}
-  .wrap{max-width:1080px;padding:0 26px}
+  .wrap{max-width:940px;padding:0 24px}
   header{border-radius:0 0 16px 16px}
   header h1{font-size:22px}
   header .sub{padding-right:0;font-size:12.5px;line-height:1.6}
@@ -779,6 +779,17 @@ body.printing #chatFab{display:none!important}
 
   /* 底部弹层：居中、加宽，不用 transform 以免打断原有动画 */
   #sheet{left:0;right:0;max-width:760px;margin:0 auto}
+  /* 院校列表：宽屏一行两所，卡片不再拉满整行 */
+  body[data-pg="rank"] #ranklist,body[data-pg="czsch"] #czlist{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+  body[data-pg="rank"] #ranklist>.rankrow,body[data-pg="czsch"] #czlist>.rankrow{margin-bottom:0;height:100%}
+  body[data-pg="rank"] #ranklist>.empty,body[data-pg="czsch"] #czlist>.empty{grid-column:1 / -1}
+  body[data-pg="rank"] .spkbox,body[data-pg="czsch"] .spkbox{padding:2px 0 0}
+  /* 两个 tab 的两列筛选也别拉太宽 */
+  body[data-pg="czsch"] .card:first-of-type{max-width:none}
+
+  /* 大图别随宽屏等比放大到离谱，收窄居中更顺眼 */
+  svg.bigchart{max-width:520px;margin:0 auto}
   /* 表格与图表给更多呼吸空间 */
   table{font-size:13px}
   .pdoc{max-width:800px;margin:0 auto}
@@ -952,7 +963,7 @@ function sparkFit(vals,h,color,light){
   if(nums.length<2){ SPC[ck]=''; return ''; }
   var lo=Math.min.apply(null,nums), hi=Math.max.apply(null,nums);
   var loD=lo, hiD=hi; if(hi===lo) hi=lo+1;
-  var ax=38, axR=W-12, ayTop=24, ayBot=h-20;
+  var ax=38, axR=W-12, ayTop=30, ayBot=h-20;
   var n=Math.max(1,(vals.length-1));
   var step=(axR-ax)/n;
   var pts=[], dots='';
@@ -960,7 +971,9 @@ function sparkFit(vals,h,color,light){
     if(v==null) return;
     var x=ax+i*step, y=ayBot-(v-lo)/(hi-lo)*(ayBot-ayTop);
     pts.push(x.toFixed(1)+','+y.toFixed(1));
-    dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="'+(light?'#b9a6ef':'#2f5cf6')+'"/>';
+    var anc=(i===0?'start':(i===vals.length-1?'end':'middle'));
+    dots+='<text x="'+(x+(i===0?2:(i===vals.length-1?-2:0))).toFixed(1)+'" y="'+(y-7).toFixed(1)+'" font-size="10.5" fill="#5a6579" text-anchor="'+anc+'">'+v+'</text>'
+      +'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="'+(light?'#b9a6ef':'#2f5cf6')+'"/>';
   });
   var last=pts[pts.length-1].split(',');
   var yr=Y.slice().reverse();
@@ -3188,7 +3201,7 @@ function lineChart(vals,label,cap){
     var x=pad+i*step, y=h-pad-(v-lo)/(hi-lo)*(h-pad*2);
     pts.push(x.toFixed(1)+','+y.toFixed(1));
     dots.push('<circle class="chartdot" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.2" fill="#2f5cf6"/>'
-      +'<text class="chartdot" x="'+x.toFixed(1)+'" y="'+(y-10).toFixed(1)+'" font-size="11" fill="#6b7688" text-anchor="middle">'+v+'</text>');
+      +'<text class="chartdot" x="'+(x+(i===0?2:(i===vals.length-1?-2:0))).toFixed(1)+'" y="'+(y-10).toFixed(1)+'" font-size="11" fill="#6b7688" text-anchor="'+(i===0?'start':(i===vals.length-1?'end':'middle'))+'">'+v+'</text>');
   });
   var axX=14, axR=w-8, axT=16, axB=h-pad;
   var axis='<line x1="'+axX+'" y1="'+axT+'" x2="'+axX+'" y2="'+axB+'" stroke="#e6ebf5" stroke-width="1"/>'
@@ -3196,7 +3209,7 @@ function lineChart(vals,label,cap){
     +'<text x="1" y="'+(axT+5)+'" font-size="10" fill="#a9b3c4">'+hi+'</text>'
     +'<text x="1" y="'+(axB+1)+'" font-size="10" fill="#a9b3c4">'+lo+'</text>'
     +'<text x="'+w/2+'" y="'+(h-2)+'" font-size="10" fill="#b7c0ce" text-anchor="middle">'+esc(cap||('图为该校最低投档分（纵轴）随年份（横轴）的变化'))+'</text>';
-  return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto">'+axis
+  return '<svg class="bigchart" width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto">'+axis
     +'<polyline class="chartline" fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'+dots.join('')+'</svg>'
     +'<div class="glab" style="margin-top:2px">'+Y.slice().reverse().map(function(y){return '<span>'+y.slice(2)+'年</span>';}).join('')+'</div>';
 }

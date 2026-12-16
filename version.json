@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.10",
- "versionCode": 128,
+ "versionName": "1.2.11",
+ "versionCode": 129,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 587108,
  "updatedAt": "2026-12-16",
- "note": "地图导航走本机地图App，官网改胶囊按钮",
+ "note": "彻底停掉自动授权（含弹提示）",
  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "「地图导航」不再跳到网页：直接唤起手机里装的地图 App（高德 / 百度 / 腾讯 / 系统地图依次尝试），装哪个用哪个",
-  "学校官网改成胶囊按钮（打开官网 / 复制网址），页面上不再裸露一长串链接",
-  "走势图首尾分数、切组停留本页、清除后不再自动授权等之前的改动一并包含"
+  "把「自动恢复授权」这条路整条拆了：启动、登录、切前台、设备通道、云端清单同步都不会再自动激活，也不会再弹「已恢复你的授权」",
+  "只有你自己点「刷新授权」、粘贴激活一张卡、或填特邀码，才会把授权装回来",
+  "网页版同步逻辑同样加了这道闸，账号名下还有卡也不会自己开"
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"

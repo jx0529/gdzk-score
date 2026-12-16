@@ -138,7 +138,12 @@
     } catch (e) { return '网页版'; }
   }
   function norm(s) { return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
-  function _get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
+  var OFF_KEY = 'gdzk_lic_off';
+function licOff(){ try{ return localStorage.getItem(OFF_KEY)==='1'; }catch(e){ return false; } }
+function setOff(){ try{ localStorage.setItem(OFF_KEY,'1'); }catch(e){} }
+function clearOff(){ try{ localStorage.removeItem(OFF_KEY); }catch(e){} }
+function isOff(){ return licOff(); }
+function _get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function _set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function _rm(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
@@ -277,6 +282,7 @@
     trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd, trialSet: trialSet,
     useOnce: useOnce, tkLeft: tkLeft,
     activate: activate, acctActivate: acctActivate, status: status, clear: clear,
+    setOff: setOff, clearOff: clearOff, isOff: isOff,
     norm: norm, sha256hex: sha256hex,
     loadRemote: loadRemote, checkRevoked: checkRevoked, cardMeta: cardMeta,
     parse: function (code) { return activate(code); },

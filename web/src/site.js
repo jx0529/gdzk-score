@@ -606,6 +606,7 @@
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
   /* 手动刷新授权：按登录手机号从云端把卡拉回来（网页版「刷新授权」按钮用） */
   function pullLicNow() {
+    try { if (window.LIC && LIC.clearOff) LIC.clearOff(); } catch (e0) {}
     /* 登录凭证的键是 gdzk_token（TK）；以前这里读的是 gzw_tk，
        永远读不到登录态，所以每次点「刷新授权」都判成未登录、弹出登录框 */
     var tk = getToken();
@@ -652,6 +653,7 @@
   window.__pullLic = pullLicNow;
 
   function syncLic(tk, skipReport) {
+    try { if (window.LIC && LIC.isOff && LIC.isOff()) return; } catch (e0) {}
     /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
     /* 网页端刻意不上报 /api/activate：授权跟着账号走，网页与 App 共用同一张卡，
        上报反而可能把账号名下的记录改写成本机残留的旧卡（历史事故），也会多打一次云端。 */

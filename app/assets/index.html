@@ -1915,10 +1915,15 @@ function czDetail(key){
   }
   if(x.addr){
     h+='<div class="czkv"><span>学校地址</span><b>'+esc(x.addr)+'</b></div>'
-      +'<div class="czbtns"><a class="czb czb1" href="'+czNavURL(x)+'" target="_blank" rel="noopener">地图导航</a>'
+      +'<div class="czbtns"><a class="czb czb1" data-cznav="'+esc(x.n)+'" data-czaddr="'+esc(x.addr)+'">地图导航</a>'
       +'<a class="czb" data-copy="'+esc(x.addr)+'">复制地址</a></div>';
   }
-  if(x.site) h+='<div class="czkv"><a class="czsite" href="'+esc(x.site)+'" target="_blank" rel="noopener"><span>学校官网</span><b>'+esc(x.site)+' ↗</b></a></div>';
+  if(x.site){
+    var _siteHost=String(x.site).replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+    h+='<div class="czkv"><span>学校官网</span><b>'+esc(_siteHost)+'</b></div>'
+      +'<div class="czbtns"><a class="czb czb1" href="'+esc(x.site)+'" target="_blank" rel="noopener">打开官网</a>'
+      +'<a class="czb" data-copy="'+esc(x.site)+'">复制网址</a></div>';
+  }
   if(x.banxing) h+='<div class="czpara"><b>班型设置</b>'+esc(x.banxing)+'</div>';
   if(x.mgmt) h+='<div class="czpara"><b>学校管理</b>'+esc(x.mgmt)+'</div>';
   if(t==='zz'){
@@ -4551,6 +4556,22 @@ app.addEventListener('click',function(e){
   if(buyb){ return; }
   var payb=t.closest('[data-pay]');
   if(payb){ doPay(payb.dataset.pay); return; }
+  var navb=t.closest('[data-cznav]');
+  if(navb){
+    var _nm=navb.dataset.cznav||'', _ad=navb.dataset.czaddr||'';
+    var _done=false;
+    try{
+      if(window.Android && Android.openMap){
+        var _r=''+Android.openMap('', '', _nm, _ad);
+        if(_r==='ok') _done=true;
+      }
+    }catch(e0){}
+    if(!_done){
+      var _u='https://uri.amap.com/marker?name='+encodeURIComponent(_nm)+'&address='+encodeURIComponent(_ad)+'&src=doubao&coordinate=gaode&callnative=1';
+      try{ window.open(_u,'_blank'); }catch(e1){}
+    }
+    return;
+  }
   var cpick=t.closest('[data-cardpick]');
   if(cpick){ openCardPicker(); return; }
   var pset=t.closest('[data-pickset]');

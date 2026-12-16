@@ -307,6 +307,45 @@ public class MainActivity extends Activity {
                 }
             }
 
+            /* 打开本机已安装的地图 App（高德/百度/腾讯/系统地图依次尝试），失败才回落到网页 */
+            @JavascriptInterface
+            public String openMap(final String lat, final String lng, final String name, final String addr) {
+                try {
+                    String nm = name == null ? "" : name;
+                    String ad = addr == null ? "" : addr;
+                    boolean hasLL = lat != null && lng != null && lat.length() > 0 && lng.length() > 0
+                            && !"0".equals(lat) && !"0".equals(lng);
+                    java.util.List<android.content.Intent> cands = new java.util.ArrayList<>();
+                    if (hasLL) {
+                        cands.add(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("androidamap://viewMap?sourceApplication=gdzk&poiname="
+                                        + android.net.Uri.encode(nm) + "&lat=" + lat + "&lon=" + lng + "&dev=0")));
+                        cands.add(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("baidumap://map/marker?location=" + lat + "," + lng
+                                        + "&title=" + android.net.Uri.encode(nm) + "&content=" + android.net.Uri.encode(ad)
+                                        + "&coord_type=gcj02&src=android.gdzk")));
+                        cands.add(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("qqmap://map/marker?marker=coord:" + lat + "," + lng
+                                        + ";title:" + android.net.Uri.encode(nm) + ";addr:" + android.net.Uri.encode(ad)
+                                        + "&referer=gdzk")));
+                    }
+                    String q = (nm + (ad.length() > 0 ? (" " + ad) : "")).trim();
+                    if (q.length() == 0) q = ad;
+                    cands.add(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("geo:0,0?q=" + android.net.Uri.encode(q))));
+                    for (android.content.Intent it : cands) {
+                        it.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                        try {
+                            if (it.resolveActivity(getPackageManager()) != null) {
+                                startActivity(it);
+                                return "ok";
+                            }
+                        } catch (Throwable ignore) { }
+                    }
+                    return "none";
+                } catch (Throwable e) { return "err"; }
+            }
+
             @JavascriptInterface
             public String devLabel() {
                 try {

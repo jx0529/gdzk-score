@@ -522,8 +522,9 @@
 
   /* 把云端给的卡列表尝试激活（本机已激活就不动） */
   function restore(list, tk, force) {
-    /* 默认彻底禁止自动开通：只有用户主动点「刷新授权」传 force=true 才允许 */
-    if (!force) return false;
+    /* 折中口径：远程授权对普通设备可以自动生效；
+       但用户在本机主动点过「清除授权码」的，就永远不许自动回填，只能他自己点刷新授权 */
+    if (noAutoLic()) return false;
     if (!list || !list.length) return false;
     /* 本机已经有卡，且这张卡还在云端清单里 → 什么都不用做。
        只有本机卡已经不在清单里（管理员升级换卡 / 移除）时才切换，避免两张卡来回跳。 */
@@ -578,8 +579,7 @@
         .then(function (d) {
           if (!d || !d.ok) return;
           var list = d.list || [];
-          /* 只回传清单，不自动开通；用户点「刷新授权」才真正激活 */
-          if (list.length) { return; }
+          if (list.length) { restore(list, tk); return; }
           /* 这个手机号名下没有任何卡：本机若还留着授权，说明是别的账号留的，清掉 */
           try {
             var st = (window.LIC && LIC.status) ? LIC.status() : null;
@@ -633,10 +633,14 @@
       try { last = +(localStorage.getItem(k) || 0); } catch (e) {}
       if (Date.now() - last > 180000) {
         try { localStorage.setItem(k, String(Date.now())); } catch (e) {}
-        post('/api/devclaim', { dev: dev, phone: ph }).catch(function () {});
+        post('/api/devclaim', { dev: dev, phone: ph }).then(function (d) {
+          if (d && d.ok && d.list && d.list.length) restore(d.list, '');
+        }).catch(function () {});
       }
     }
-    get('/api/mylic?dev=' + encodeURIComponent(dev)).catch(function () {});
+    get('/api/mylic?dev=' + encodeURIComponent(dev)).then(function (d) {
+      if (d && d.ok && d.list && d.list.length) restore(d.list, '');
+    }).catch(function () {});
   }
 
   /* 主动刷新：立刻查一次云端是否有授权，查到就当场激活 */

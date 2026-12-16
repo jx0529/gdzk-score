@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.11",
- "versionCode": 129,
+ "versionName": "1.2.12",
+ "versionCode": 130,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 587108,
  "updatedAt": "2026-12-16",
- "note": "彻底停掉自动授权（含弹提示）",
+ "note": "远程授权即时生效，但手动清除过的设备不再自动",
  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "把「自动恢复授权」这条路整条拆了：启动、登录、切前台、设备通道、云端清单同步都不会再自动激活，也不会再弹「已恢复你的授权」",
-  "只有你自己点「刷新授权」、粘贴激活一张卡、或填特邀码，才会把授权装回来",
-  "网页版同步逻辑同样加了这道闸，账号名下还有卡也不会自己开"
+  "后台远程发卡：没手动清除过的设备照旧自动生效，用户下次打开就能用",
+  "用户自己点过「清除授权码」的设备：任何来源都不再自动开通，必须他本人点「刷新授权」才回来",
+  "这条判断写在本机存储里，清除过就一直有效，重装/更新都不会被抹掉"
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"

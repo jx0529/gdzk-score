@@ -19,7 +19,11 @@
       var owner = localStorage.getItem('gdzk_lic_owner') || '';
       /* 授权跟着账号走：换了手机号登录，先把上一个账号留在本机的授权清掉，
          再由服务端按这个手机号把属于他的卡带回来（不会继承别人的会员） */
-      if (ph && owner && owner !== ph) {
+      var hadLic = false;
+      try { hadLic = !!(window.LIC && LIC.status && LIC.status().active); } catch (e3) {}
+      /* 换号，或者本地授权根本说不清是谁的（老版本升级上来 owner 为空）→ 一律先清，
+         随后由服务端按这个手机号把属于他的卡带回来 */
+      if (ph && (owner !== ph) && (owner || hadLic)) {
         try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
         try { localStorage.removeItem('gdzk_tk'); } catch (e1) {}
       }
@@ -479,7 +483,20 @@
     var dev = devId();
     if (tk && tk !== 'guest' && tk !== 'local') {
       get('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dev))
-        .then(function (d) { if (d && d.ok && d.list && d.list.length) restore(d.list, tk); })
+        .then(function (d) {
+          if (!d || !d.ok) return;
+          var list = d.list || [];
+          if (list.length) { restore(list, tk); return; }
+          /* 这个手机号名下没有任何卡：本机若还留着授权，说明是别的账号留的，清掉 */
+          try {
+            var st = (window.LIC && LIC.status) ? LIC.status() : null;
+            if (st && st.active) {
+              try { LIC.clear(); } catch (e1) {}
+              try { localStorage.removeItem('gdzk_tk'); } catch (e2) {}
+              try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e3) {}
+            }
+          } catch (e0) {}
+        })
         .catch(function () {});
       return;
     }

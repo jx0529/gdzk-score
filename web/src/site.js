@@ -92,7 +92,9 @@
       var ph = String((user && user.phone) || '');
       var owner = localStorage.getItem('gzw_lic_owner') || '';
       /* 授权只认手机号：换账号登录时清掉上一个账号的本地授权，避免新号白得会员 */
-      if (ph && owner && owner !== ph) {
+      var hadLic2 = false;
+      try { hadLic2 = !!(window.LIC && LIC.status && LIC.status().active); } catch (e3) {}
+      if (ph && (owner !== ph) && (owner || hadLic2)) {
         try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
         try { localStorage.removeItem('gzw_tk'); } catch (e1) {}
       }
@@ -544,14 +546,28 @@
       .then(function (d) {
         if (!d || !d.ok) return;
         var list = d.list || [];
-        if (!list.length) return;
-        var already = false;
-        try { var s1 = LIC.status(); already = !!(s1 && s1.active); } catch (e) {}
-        var pick = d.best && d.best.code ? d.best.code : list[0].code;
-        if (already) {
-          /* 本机已经能用就不打扰，只补一次上报 */
+        var s1 = null;
+        try { s1 = LIC.status(); } catch (e) { s1 = null; }
+        var curCode = (s1 && s1.active && s1.code) ? LIC.norm(s1.code) : '';
+        /* 本机当前的卡，是不是这个手机号名下的？不是就清掉（防止换账号白得会员） */
+        var owned = false;
+        if (curCode) {
+          for (var i = 0; i < list.length; i++) {
+            if (LIC.norm(list[i].code) === curCode) { owned = true; break; }
+          }
+        }
+        if (curCode && !owned) {
+          try { LIC.clear(); } catch (e5) {}
+          try { localStorage.removeItem('gzw_tk'); } catch (e6) {}
+          s1 = null;
+        }
+        if (!list.length) {
+          if (curCode && !owned) { try { if (W.refresh) W.refresh(); else render(); } catch (e7) {} }
           return;
         }
+        var already = !!(s1 && s1.active);
+        var pick = d.best && d.best.code ? d.best.code : list[0].code;
+        if (already) return;
         var res = null;
         try { res = LIC.activate(pick); } catch (e) { res = null; }
         if (!res || !res.ok) {

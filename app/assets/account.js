@@ -500,6 +500,7 @@
   window.__redeemInvite = redeemInvite;
 
   function syncLic(tk) {
+    if (noAutoLic()) return;
     if (!window.LIC || !window.LIC.status) return;
     /* 本机已有授权：先绑到账号上 */
     try {
@@ -521,6 +522,7 @@
 
   /* 把云端给的卡列表尝试激活（本机已激活就不动） */
   function restore(list, tk) {
+    if (noAutoLic()) return false;   /* 用户手动清除过：不许再自动开通 */
     if (!list || !list.length) return false;
     /* 本机已经有卡，且这张卡还在云端清单里 → 什么都不用做。
        只有本机卡已经不在清单里（管理员升级换卡 / 移除）时才切换，避免两张卡来回跳。 */
@@ -619,6 +621,7 @@
 
   /* 设备通道：本机没登录也能领到「发给这台设备」的授权 */
   function pullDev(withClaim) {
+    if (noAutoLic()) return;         /* 手动清除后设备通道也不许自动发卡 */
     var dev = devId();
     if (!dev) return;
     var ph = '';
@@ -641,6 +644,7 @@
 
   /* 主动刷新：立刻查一次云端是否有授权，查到就当场激活 */
   function refreshLic() {
+    clearNoAutoLic();   /* 用户主动刷新，才允许重新拿授权 */
     var tk = getToken();
     var dev = devId();
     var ph = '';
@@ -977,9 +981,9 @@
 
   /* ---------------- 启动 ---------------- */
   /* 用户手动清过卡密：除非他自己点「刷新授权」，否则启动时不再自动拉回 */
-  function noAutoLic() { try { return localStorage.getItem('gdzk_nolic') === '1'; } catch (e) { return false; } }
-  function clearNoAutoLic() { try { localStorage.removeItem('gdzk_nolic'); } catch (e) {} }
-  function setNoAutoLic() { try { localStorage.setItem('gdzk_nolic', '1'); } catch (e) {} }
+  function noAutoLic() { try { return localStorage.getItem('gdzk_nolic') === '1' || localStorage.getItem('gdzk_lic_off') === '1'; } catch (e) { return false; } }
+  function clearNoAutoLic() { try { localStorage.removeItem('gdzk_nolic'); localStorage.removeItem('gdzk_lic_off'); } catch (e) {} }
+  function setNoAutoLic() { try { localStorage.setItem('gdzk_nolic', '1'); localStorage.setItem('gdzk_lic_off', '1'); } catch (e) {} }
 
   function boot() {
     injectCss();

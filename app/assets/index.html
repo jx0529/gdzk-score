@@ -1294,6 +1294,7 @@ function openPlan(){
     var left=LIC.trialLeft();
     if(left>0){
       LIC.trialAdd(); full=true;
+      try{ if(window.__gz&&window.__gz.trialUp) window.__gz.trialUp(1); }catch(e){}
       trialMsg = (left===1) ? '这是最后一次完整方案，之后只能看前 10 条' : ('试用中，还能完整看 '+(left-1)+' 次方案');
     }
   }

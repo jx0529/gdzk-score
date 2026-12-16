@@ -87,6 +87,34 @@
   var TK = 'gdzk_token', UK = 'gdzk_user';
   function getToken() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
   function getUser() { try { return JSON.parse(localStorage.getItem(UK) || 'null'); } catch (e) { return null; } }
+  function webDev() { try { return ('web|' + (navigator.userAgent || '')).slice(0, 60); } catch (e) { return 'web'; } }
+
+  /* ---- 免费试用次数：本地扣、云端记（手机号 + 设备取大），只增不减 ---- */
+  function trialUp(step) {
+    var tk = getToken();
+    var body = { deviceId: webDev(), add: step || 1 };
+    if (tk) body.token = tk;
+    return post('/api/trial', body).then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok && typeof d.used === 'number' && window.LIC && LIC.trialSet) {
+          LIC.trialSet(d.used);
+          try { if (W.refresh) W.refresh(); else render(); } catch (e) {}
+        }
+        return d;
+      }).catch(function () { return null; });
+  }
+  function trialSync() {
+    var tk = getToken();
+    var q = '/api/trial?dev=' + encodeURIComponent(webDev() || '') + (tk ? ('&token=' + encodeURIComponent(tk)) : '');
+    return apiGet(q).then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok && typeof d.used === 'number' && window.LIC && LIC.trialSet) LIC.trialSet(d.used);
+        return d;
+      }).catch(function () { return null; });
+  }
+
+  window.__trialUp = trialUp;
+
   function saveLogin(tk, user) {
     try {
       var ph = String((user && user.phone) || '');
@@ -547,6 +575,7 @@
       }
     } catch (e) {}
     /* 以账号为准：账号名下只要有一张能用的卡，直接授权，不用再输卡密 */
+    try { trialSync(); } catch (e8) {}
     apiGet('/api/mylic?token=' + encodeURIComponent(tk))
       .then(function (r) { return r.json(); })
       .then(function (d) {

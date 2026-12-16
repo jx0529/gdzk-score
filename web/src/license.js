@@ -237,11 +237,20 @@
       exp: (mt1 && mt1.exp) || '', forever: !(mt1 && mt1.exp) }));
     return { ok: true, forever: true, at: at1, atStr: fmtSec(at1) };
   }
-  function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
+  /* 只收授权，不动试用计数：否则退出登录就能刷新免费额度 */
+  function clear() { _rm(PRO_KEY); }
 
   function tg() { var n = parseInt(_get(TRIAL_KEY), 10); return isNaN(n) || n < 0 ? 0 : n; }
   function trialGet() { return tg(); }
   function trialAdd() { var n = tg() + 1; _set(TRIAL_KEY, String(n)); return n; }
+  /* 云端已用次数：只增不减 */
+  function trialSet(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n) || n < 0) return tg();
+    if (n <= tg()) return tg();
+    _set(TRIAL_KEY, String(Math.min(999, n)));
+    return tg();
+  }
   function trialLeft() { return Math.max(0, TRIAL_MAX - tg()); }
   function status() {
     var r = proRec();
@@ -265,7 +274,7 @@
   window.LIC = {
     TRIAL_MAX: TRIAL_MAX,
     isPro: isPro, canFull: function () { return isPro() || trialLeft() > 0; },
-    trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd,
+    trialLeft: trialLeft, trialGet: trialGet, trialAdd: trialAdd, trialSet: trialSet,
     useOnce: useOnce, tkLeft: tkLeft,
     activate: activate, acctActivate: acctActivate, status: status, clear: clear,
     norm: norm, sha256hex: sha256hex,

@@ -486,6 +486,7 @@
   function pullLic(tk) {
     var dev = devId();
     if (tk && tk !== 'guest' && tk !== 'local') {
+      try { trialSync(); } catch (e9) {}
       get('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dev))
         .then(function (d) {
           if (!d || !d.ok) return;
@@ -505,6 +506,30 @@
       return;
     }
     pullDev(true);
+  }
+
+  /* ---- 免费试用次数：本地扣、云端记，只增不减 ---- */
+  function trialUp(step) {
+    var dev = devId();
+    var tk = getToken();
+    var body = { dev: dev, add: step || 1 };
+    if (tk) body.token = tk;
+    return post('/api/trial', body).then(function (d) {
+      if (d && d.ok && typeof d.used === 'number' && window.LIC && LIC.trialSet) {
+        LIC.trialSet(d.used);
+        try { if (window.__repaint) window.__repaint(); } catch (e) {}
+      }
+      return d;
+    }).catch(function () { return null; });
+  }
+  function trialSync() {
+    var dev = devId();
+    var tk = getToken();
+    var q = '/api/trial?dev=' + encodeURIComponent(dev || '') + (tk ? ('&token=' + encodeURIComponent(tk)) : '');
+    return get(q).then(function (d) {
+      if (d && d.ok && typeof d.used === 'number' && window.LIC && LIC.trialSet) LIC.trialSet(d.used);
+      return d;
+    }).catch(function () { return null; });
   }
 
   /* 设备通道：本机没登录也能领到「发给这台设备」的授权 */

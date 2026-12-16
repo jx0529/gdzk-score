@@ -6,6 +6,7 @@ import android.app.DownloadManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.IntentFilter;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -100,6 +101,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        /* 手机竖屏、平板横屏：按最小宽度判断一次，平板放成横屏更好用 */
+        try {
+            boolean tablet = getResources().getConfiguration().smallestScreenWidthDp >= 600;
+            setRequestedOrientation(tablet
+                    ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        } catch (Throwable t) {}
 
         web = new WebView(this);
         web.setLayoutParams(new ViewGroup.LayoutParams(

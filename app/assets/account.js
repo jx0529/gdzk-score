@@ -59,6 +59,22 @@
     return s;
   }
 
+  /* 设备名：以前只有 index.html 里有 devName()，account.js 里调用的 dname() 根本不存在，
+     导致 /api/activate 每次都抛异常被吞掉（授权上报一直没成功过） */
+  function dname() {
+    try {
+      var _b = bridge();
+      if (!_b) { try { _b = window.Android || window.Native; } catch (e) { _b = null; } }
+      if (_b && _b.devLabel) { var v = _b.devLabel(); if (v) return String(v).slice(0, 48); }
+    } catch (e) {}
+    try {
+      var ua = navigator.userAgent || '';
+      if (/Android/.test(ua)) return 'Android 设备';
+      return String(ua).slice(0, 32) || '网页';
+    } catch (e) {}
+    return '';
+  }
+
   /* 请求：App 内走原生 POST（不受 CORS 限制），网页走 fetch */
   var _cbSeq = 0;
   window.__acctCb = window.__acctCb || {};
@@ -102,16 +118,30 @@
     });
   }
 
+  /* 主域名连不上就换备用域名，再不行走原生桥；每次都不缓存 */
   function get(path) {
-    var br = null;
-    try { br = window.Android || window.Native; } catch (e) { br = null; }
-    if (br && br.httpGet) {
-      try {
-        var s = br.httpGet(API + path);
-        if (s && s.length) return Promise.resolve(JSON.parse(s));
-      } catch (e) { /* 落到 fetch */ }
+    var urls = [API + path, API_ALT + path, API + path];
+    function one(i, lastErr) {
+      if (i >= urls.length) {
+        return Promise.reject(lastErr || new Error('连不上服务器'));
+      }
+      var u = urls[i];
+      return fetch(u, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).catch(function (e) {
+        var br = null;
+        try { br = window.Android || window.Native; } catch (e2) { br = null; }
+        if (br && br.httpGet) {
+          try {
+            var s = br.httpGet(u);
+            if (s && s.length) return JSON.parse(s);
+          } catch (e3) { /* 继续换线路 */ }
+        }
+        return one(i + 1, e);
+      });
     }
-    return fetch(API + path).then(function (r) { return r.json(); });
+    return one(0);
   }
 
   function isReal() {
@@ -251,6 +281,8 @@
       + '    <input id="acPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="11 位手机号"></div>'
       + '  <div class="acfield"><label>密码</label>'
       + '    <input id="acPwd" type="password" placeholder="至少 6 位"></div>'
+      + '  <div class="acfield"><label>特邀码（选填）</label>'
+      + '    <input id="acInv" placeholder="有特邀码就填，登录后自动领授权" autocomplete="off" spellcheck="false" autocapitalize="characters"></div>'
       + '  <button class="acbtn" id="acGo">' + (mode === 'reg' ? '注册并登录' : '登录') + '</button>'
       + '  <button class="acskip" id="acSkip">以后再说</button>'
       + '  <div class="acerr" id="acErr"></div>'
@@ -299,6 +331,7 @@
           err.textContent = (d && d.msg) || '失败了，稍后再试';
           return;
         }
+        var invv = (document.getElementById('acInv') ? document.getElementById('acInv').value : '') || '';
         saveLogin(d.token, d.user || { name: name, phone: phone });
         close();
         paint();
@@ -306,6 +339,7 @@
         syncLic(d.token);
         watchSession(d.token);
         if (d.needPwd) setTimeout(function () { try { forcePwd(d.token, pwd); } catch (e) {} }, 400);
+        if (invv.trim()) setTimeout(function () { toast('正在领取特邀码…'); redeemInvite(invv.trim(), d.token); }, 500);
       })
       .catch(function () {
         go.disabled = false;
@@ -429,6 +463,42 @@
   }
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才做） */
+  /* 次卡已用次数上报：本地扣完就把累计值报上去，服务端只存最大值（换手机/清数据也不会把次数刷回来） */
+  function syncTk(code, used) {
+    try {
+      if (!code) return Promise.resolve(null);
+      var tk = getToken();
+      if (!tk) return Promise.resolve(null);
+      return post('/api/tkuse', { code: String(code), used: Math.max(0, Number(used) || 0), token: tk })
+        .then(function (r) {
+          try {
+            if (r && r.ok && LIC && LIC.tkSetUsed) {
+              var cloud = Number(r.used) || 0, loc = LIC.tkUsed ? Number(LIC.tkUsed(String(code))) || 0 : 0;
+              if (cloud > loc) LIC.tkSetUsed(String(code), cloud);
+            }
+          } catch (e) {}
+          return r;
+        })
+        .catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  /* 特邀码：从卡池里领一张卡并绑到当前账号，成功后本机直接激活 */
+  function redeemInvite(code, tk) {
+    if (!code) return Promise.resolve({ ok: false, msg: '没填特邀码' });
+    return post('/api/invite/redeem', { code: code, token: tk, deviceId: devId(), devName: dname(), from: 'app' })
+      .then(function (r) {
+        if (!r || !r.ok) { toast((r && r.msg) || '特邀码用不了'); return r || { ok: false, msg: '特邀码用不了' }; }
+        var act = null;
+        try { act = window.LIC.activate(r.code); } catch (e) { act = null; }
+        try { if (window.render) window.render(); } catch (e) {}
+        toast('特邀码已生效：' + (r.forever ? '永久授权' : (r.exp ? ('到 ' + r.exp + ' 00:00') : (r.m || '已授权'))));
+        return r;
+      })
+      .catch(function () { toast('特邀码领取失败，检查网络'); return { ok: false, msg: '网络不太好，再试一次' }; });
+  }
+  window.__redeemInvite = redeemInvite;
+
   function syncLic(tk) {
     if (!window.LIC || !window.LIC.status) return;
     /* 本机已有授权：先绑到账号上 */
@@ -452,7 +522,21 @@
   /* 把云端给的卡列表尝试激活（本机已激活就不动） */
   function restore(list, tk) {
     if (!list || !list.length) return false;
-    try { var s0 = window.LIC.status(); if (s0 && s0.active) return true; } catch (e) {}
+    /* 本机已经有卡，且这张卡还在云端清单里 → 什么都不用做。
+       只有本机卡已经不在清单里（管理员升级换卡 / 移除）时才切换，避免两张卡来回跳。 */
+    try {
+      var s0 = window.LIC.status();
+      if (s0 && s0.active && s0.code) {
+        var n0 = String(s0.code).toUpperCase().replace(/[^0-9A-Z]/g, '');
+        for (var q = 0; q < list.length; q++) {
+          if (String(list[q].code || '').toUpperCase().replace(/[^0-9A-Z]/g, '') === n0) return true;
+        }
+      } else if (s0 && s0.active) {
+        return true;
+      }
+    } catch (e) {}
+    /* 云端把最好的那张排在前面 */
+    try { list = list.slice().sort(function (x, y) { return (y.live ? 1 : 0) - (x.live ? 1 : 0); }); } catch (e8) {}
     var i = 0;
     var done = false;
     var go = function () {
@@ -582,7 +666,14 @@
       if (pre && pre !== 'CLAIMED') return pre;
       if (logged) {
         return get('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dev))
-          .then(takeList).catch(function () { return null; });
+          .then(function (d) {
+            if (d && d.ok === false && d.code === 'NEED_LOGIN') {
+              var e1 = new Error('登录已失效');
+              e1.needLogin = true;
+              throw e1;
+            }
+            return takeList(d);
+          });
       }
       return Promise.resolve(null);
     }).then(function (list) {
@@ -591,9 +682,19 @@
         try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e8) {}
         return { ok: false, msg: '云端还没有给你开通，等管理员处理后再点一次' };
       }
-      var hit = '';
-      for (var i = 0; i < list.length; i++) {
-        if (localAct(list[i].code)) { hit = list[i].code; break; }
+      var cur = '';
+      try { var sc = window.LIC.status(); if (sc && sc.active && sc.code) cur = String(sc.code).toUpperCase().replace(/[^0-9A-Z]/g, ''); } catch (e0) {}
+      var order = list.slice();
+      order.sort(function (x, y) { return (y.live ? 1 : 0) - (x.live ? 1 : 0); });
+      var hit = '', hitInfo = null;
+      for (var i = 0; i < order.length; i++) {
+        var nm = String(order[i].code || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+        if (cur && nm === cur) { hit = order[i].code; hitInfo = order[i]; break; }
+      }
+      if (!hit) {
+        for (var j = 0; j < order.length; j++) {
+          if (localAct(order[j].code)) { hit = order[j].code; hitInfo = order[j]; break; }
+        }
       }
       if (!hit) return { ok: false, msg: '查到了授权但本机校验不通过，请联系管理员' };
       if (logged) {
@@ -603,7 +704,24 @@
         if (window.__repaint) window.__repaint();
         else if (window.render) window.render();
       } catch (e) {}
-      return { ok: true, code: hit };
+      var changed = !!(cur && hit && String(hit).toUpperCase().replace(/[^0-9A-Z]/g, '') !== cur);
+      return { ok: true, code: hit, changed: changed,
+        same: !!(cur && hit && !changed),
+        desc: (hitInfo && hitInfo.m) || '', exp: (hitInfo && hitInfo.exp) || '' };
+    }).catch(function (e) {
+      if (e && e.needLogin) {
+        return { ok: false, needLogin: true,
+          msg: '登录已失效（可能刚在别的设备登录过这个号），重新登录再刷新授权' };
+      }
+      /* 本机其实已经有生效授权：网络抖动但功能正常的，别再报「连不上」吓人 */
+      var alive = null;
+      try { alive = window.LIC && LIC.status ? LIC.status() : null; } catch (e3) { alive = null; }
+      if (alive && alive.active) {
+        return { ok: true, code: alive.code || '', same: true, changed: false,
+          desc: alive.m || '', exp: alive.exp || '', msg: '网络不太稳，已继续使用本机授权' };
+      }
+      return { ok: false, net: true,
+        msg: '连不上服务器（' + ((e && e.message) || '网络不通') + '），点重试，或换 Wi-Fi / 流量再试' };
     });
   }
 
@@ -799,7 +917,7 @@
       if (old) old.parentNode.removeChild(old);
       var f = document.createElement('iframe');
       f.id = '__chatFrame';
-      f.src = 'chat.html' + (msg ? ('?auto=' + encodeURIComponent(msg)) : '');
+      f.src = 'chat.html?v=93' + (msg ? ('&auto=' + encodeURIComponent(msg)) : '');
       f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100001;background:#f5f8ff';
       document.body.appendChild(f);
       return true;
@@ -809,6 +927,10 @@
 
   /* ---------------- 卡密被移除后的提示 ---------------- */
   function showRevoked(rev) {
+    /* 管理员已把卡从账号移除：本机立刻回到免费版，不能还顶着「已授权」 */
+    try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e) {}
+    try { localStorage.removeItem('gdzk_lic_owner'); } catch (e) {}
+    try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e) {}
     try {
       var sig = String((rev && rev.at) || '') + '|' + String((rev && rev.code) || '');
       if (localStorage.getItem('gdzk_revseen') === sig) return;
@@ -886,6 +1008,7 @@
   window.ACC = {
     api: API, getToken: getToken, getUser: getUser,
     show: showMask, info: showInfo, boot: boot, paint: paint,
-    pullLic: pullLic, pullDev: pullDev, claimPhone: claimPhone, rebindRequest: rebindRequest, refreshLic: refreshLic
+    pullLic: pullLic, pullDev: pullDev, claimPhone: claimPhone, rebindRequest: rebindRequest, refreshLic: refreshLic, syncTk: syncTk,
+    redeemInvite: redeemInvite
   };
 })();

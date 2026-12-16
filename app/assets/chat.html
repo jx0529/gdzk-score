@@ -78,7 +78,7 @@
   var API = 'https://api.xinyu828.asia';
   var IMG = API + '/img/';
   var LS = 'gdzk_chat_log';
-  var MSGS = [], LAST = 0, TIMER = null, WAIT = 0;
+  var MSGS = [], LAST = 0, TIMER = null, WAIT = 0, FAILS = 0;
 
   function $(id) { return document.getElementById(id); }
   function esc(t) {
@@ -198,9 +198,19 @@
     if (tk) q += '&token=' + encodeURIComponent(tk); else q += '&dev=' + encodeURIComponent(dv);
     req('GET', API + '/api/chat/history' + q, '', function (code, j) {
       if (!j || !j.ok) {
+        FAILS++;
+        if (FAILS >= 3 && !$('state').querySelector('[data-retry]')) {
+          $('state').innerHTML = (j && j.msg ? esc(j.msg) + '<br>' : '')
+            + '连接失败（错误码 ' + esc(String(code)) + '）'
+            + (String(text || '').trim() ? '<br><span style="font-size:11px;color:#a6b1c4">'
+                + esc(String(text).trim().slice(0, 50)) + '</span>' : '')
+            + '<br><span data-retry="1" style="color:#2f5cf6;font-weight:700">点这里重试</span>';
+          return;
+        }
         $('state').textContent = (j && j.msg) ? j.msg : ('连接失败（' + code + '），正在重试…');
         return;
       }
+      FAILS = 0;
       var list = j.list || [];
       $('state').textContent = list.length ? '在线 · 有新消息' : '在线，一般当天回复';
       if (list.length) {
@@ -256,6 +266,10 @@
   $('back').addEventListener('click', function () {
     try { if (window.CH && CH.close) { CH.close(); return; } } catch (e) {}
     try { history.back(); } catch (e) {}
+  });
+  $('state').addEventListener('click', function (e) {
+    var t2 = e.target;
+    if (t2 && t2.getAttribute && t2.getAttribute('data-retry')) { FAILS = 0; LAST = 0; MSGS = []; pull(true); }
   });
   $('send').addEventListener('click', send);
   $('inp').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });

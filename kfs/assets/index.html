@@ -58,10 +58,10 @@
   .cmp input:focus{border-color:#9db2ff;background:#fff;box-shadow:0 0 0 3px rgba(93,124,255,.12)}
   .cmp .sb{border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:12px;
     padding:11px 16px;font:inherit;font-size:14.5px;font-weight:700}
-  .mask{position:fixed;inset:0;background:rgba(10,18,40,.45);display:flex;align-items:center;justify-content:center;
-    padding:22px;z-index:30}
+  .mask{position:fixed;inset:0;background:rgba(10,18,40,.5);display:flex;align-items:center;justify-content:center;
+    padding:22px;z-index:10050}
   .dlg{width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 20px 16px;
-    box-shadow:0 24px 60px rgba(10,25,60,.3)}
+    box-shadow:0 24px 60px rgba(10,25,60,.3);max-height:82vh;overflow:auto}
   .dlg .m{font-size:14px;line-height:1.78;white-space:pre-wrap;word-break:break-word}
   .dlg .btns{display:flex;gap:9px;margin-top:16px}
   .dlg .btns button{flex:1;padding:12px;border:0;border-radius:12px;font:inherit;font-size:14.5px;font-weight:700}
@@ -86,7 +86,9 @@
 
 <div class="head">
   <b>客服工作台</b>
-  <div class="sub">主程序用户发来的消息会出现在这里，回复会直接推到他手机上。</div>
+  <div class="sub">主程序用户发来的消息会出现在这里，回复会直接推到他手机上。
+    <button id="clogBtn" style="margin-left:8px;padding:2px 9px;font-size:11.5px;border-radius:99px;border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit">更新日志</button>
+  </div>
 </div>
 <div class="bar">
   <input id="q" placeholder="搜姓名 / 手机号" autocomplete="off" enterkeyhint="search">
@@ -99,6 +101,7 @@
   <div class="rhead">
     <button id="back">返回</button>
     <div class="who"><b id="who">访客</b><span id="sub"></span></div>
+    <button id="acct">账号</button>
     <button id="del">删除</button>
   </div>
   <div class="msgs" id="msgs"></div>
@@ -110,6 +113,41 @@
 </div>
 
 <script>
+/* ---- 更新日志 ---- */
+var CLOG_KFS=[{v:'1.4',d:'2026-12-16',items:['发卡/升级规则与管理系统一致','账号面板显示卡型与剩余次数','新增更新日志']},
+ {v:'1.3',d:'2026-12-16',items:['会话内「账号」面板：封禁/解封、发卡、升级、移除卡、移除账号','发卡后可直接把卡号发给用户']}];
+function cesc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function clogLines(list){
+  var h='';
+  (list||[]).forEach(function(o){
+    h+='<div style="padding:10px 0;border-top:1px solid #eef2f9">'
+     +'<div style="font-size:13.5px;font-weight:800;color:#17213a">v'+cesc(o.v||'')
+     +'<span style="font-weight:500;color:#8695aa;font-size:11.5px;margin-left:8px">'+cesc(o.d||'')+'</span></div>';
+    (o.items||[]).forEach(function(x){ h+='<div style="font-size:12.5px;line-height:1.8;color:#3c4a63;margin-top:3px">· '+cesc(x)+'</div>'; });
+    h+='</div>';
+  });
+  return h||'<div style="color:#8695aa;font-size:12.5px">暂无记录</div>';
+}
+function openClog(){
+  var m=document.createElement('div');
+  m.className='mask';
+  m.style.cssText='position:fixed;inset:0;z-index:10050;background:rgba(12,20,40,.5);display:flex;align-items:center;justify-content:center;padding:18px';
+  m.innerHTML='<div style="width:100%;max-width:360px;background:#fff;border-radius:16px;padding:16px;max-height:80vh;overflow:auto">'
+   +'<div style="font-size:15px;font-weight:800;color:#17213a">更新日志</div>'
+   +'<div id="clogK" style="margin-top:6px">'+clogLines(CLOG_KFS)+'</div>'
+   +'<button id="clogX" style="width:100%;margin-top:12px;padding:10px;border-radius:11px;border:1px solid #e6ebf5;background:#fff;color:#7b889c;font:inherit;font-size:13px">关闭</button></div>';
+  document.body.appendChild(m);
+  m.addEventListener('click',function(e){ if(e.target===m||e.target.id==='clogX') m.remove(); });
+  fetch('https://xinyu828.asia/gdzk/changelog.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){return r.json();}).then(function(j){
+      if(j&&j.kfs&&j.kfs.length){ var b=document.getElementById('clogK'); if(b) b.innerHTML=clogLines(j.kfs); }
+    }).catch(function(){});
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('clogBtn');
+  if(b) b.addEventListener('click',openClog);
+});
+
 (function () {
   var API = 'https://api.xinyu828.asia';
   var KEY = '80992e199b6c33642241475e4863cf39';
@@ -266,6 +304,273 @@
 
   var listTimer = null, roomTimer = null;
 
+
+  /* ---------- 账号操作（与管理系统同一套接口） ---------- */
+  var acctMask = null, acctData = null, acctPhone = '';
+
+  function acctPost(body, cb) {
+    var o = { key: KEY };
+    for (var k in body) if (Object.prototype.hasOwnProperty.call(body, k)) o[k] = body[k];
+    post('/api/acctadmin', o, function (code, j) { cb(j || {}, code); });
+  }
+  function acctClose() { if (acctMask) { acctMask.remove(); acctMask = null; } }
+  function acctBox(html) {
+    var b = document.getElementById('acBox');
+    if (b) b.innerHTML = html;
+  }
+  function acctOpen() {
+    var e = LIST.filter(function (x) { return x.sid === CUR; })[0] || {};
+    var phone = e.phone || '';
+    if (!/^1[3-9]\d{9}$/.test(phone)) {
+      dlg('这个会话还没绑定账号，做不了账号操作。');
+      return;
+    }
+    acctPhone = phone;
+    acctMask = document.createElement('div');
+    acctMask.style.cssText = 'position:fixed;inset:0;z-index:9990;background:rgba(12,20,40,.45);'
+      + 'display:flex;align-items:center;justify-content:center;padding:16px';
+    acctMask.innerHTML = '<div id="acBox" style="width:100%;max-width:400px;background:#fff;border-radius:18px;'
+      + 'padding:16px;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(10,25,60,.28)">'
+      + '<div style="font-size:13px;color:#8695aa">正在读取账号…</div></div>';
+    document.body.appendChild(acctMask);
+    acctMask.addEventListener('click', function (ev) { if (ev.target === acctMask) acctClose(); });
+    acctLoad();
+  }
+  function acctLoad() {
+    acctPost({ action: 'get', phone: acctPhone }, function (j) {
+      if (!j.ok) { acctBox('<div style="font-size:13.5px;color:#c53030">读取失败：'
+        + esc(j.msg || '网络问题') + '</div>'); return; }
+      acctData = j;
+      acctPaint();
+    });
+  }
+  function acctBtn(label, act, extra) {
+    return '<button data-act="' + act + '"' + (extra || '') + ' style="padding:9px 13px;font-size:13px;'
+      + 'border-radius:11px;border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;'
+      + 'font-weight:600;box-shadow:none;cursor:pointer">' + label + '</button>';
+  }
+  function acctPaint() {
+    var u = acctData.user || {}, cards = acctData.cards || [], banned = !!u.banned;
+    var h = '<div style="display:flex;align-items:center;gap:8px">'
+      + '<div style="flex:1;min-width:0"><div style="font-size:15.5px;font-weight:800;color:#17213a">'
+      + esc(u.name || '未填姓名') + '</div>'
+      + '<div style="font-size:12px;color:#8695aa;margin-top:2px">' + esc(u.phone) + '</div></div>'
+      + '<button data-act="close" style="padding:7px 13px;font-size:12.5px;border-radius:99px;background:#f4f6fb;'
+      + 'border:1px solid #e6ebf5;color:#7b889c;font:inherit;box-shadow:none">关闭</button></div>';
+
+    h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'
+      + (banned
+        ? '<span style="padding:5px 10px;border-radius:99px;background:#fff2f2;border:1px solid #f6cccc;'
+          + 'color:#c53030;font-size:12px">已封禁' + (u.banReason ? '：' + esc(u.banReason) : '') + '</span>'
+        : '<span style="padding:5px 10px;border-radius:99px;background:#eefaf3;border:1px solid #c6e8d7;'
+          + 'color:#0f7d52;font-size:12px">账号正常</span>')
+      + '<span style="padding:5px 10px;border-radius:99px;background:#f4f6fb;border:1px solid #e6ebf5;'
+      + 'color:#3a4a66;font-size:12px">名下卡 ' + cards.length + ' 张</span>'
+      + '<span style="padding:5px 10px;border-radius:99px;background:#f4f6fb;border:1px solid #e6ebf5;'
+      + 'color:#3a4a66;font-size:12px">' + (u.multi ? ('多设备 ' + (u.maxDev || 3) + ' 台') : '单设备') + '</span>'
+      + '</div>';
+
+    h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">'
+      + acctBtn(banned ? '解封账号' : '封禁账号', 'ban') + '</div>';
+
+    var LC = acctData.liveCard || null;
+    if (LC) {
+      var lk = (LC.meta && LC.meta.k) || '', ln = (LC.meta && LC.meta.n) || 0, lfo = lk === 'p';
+      h += '<div style="margin-top:16px;font-size:13px;font-weight:800;color:#17213a">当前生效卡</div>'
+        + '<div style="margin-top:7px;padding:11px;border-radius:12px;background:#f2fbf6;border:1px solid #c6e8d7">'
+        + '<div style="font-family:ui-monospace,monospace;font-size:12px;color:#0b5f3f;word-break:break-all">'
+        + esc(LC.code || '') + '</div>'
+        + '<div style="font-size:11.5px;color:#0f7d52;margin-top:4px">' + esc((LC.meta && LC.meta.m) || '') + '</div>'
+        + '</div>';
+      h += '<div style="margin-top:14px;font-size:13px;font-weight:800;color:#17213a">升级这张卡</div>';
+      if (lfo) {
+        h += '<div style="font-size:11.5px;color:#b45309;margin:3px 0 0">已经是永久卡，不能再加时间或次数</div>';
+      } else {
+        h += '<div style="font-size:11.5px;color:#8695aa;margin:3px 0 8px">'
+          + '升级会给一张新卡、旧卡同时作废，记得把新卡号发给他</div>'
+          + '<div style="display:flex;gap:6px;flex-wrap:wrap">';
+        if (lk !== 'times') {
+          h += '<button data-act="upgrade" data-add="days" data-n="30" style="padding:9px 13px;font-size:13px;'
+            + 'border-radius:11px;border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;'
+            + 'font-weight:600;box-shadow:none">+30 天</button>'
+            + '<button data-act="upgrade" data-add="days" data-n="90" style="padding:9px 13px;font-size:13px;'
+            + 'border-radius:11px;border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;'
+            + 'font-weight:600;box-shadow:none">+90 天</button>'
+            + '<button data-act="upgrade" data-add="days" data-n="365" style="padding:9px 13px;font-size:13px;'
+            + 'border-radius:11px;border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;'
+            + 'font-weight:600;box-shadow:none">+365 天</button>';
+        }
+        if (ln > 0) {
+          h += '<button data-act="upgrade" data-add="times" data-n="10" style="padding:9px 13px;font-size:13px;'
+            + 'border-radius:11px;border:1px solid #f0e0b8;background:#fffaf0;color:#8a6d1f;font:inherit;'
+            + 'font-weight:600;box-shadow:none">+10 次</button>'
+            + '<button data-act="upgrade" data-add="times" data-n="50" style="padding:9px 13px;font-size:13px;'
+            + 'border-radius:11px;border:1px solid #f0e0b8;background:#fffaf0;color:#8a6d1f;font:inherit;'
+            + 'font-weight:600;box-shadow:none">+50 次</button>';
+        }
+        h += '<button data-act="upgrade" data-add="forever" data-n="0" style="padding:9px 13px;font-size:13px;'
+          + 'border-radius:11px;border:1px solid #c6e8d7;background:#eefaf3;color:#0f7d52;font:inherit;'
+          + 'font-weight:600;box-shadow:none">转永久</button></div>';
+      }
+    } else {
+    h += '<div style="margin-top:16px;font-size:13px;font-weight:800;color:#17213a">发一张新卡密</div>'
+      + '<div style="font-size:11.5px;color:#8695aa;margin:3px 0 8px">生成后自动绑到他名下，卡号会写进公开清单</div>'
+      + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+      + '<button data-act="issue" data-spec="forever" style="padding:9px 13px;font-size:13px;border-radius:11px;'
+      + 'border:1px solid #c6e8d7;background:#eefaf3;color:#0f7d52;font:inherit;font-weight:600;box-shadow:none">永久</button>'
+      + '<button data-act="issue" data-spec="days:30" style="padding:9px 13px;font-size:13px;border-radius:11px;'
+      + 'border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;font-weight:600;box-shadow:none">30 天</button>'
+      + '<button data-act="issue" data-spec="days:90" style="padding:9px 13px;font-size:13px;border-radius:11px;'
+      + 'border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;font-weight:600;box-shadow:none">90 天</button>'
+      + '<button data-act="issue" data-spec="days:365" style="padding:9px 13px;font-size:13px;border-radius:11px;'
+      + 'border:1px solid #dbe4fb;background:#eef3ff;color:#1b3f8f;font:inherit;font-weight:600;box-shadow:none">365 天</button>'
+      + '<button data-act="issue" data-spec="times:10" style="padding:9px 13px;font-size:13px;border-radius:11px;'
+      + 'border:1px solid #f0e0b8;background:#fffaf0;color:#8a6d1f;font:inherit;font-weight:600;box-shadow:none">限 10 次</button>'
+      + '</div>';
+    }
+
+    h += '<div id="acNew"></div>';
+
+    h += '<div style="margin-top:16px;font-size:13px;font-weight:800;color:#17213a">名下卡密</div>';
+    if (!cards.length) {
+      h += '<div style="font-size:12.5px;color:#8695aa;margin-top:6px">还没有卡，点上面按钮发一张</div>';
+    } else {
+      cards.forEach(function (c) {
+        h += '<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #eff2f9">'
+          + '<div style="flex:1;min-width:0">'
+          + '<div style="font-family:ui-monospace,monospace;font-size:11.5px;color:'
+          + (c.live ? '#0f7d52' : '#98a4b8') + ';word-break:break-all">' + esc(c.code || '仅指纹') + '</div>'
+          + '<div style="font-size:11px;color:#98a4b8;margin-top:2px">'
+          + esc((c.meta && c.meta.m) || '') + (c.live ? ' · 生效中' : ' · 已失效') + '</div></div>'
+          + '<button data-act="uncard" data-code="' + esc(c.code || '') + '" style="flex:none;padding:6px 11px;'
+          + 'font-size:12px;border-radius:99px;background:#fdf1f1;border:1px solid #f3d6d6;color:#b91c1c;'
+          + 'font:inherit;box-shadow:none">移除</button></div>';
+      });
+    }
+
+    h += '<button data-act="del" style="width:100%;margin-top:18px;padding:11px;border-radius:12px;'
+      + 'background:#b91c1c;border:0;color:#fff;font:inherit;font-weight:700;font-size:13.5px;box-shadow:none">'
+      + '移除账号</button>';
+    acctBox(h);
+  }
+  function acctShowCode(code, meta) {
+    var box = document.getElementById('acNew');
+    if (!box) return;
+    box.innerHTML = '<div style="margin-top:12px;padding:12px;border-radius:13px;background:#f2fbf6;'
+      + 'border:1px solid #c6e8d7">'
+      + '<div style="font-size:11.5px;color:#0f7d52">新卡已生成 · ' + esc((meta && meta.m) || '') + '</div>'
+      + '<div style="font-family:ui-monospace,monospace;font-size:14px;font-weight:700;color:#0b5f3f;'
+      + 'margin:6px 0 9px;word-break:break-all">' + esc(code) + '</div>'
+      + '<div style="display:flex;gap:6px">'
+      + '<button data-act="copy" data-code="' + esc(code) + '" style="flex:1;padding:9px;font-size:12.5px;'
+      + 'border-radius:10px;border:1px solid #c6e8d7;background:#fff;color:#0f7d52;font:inherit;box-shadow:none">复制卡号</button>'
+      + '<button data-act="sendcode" data-code="' + esc(code) + '" data-meta="' + esc((meta && meta.m) || '') + '" '
+      + 'style="flex:1;padding:9px;font-size:12.5px;border-radius:10px;border:0;background:#0f7d52;color:#fff;'
+      + 'font:inherit;font-weight:600;box-shadow:none">发给用户</button></div></div>';
+  }
+  function acctAct(act, btn) {
+    if (act === 'close') { acctClose(); return; }
+    if (act === 'ban') {
+      var banned = !!(acctData && acctData.user && acctData.user.banned);
+      dlg(banned ? '解封这个账号？' : '封禁这个账号？封了之后他打开软件会被拦住，只能找客服。', banned ? '解封' : '封号', function (ok) {
+        if (!ok) return;
+        acctPost({ action: banned ? 'unban' : 'ban', phone: acctPhone, reason: '客服操作' }, function (j) {
+          if (!j.ok) { toast('失败：' + (j.msg || '网络问题')); return; }
+          acctLoad();
+          loadList(true);
+        });
+      }, '取消');
+      return;
+    }
+    if (act === 'issue') {
+      var spec = btn.getAttribute('data-spec') || '';
+      var body = { action: 'issue', phone: acctPhone };
+      if (spec === 'forever') body.kind = 'forever';
+      else if (spec.indexOf('days:') === 0) { body.kind = 'days'; body.days = Number(spec.slice(5)); }
+      else { body.kind = 'times'; body.times = Number(spec.slice(6)); }
+      var old = btn.textContent;
+      btn.disabled = true; btn.textContent = '生成中…';
+      acctPost(body, function (j) {
+        btn.disabled = false; btn.textContent = old;
+        if (!j.ok) {
+          if (j.code === 'HAS_CARD') { setTimeout(acctLoad, 300); }
+          dlg('发卡失败：' + (j.msg || '网络问题'));
+          return;
+        }
+        acctShowCode(j.code, j.meta);
+        setTimeout(acctLoad, 1200);
+        setTimeout(acctLoad, 3200);
+      });
+      return;
+    }
+    if (act === 'upgrade') {
+      var add2 = btn.getAttribute('data-add') || '';
+      var n3 = Number(btn.getAttribute('data-n') || 0);
+      var label = add2 === 'forever' ? '转成永久卡' : (add2 === 'days' ? ('延长 ' + n3 + ' 天') : ('加 ' + n3 + ' 次'));
+      var lc2 = (acctData && acctData.liveCard) || {};
+      dlg('确认' + label + '？\n\n旧卡 ' + (lc2.code || '') + ' 会立刻作废，生成一张新的卡号。\n升级后记得把新卡号发给他。', '确认升级', function (ok) {
+        if (!ok) return;
+        var body2 = { action: 'upgrade', phone: acctPhone, add: add2, n: n3 };
+        btn.disabled = true; var oldTxt = btn.textContent; btn.textContent = '处理中…';
+        acctPost(body2, function (j) {
+          btn.disabled = false; btn.textContent = oldTxt;
+          if (!j.ok) { dlg('升级失败：' + (j.msg || '网络问题')); return; }
+          acctShowCode(j.code, j.meta);
+          setTimeout(acctLoad, 1500);
+          setTimeout(acctLoad, 3500);
+        });
+      }, '取消');
+      return;
+    }
+    if (act === 'uncard') {
+      var code = btn.getAttribute('data-code') || '';
+      dlg('把这张卡从他名下移除？卡本身还在，可以再授权给别人。', '移除', function (ok) {
+        if (!ok) return;
+        post('/api/cardowner', { key: KEY, phone: acctPhone, code: code }, function (c, j) {
+          if (!j || !j.ok) { toast('移除失败：' + ((j && j.msg) || '')); return; }
+          acctLoad();
+        });
+      }, '取消');
+      return;
+    }
+    if (act === 'del') {
+      dlg('移除这个账号？\n\n名下卡会解绑（卡还在，可再授权），他之后无法登录。这一步不能撤回。', '移除账号', function (ok) {
+        if (!ok) return;
+        acctPost({ action: 'del', phone: acctPhone }, function (j) {
+          if (!j.ok) { toast('移除失败：' + (j.msg || '')); return; }
+          acctClose(); closeRoom();
+        });
+      }, '取消');
+      return;
+    }
+    if (act === 'copy') {
+      var cd = btn.getAttribute('data-code') || '';
+      try {
+        if (window.Native && Native.copy) { Native.copy(cd); toast('已复制'); return; }
+      } catch (e) {}
+      try {
+        navigator.clipboard.writeText(cd); toast('已复制'); btn.textContent = '已复制';
+      } catch (e) { dlg(cd); }
+      return;
+    }
+    if (act === 'sendcode') {
+      var code2 = btn.getAttribute('data-code') || '';
+      var meta2 = btn.getAttribute('data-meta') || '';
+      var txt = '你的授权码：' + code2 + (meta2 ? ('\n' + meta2) : '')
+        + '\n\n打开软件 →「更多」→ 授权码 → 粘贴 → 激活。';
+      post('/api/chat/send', { role: 's', key: KEY, sid: CUR, t: txt }, function (c, j) {
+        if (!j || !j.ok) { toast('发送失败：' + ((j && j.msg) || '')); return; }
+        toast('已发给他');
+        LAST = 0; MSGS = []; loadHistory(true);
+      });
+      return;
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('#acBox [data-act]') : null;
+    if (b) acctAct(b.getAttribute('data-act'), b);
+  }, true);
+
   function openRoom(sid) {
     CUR = sid;
     var e = LIST.filter(function (x) { return x.sid === sid; })[0] || {};
@@ -328,6 +633,7 @@
   $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') loadList(); });
   $('reload').addEventListener('click', function () { loadList(); });
   $('back').addEventListener('click', closeRoom);
+  $('acct').addEventListener('click', acctOpen);
   $('send').addEventListener('click', sendText);
   $('inp').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendText(); });
   $('del').addEventListener('click', function () {

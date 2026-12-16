@@ -7,11 +7,11 @@ V="${1:?需要补丁号，例如 6602}"
 NOTE="${2:-界面优化}"
 CODE="${3:-$(grep -o 'android:versionCode="[0-9]*"' app/AndroidManifest.xml | grep -o '[0-9]*')}"
 TMP=$(mktemp -d)
-cp app/assets/index.html app/assets/account.js app/assets/license.js app/assets/campus.js app/assets/data.js "$TMP"/
-( cd "$TMP" && zip -q -9 "../patch_v$V.zip" index.html account.js license.js campus.js data.js ) || ( cd "$TMP" && python3 -c "
+cp app/assets/index.html app/assets/account.js app/assets/license.js app/assets/campus.js app/assets/data.js app/assets/sz.js "$TMP"/
+( cd "$TMP" && zip -q -9 "../patch_v$V.zip" index.html account.js license.js campus.js data.js sz.js ) || ( cd "$TMP" && python3 -c "
 import zipfile,os
 z=zipfile.ZipFile('../patch_v$V.zip','w',zipfile.ZIP_DEFLATED,9)
-for f in ['index.html','account.js','license.js','campus.js','data.js']: z.write(f,f)
+for f in ['index.html','account.js','license.js','campus.js','data.js','sz.js']: z.write(f,f)
 z.close()")
 ZIP="../patch_v$V.zip"
 HASH=$(sha256sum "$TMP/../patch_v$V.zip" | cut -d' ' -f1)

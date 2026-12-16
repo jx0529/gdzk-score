@@ -247,6 +247,10 @@
       + '      <label>密码</label>'
       + '      <input id="gzPwd" type="password" placeholder="至少 6 位" autocomplete="current-password">'
       + '    </div>'
+      + '    <div class="gzfield">'
+      + '      <label>特邀码（选填）</label>'
+      + '      <input id="gzInv" type="text" placeholder="有特邀码就填，登录后自动开通" autocomplete="off" spellcheck="false">'
+      + '    </div>'
       + '    <button class="gzbtn" type="submit" id="gzGo">登录</button>'
       + '    <div class="gzerr" id="gzErr"></div>'
       + '    <button type="button" id="gzSkip" style="width:100%;margin-top:10px;background:none;border:none;color:#7a869a;font-size:12.5px;padding:8px;cursor:pointer;font-family:inherit">先不填，直接看</button>'
@@ -308,11 +312,13 @@
           go2.textContent = mode === 'reg' ? '注册并登录' : '登录';
           if (!d || !d.ok) { err.textContent = (d && d.msg) || '失败了，稍后再试'; return; }
           saveLogin(d.token, d.user || { name: name, phone: phone });
+          var invv = (document.getElementById('gzInv') ? document.getElementById('gzInv').value : '') || '';
           var m2 = document.getElementById('gzMask');
           if (m2) m2.remove();
           paintUser();
           syncLic(d.token);
           if (d.needPwd) setTimeout(function () { try { forcePwd(d.token, pwd); } catch (e) {} }, 400);
+          if (invv.trim()) setTimeout(function () { redeemInvite(invv.trim(), d.token); }, 500);
         })
         .catch(function () {
           go2.disabled = false;
@@ -338,6 +344,38 @@
     if (m) m.remove();
     paintUser();
   }
+
+  /* 特邀码：从卡池领一张卡绑到账号，本机直接开通 */
+  function redeemInvite(code, tk) {
+    if (!code) return Promise.resolve({ ok: false, msg: '没填特邀码' });
+    return post('/api/invite/redeem', { code: code, token: tk, deviceId: devId(), from: 'web' })
+      .then(function (r) {
+        if (!r || !r.ok) { if (W.toastMsg) W.toastMsg((r && r.msg) || '特邀码用不了'); return r || { ok: false }; }
+        /* 网页版的卡密清单是异步下载的：先试正常激活（能拿到到期日），
+           清单没下载完就重试两次，最后才退回「账号直通」 */
+        /* 服务端刚发卡一定有效：先用「账号直通」落库（带服务端给的到期日），
+           再去争取正常激活（能覆盖更细的规格） */
+        try { LIC.acctActivate(r.code, { m: r.m || '', n: r.n || 0, exp: r.e || '', both: !!r.both, total: r.n || 0 }); } catch (e0) {}
+        try { if (W.render) W.render(); } catch (e1) {}
+        var tries = 0;
+        function tryAct() {
+          var r2 = null;
+          try { r2 = LIC.activate(r.code); } catch (e) { r2 = null; }
+          if (r2 && r2.ok) { try { if (W.render) W.render(); } catch (e2) {} return; }
+          tries++;
+          if (tries < 4) { setTimeout(tryAct, 1200 * tries); return; }
+          try { if (LIC.acctActivate) LIC.acctActivate(r.code); } catch (e5) {}
+          try { syncLic(tk, true); } catch (e6) {}
+          try { if (W.render) W.render(); } catch (e7) {}
+        }
+        tryAct();
+        try { if (W.render) W.render(); } catch (e2) {}
+        if (W.toastMsg) W.toastMsg('特邀码已生效：' + (r.forever ? '永久授权' : (r.exp ? ('到 ' + r.exp + ' 00:00') : '已授权')));
+        return r;
+      })
+      .catch(function () { return { ok: false }; });
+  }
+  W.__redeemInvite = redeemInvite;
 
   function isLogged() {
     var u = getUser();
@@ -566,14 +604,57 @@
   }
 
   /* 登录后把云端绑定的卡密带过来（本机没激活时才拉） */
+  /* 手动刷新授权：按登录手机号从云端把卡拉回来（网页版「刷新授权」按钮用） */
+  function pullLicNow() {
+    /* 登录凭证的键是 gdzk_token（TK）；以前这里读的是 gzw_tk，
+       永远读不到登录态，所以每次点「刷新授权」都判成未登录、弹出登录框 */
+    var tk = getToken();
+    if (!tk || tk === 'guest' || tk === 'local') {
+      return Promise.resolve({ ok: false, needLogin: true, msg: '请先用手机号登录，授权是跟着账号走的' });
+    }
+    var dv = 'web|' + (navigator.userAgent || '').slice(0, 40);
+    return apiGet('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dv))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) {
+          if (d && d.code === 'NEED_LOGIN') return { ok: false, needLogin: true, msg: '登录已失效，请重新登录一次' };
+          return { ok: false, msg: (d && d.msg) || '服务器没有正常返回' };
+        }
+        var list = d.list || [];
+        if (!list.length) {
+          /* 云端确实没有卡：本机若还留着授权，说明卡已被管理员移除，立刻清掉 */
+          try {
+            var st0 = (typeof LIC !== 'undefined' && LIC.status) ? LIC.status() : null;
+            if (st0 && st0.active) {
+              try { LIC.clear(); } catch (e0) {}
+              try { localStorage.removeItem('gzw_lic_owner'); } catch (e1) {}
+              try { if (W.refresh) W.refresh(); else render(); } catch (e2) {}
+              return { ok: false, removed: true, msg: '管理员已经把这张卡移除了，本机已回到免费版' };
+            }
+          } catch (e9) {}
+          return { ok: false, msg: '这个账号名下还没有授权码' };
+        }
+        var pick = (d.best && d.best.code) ? d.best.code : list[0].code;
+        var res = null;
+        /* 账号直通优先：服务端都已经确认这个号名下有这张卡了，本机直接放行，不再触发票清单校验和上报 */
+        try { res = LIC.acctActivate ? LIC.acctActivate(pick) : null; } catch (e2) { res = null; }
+        if (!res || !res.ok) { try { res = LIC.activate(pick); } catch (e) { res = null; } }
+        if (!res || !res.ok) return { ok: false, msg: '云端有这张卡，但本机校验没通过，请联系管理员' };
+        try { if (W.refresh) W.refresh(); else render(); } catch (e3) {}
+        /* 这里刻意不再调 /api/activate：换设备号会让服务端认为换机，
+           把这次登录顶掉（表现就是刷新完授权被退出登录）。卡本来就在账号名下，不需要再激活。 */
+        return { ok: true, code: pick };
+      })
+      .catch(function (e) {
+        return { ok: false, net: true, msg: '连不上服务器（' + ((e && e.message) || '网络不通') + '），换网络再试一次' };
+      });
+  }
+  window.__pullLic = pullLicNow;
+
   function syncLic(tk, skipReport) {
     /* 本机已有授权：顺手把它绑到账号上，换设备时能带过去（不阻塞后面拉云端） */
-    try {
-      var st0 = skipReport ? null : LIC.status();
-      if (st0 && st0.active && st0.code) {
-        post('/api/activate', { code: LIC.norm(st0.code), token: tk, deviceId: ('web|' + (navigator.userAgent || '')).slice(0, 60), from: 'web' }).catch(function () {});
-      }
-    } catch (e) {}
+    /* 网页端刻意不上报 /api/activate：授权跟着账号走，网页与 App 共用同一张卡，
+       上报反而可能把账号名下的记录改写成本机残留的旧卡（历史事故），也会多打一次云端。 */
     /* 以账号为准：账号名下只要有一张能用的卡，直接授权，不用再输卡密 */
     try { trialSync(); } catch (e8) {}
     apiGet('/api/mylic?token=' + encodeURIComponent(tk))
@@ -597,8 +678,9 @@
           }
         }
         if (curCode && !owned) {
+          /* 只清本机卡，不删登录：清登录会让用户莫名被退出 */
           try { LIC.clear(); } catch (e5) {}
-          try { localStorage.removeItem('gzw_tk'); } catch (e6) {}
+          try { localStorage.removeItem('gzw_lic_owner'); } catch (e6) {}
           s1 = null;
         }
         if (!list.length) {
@@ -721,7 +803,7 @@
       if (old) old.parentNode.removeChild(old);
       var f = document.createElement('iframe');
       f.id = '__chatFrame';
-      f.src = 'chat.html' + (msg ? ('?auto=' + encodeURIComponent(msg) + '&from=web') : '?from=web');
+      f.src = 'chat.html?v=93' + (msg ? ('&auto=' + encodeURIComponent(msg) + '&from=web') : '&from=web');
       f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100001;background:#f5f8ff';
       document.body.appendChild(f);
       return true;
@@ -785,10 +867,19 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok) {
-          clearLogin(); showMask(); paintUser();
-          if (d && d.code === 'KICKED' && W.toastMsg) {
-            try { W.toastMsg('这个账号刚在另一台设备登录，这里已退出'); } catch (e) {}
+          /* 只有「确实被别的设备顶掉」才退出登录。
+             服务端临时出错、GitHub 限流、网络抖动都不能把人踢下线——
+             以前这里一律 clearLogin，点一次刷新授权就被退出登录了。 */
+          if (d && d.code === 'KICKED') {
+            clearLogin(); showMask(); paintUser();
+            if (W.toastMsg) { try { W.toastMsg('这个账号刚在另一台设备登录，这里已退出'); } catch (e) {} }
+            return;
           }
+          if (watchTimer) clearTimeout(watchTimer);
+          watchTimer = setTimeout(function () {
+            var c0 = getToken();
+            if (c0 && c0 === tk) checkSession(c0, false);
+          }, 30000);
           return;
         }
         if (d.banned) showBanOverlay(d.banned); else hideBanOverlay();

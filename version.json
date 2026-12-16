@@ -1,21 +1,20 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.5",
- "versionCode": 123,
+ "versionName": "1.2.6",
+ "versionCode": 124,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 583012,
  "updatedAt": "2026-12-16",
- "note": "平板两列 + 走势图每点标分",
+ "note": "切换组别不再跳回定位页",
  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "平板/电脑上院校列表一行两所，卡片不再横向拉满，页面宽度收窄居中",
-  "走势折线图除了首尾，中间每个点上方也标出当年分数，首尾标签避开坐标轴",
-  "大图表在宽屏不再被等比放大，固定在一个舒服的尺寸居中显示"
+  "在中职组 / 初中组之间切换时，停在当前页就地刷新：在院校页就换成另一组的院校名单，在数据页就换成另一组的数据，不再被踢回定位页",
+  "滚动位置保持不动，只有需要换内容的地方刷新"
  ],
  "date": "2026-12-16"
 }

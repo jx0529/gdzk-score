@@ -4388,11 +4388,18 @@ function bindView(){
 document.addEventListener('change',function(e){
   var sel=e.target;
   if(!sel || sel.id!=='grpSel') return;
+  var y=window.scrollY||document.documentElement.scrollTop||0;
+  var now=st.group||'zk';
+  if(now===sel.value) return;
   st.group=sel.value;
-  if(st.group==='cz'){ if(st.view==='rank'||st.view==='major'||st.view==='bk') st.view='zk'; }
-  else { st.view='zk'; }
-  try{ render(); }catch(err){}
-  try{ window.scrollTo(0,0); }catch(err2){}
+  /* 就地刷新：停在当前页面，只把两个组各自独有的院校页互换，其余原样 */
+  if(st.group==='cz'){
+    if(st.view==='rank') st.view='czsch';
+    else if(st.view==='major'||st.view==='bk') st.view='zk';
+  }else{
+    if(st.view==='czsch') st.view='rank';
+  }
+  try{ render(y); }catch(err){ try{ render(); }catch(e2){} }
 });
 app.addEventListener('click',function(e){
   var t=e.target;

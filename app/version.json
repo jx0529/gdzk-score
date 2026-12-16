@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.1.2",
- "versionCode": 110,
+ "versionName": "1.1.3",
+ "versionCode": 111,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 570724,
  "updatedAt": "2026-12-16",
- "note": "修掉「已经拿到授权，页面还挂着连不上服务器」的提示",
+ "note": "「更多」新增特邀码页；修更新检查读到旧版本号的问题",
  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "修掉「刷新授权已经成功、页面还弹连不上服务器」的问题：成功后自动收起提示",
-  "连不上服务器的弹窗加了「先关掉」，不想重试可以点掉",
-  "注册时或登录后都能填特邀码，入口在「授权码」卡片最下面"
+  "「更多」里新增「特邀码」页：数据 · 说明 · 特邀码，没登录会提示先登录，填码直接领卡",
+  "修正更新检查读到仓库旧 version.json 导致提示 v7.x 的问题",
+  "刷新授权遇到网络抖动时，本机已有有效授权就不再误报「连不上服务器」"
  ],
  "date": "2026-12-16"
 }

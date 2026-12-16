@@ -28,6 +28,18 @@ public class ChatActivity extends Activity {
     private static final int REQ_IMG = 9401;
     private WebView web;
     private int mPickId = -1;
+    private String mAuto = "";
+
+    private static String jsStr(String s) {
+        StringBuilder b = new StringBuilder("\"");
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '"' || c == '\\') b.append('\\').append(c);
+            else if (c == '\n') b.append("\\n");
+            else b.append(c);
+        }
+        return b.append('"').toString();
+    }
 
     @Override
     protected void onCreate(Bundle b) {
@@ -56,8 +68,22 @@ public class ChatActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         web.addJavascriptInterface(new Bridge(), "CH");
+        web.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override
+            public void onPageFinished(android.webkit.WebView v, String url) {
+                if (mAuto != null && mAuto.length() > 0) {
+                    String js = "window.__autoSend && window.__autoSend(" + jsStr(mAuto) + ")";
+                    try { v.evaluateJavascript(js, null); } catch (Throwable ignored) {}
+                    mAuto = "";
+                }
+            }
+        });
+        /* 已注入过就不叠加 */
 
         setContentView(web);
+        String auto = "";
+        try { auto = getIntent().getStringExtra("auto"); } catch (Throwable ignored) {}
+        mAuto = (auto == null) ? "" : auto;
         web.loadUrl("file:///android_asset/chat.html");
     }
 

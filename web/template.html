@@ -664,11 +664,12 @@ body.printing #chatFab{display:none!important}
 (function(){
   var b=document.getElementById('chatFab');
   if(!b) return;
-  var ok=false;
-  try{ ok = !!(window.Android && window.Android.openChat); }catch(e){}
-  if(ok) b.style.display='inline-flex';
+  /* 网页版也常驻客服入口：没有原生桥就在本页开聊天窗，消息会进后台客服工作台 */
+  b.style.display='inline-flex';
   b.addEventListener('click',function(){
+    try{ if(window.Android && window.Android.openChatMsg){ Android.openChatMsg(''); return; } }catch(e){}
     try{ if(window.Android && Android.openChat){ Android.openChat(); return; } }catch(e){}
+    try{ if(window.__openChat){ window.__openChat(''); return; } }catch(e){}
   });
 })();
 </script>

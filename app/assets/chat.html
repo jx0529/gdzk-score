@@ -91,7 +91,12 @@
     return (d.toDateString() === n.toDateString() ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ')
       + p(d.getHours()) + ':' + p(d.getMinutes());
   }
-  function token() { try { return localStorage.getItem('gdzk_token') || ''; } catch (e) { return ''; } }
+  function token() {
+    try {
+      return localStorage.getItem('gdzk_tk') || localStorage.getItem('gdzk_token')
+        || localStorage.getItem('gzw_tk') || '';
+    } catch (e) { return ''; }
+  }
   function devId() {
     try { if (window.CH && CH.devId) return CH.devId(); } catch (e) {}
     try { return localStorage.getItem('gdzk_dev') || ''; } catch (e) { return ''; }
@@ -251,7 +256,28 @@
   MSGS = load();
   LAST = MSGS.length ? MSGS[MSGS.length - 1].at : 0;
   paint();
-  setTimeout(function () { pull(true); loop(); }, 150);
+  setTimeout(function () { pull(true); loop(); autoSend(); }, 150);
+
+  /* 被封号 / 误封申诉等场景带过来的首句：自动发出去，客服端立刻能看到并对话 */
+  function autoSend(txtExplicit) {
+    try {
+      var txt = String(txtExplicit || '');
+      if (!txt) {
+        var m = /[?&]auto=([^&]*)/.exec(location.search || '');
+        if (!m) return;
+        txt = decodeURIComponent(m[1].replace(/\+/g, ' '));
+      }
+      if (!txt) return;
+      var k = 'gdzk_chat_auto_' + txt.slice(0, 24);
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var inp = $('inp');
+      if (inp) inp.value = txt;
+      send();
+    } catch (e) {}
+  }
+  /* 原生侧（ChatActivity）加载完成后直接调这个，避免 file:// 丢 query */
+  window.__autoSend = function (t) { setTimeout(function () { autoSend(t); }, 60); };
   document.addEventListener('visibilitychange', function () { if (!document.hidden) pull(false); });
   /* 图片内置查看器 */
   (function () {

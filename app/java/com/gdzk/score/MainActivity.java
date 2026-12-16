@@ -545,12 +545,18 @@ public class MainActivity extends Activity {
 
             /* 打开在线客服（独立页面） */
             @JavascriptInterface
-            public void openChat() {
+            public void openChat() { openChatMsg(""); }
+
+            /* 带一句开场白打开客服：封号申诉之类可以直接把情况发给管理员 */
+            @JavascriptInterface
+            public void openChatMsg(final String firstLine) {
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
                         try {
-                            startActivity(new Intent(MainActivity.this, ChatActivity.class));
+                            Intent it = new Intent(MainActivity.this, ChatActivity.class);
+                            if (firstLine != null && firstLine.length() > 0) it.putExtra("auto", firstLine);
+                            startActivity(it);
                         } catch (Exception e) {
                             Toast.makeText(MainActivity.this, "打开客服失败", Toast.LENGTH_SHORT).show();
                         }

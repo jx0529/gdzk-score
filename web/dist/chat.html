@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>在线客服</title>
+<style>
+  :root{--pri:#2f5cf6;--pri2:#5b7cff;--ink:#16203a;--mut:#8794aa;--line:#e8eef8;--bg:#f5f8ff}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:400 15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .top{display:flex;align-items:center;gap:8px;padding:11px 12px;background:#fff;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:5}
+  .top .back{border:0;background:#eef3ff;color:var(--pri);font-size:14px;padding:8px 13px;border-radius:11px;font-weight:600}
+  .top .tt{flex:1;min-width:0}
+  .top .tt b{display:block;font-size:15.5px}
+  .top .tt span{font-size:11.5px;color:var(--mut)}
+  .msgs{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:10px;
+    -webkit-overflow-scrolling:touch}
+  .tip{align-self:center;font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--line);
+    border-radius:11px;padding:8px 12px;text-align:center;line-height:1.6;max-width:86%}
+  .tm{align-self:center;font-size:11px;color:#a6b1c4}
+  .row{display:flex;gap:7px;align-items:flex-end}
+  .row.me{flex-direction:row-reverse}
+  .bub{max-width:76%;padding:10px 13px;border-radius:15px;background:#fff;border:1px solid var(--line);
+    font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .row.me .bub{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
+  .bub img{max-width:200px;border-radius:11px;display:block}
+  .row .av{width:26px;height:26px;border-radius:50%;flex:0 0 26px;display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:#fff;background:linear-gradient(140deg,var(--pri),var(--pri2))}
+  .cmp{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+  .cmp .ib{border:1px solid #dbe4fb;background:#eef3ff;color:var(--pri);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
+  .cmp input{flex:1;min-width:0;border:1px solid var(--line);background:#f7f9fd;border-radius:12px;
+    padding:11px 12px;font:inherit;font-size:14.5px;color:var(--ink);outline:none}
+  .cmp input:focus{border-color:#9db2ff;background:#fff;box-shadow:0 0 0 3px rgba(93,124,255,.12)}
+  .cmp .sb{border:0;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:12px;
+    padding:11px 16px;font-size:14.5px;font-weight:700}
+  .cmp .sb:disabled{opacity:.55}
+  .mask{position:fixed;inset:0;background:rgba(10,18,40,.45);display:flex;align-items:center;justify-content:center;
+    padding:22px;z-index:20}
+  .dlg{width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 20px 16px;
+    box-shadow:0 24px 60px rgba(10,25,60,.3)}
+  .dlg .m{font-size:14px;line-height:1.78;white-space:pre-wrap;word-break:break-word}
+  .dlg button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;font:inherit;font-size:14.5px;
+    font-weight:700;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+
+  .viewer{position:fixed;inset:0;background:rgba(6,10,20,.94);display:none;flex-direction:column;
+    align-items:center;justify-content:center;z-index:80;padding:12px}
+  .viewer.on{display:flex}
+  .viewer img{max-width:100%;max-height:86vh;object-fit:contain;border-radius:10px}
+  .viewer .vhint{color:#c9d3e6;font-size:12.5px;margin-top:14px}
+  .viewer .vclose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;border:0;
+    background:rgba(255,255,255,.16);color:#fff;font-size:14px;padding:9px 15px;border-radius:99px}
+</style>
+</head>
+<body>
+<div class="viewer" id="viewer">
+  <button class="vclose" id="vclose">关闭</button>
+  <img id="vimg" alt="">
+  <div class="vhint">点空白处或「关闭」返回</div>
+</div>
+
+  <div class="top">
+    <button class="back" id="back">返回</button>
+    <div class="tt"><b>在线客服</b><span id="state">正在连接…</span></div>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="cmp">
+    <button class="ib" id="img">图片</button>
+    <input id="inp" placeholder="说点什么…" autocomplete="off" enterkeyhint="send">
+    <button class="sb" id="send">发送</button>
+  </div>
+
+<script>
+(function () {
+  var API = 'https://api.xinyu828.asia';
+  var IMG = API + '/img/';
+  var LS = 'gdzk_chat_log';
+  var MSGS = [], LAST = 0, TIMER = null, WAIT = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function hhmm(ms) {
+    var d = new Date(ms || Date.now()), n = new Date();
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return (d.toDateString() === n.toDateString() ? '' : (d.getMonth() + 1) + '/' + d.getDate() + ' ')
+      + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function token() {
+    try {
+      return localStorage.getItem('gdzk_tk') || localStorage.getItem('gdzk_token')
+        || localStorage.getItem('gzw_tk') || '';
+    } catch (e) { return ''; }
+  }
+  function devId() {
+    try { if (window.CH && CH.devId) return CH.devId(); } catch (e) {}
+    try { return localStorage.getItem('gdzk_dev') || ''; } catch (e) { return ''; }
+  }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(MSGS.slice(-200))); } catch (e) {} }
+  function load() {
+    try { var v = JSON.parse(localStorage.getItem(LS) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+
+  function dlg(msg, okText, cb) {
+    var d = document.createElement('div');
+    d.className = 'mask';
+    d.innerHTML = '<div class="dlg"><div class="m">' + esc(msg) + '</div>'
+      + '<button data-ok="1">' + esc(okText || '知道了') + '</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      if (e.target === d || (e.target.closest && e.target.closest('button'))) {
+        d.remove(); if (cb) cb();
+      }
+    });
+  }
+
+  /* ---- 网络：交给原生（不受 file:// 跨域限制） ---- */
+  var seq = 0, cbs = {};
+  window.__httpCb = function (id, code, text) {
+    var f = cbs[id]; if (f) { delete cbs[id]; f(code, text); }
+  };
+  function req(method, url, body, cb) {
+    var id = ++seq;
+    cbs[id] = function (code, text) {
+      var j = null;
+      try { j = JSON.parse(text); } catch (e) { j = null; }
+      cb(code, j, text);
+    };
+    try {
+      if (!window.CH || !CH.http) {
+        // 非 App 环境（例如用浏览器打开）：直接 fetch
+        delete cbs[id];
+        fetch(url, { method: method, headers: { 'Content-Type': 'application/json' }, body: body || undefined })
+          .then(function (r) { return r.text().then(function (t) { cb(r.status, null, t); }); })
+          .catch(function (e) { cb(-1, null, String(e)); });
+        return;
+      }
+      CH.http(method, url, body || '', id);
+    } catch (e) { delete cbs[id]; cb(-1, null, String(e)); }
+  }
+
+  function paint() {
+    var box = $('msgs');
+    if (!MSGS.length) {
+      box.innerHTML = '<div class="tip">有什么问题可以直接说，管理员看到会尽快回复。<br>'
+        + '卡密失效、换手机、想开通全功能，都可以在这里问。</div>';
+      return;
+    }
+    var html = '', last = 0;
+    MSGS.forEach(function (m) {
+      if (!last || m.at - last > 300000) html += '<div class="tm">' + hhmm(m.at) + '</div>';
+      last = m.at;
+      var me = m.r === 'u';
+      var inner = m.im ? '<img src="' + (m.img ? esc(m.img) : IMG + esc(m.im)) + '" data-big="'
+        + (m.img ? esc(m.img) : IMG + esc(m.im)) + '">' : esc(m.t || '');
+      html += '<div class="row' + (me ? ' me' : '') + '">'
+        + (me ? '' : '<div class="av">客</div>')
+        + '<div class="bub">' + inner + '</div></div>';
+    });
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+    /* 图片点击由全局查看器接管，不再跳浏览器 */
+  }
+
+  function merge(add) {
+    var seen = {};
+    MSGS.forEach(function (m) { seen[m.at + '|' + (m.t || '') + '|' + (m.im || '')] = 1; });
+    add.forEach(function (m) {
+      var k = m.at + '|' + (m.t || '') + '|' + (m.im || '');
+      if (!seen[k]) { seen[k] = 1; MSGS.push(m); }
+    });
+    MSGS.sort(function (a, b) { return (a.at || 0) - (b.at || 0); });
+  }
+
+  function pull(full) {
+    var tk = token(), dv = devId();
+    if (!tk && !dv) { $('state').textContent = '请先登录后再联系客服'; return; }
+    var q = '?after=' + (full ? 0 : LAST) + '&t=' + Date.now();
+    if (tk) q += '&token=' + encodeURIComponent(tk); else q += '&dev=' + encodeURIComponent(dv);
+    req('GET', API + '/api/chat/history' + q, '', function (code, j) {
+      if (!j || !j.ok) {
+        $('state').textContent = (j && j.msg) ? j.msg : '连接失败，正在重试…';
+        return;
+      }
+      var list = j.list || [];
+      $('state').textContent = list.length ? '在线 · 有新消息' : '在线，一般当天回复';
+      if (list.length) {
+        if (full && LAST === 0) MSGS = [];
+        merge(list);
+        LAST = MSGS.length ? MSGS[MSGS.length - 1].at : 0;
+        save(); paint();
+      }
+      if (full) $('state').textContent = '在线，一般当天回复';
+    });
+  }
+
+  function loop() {
+    if (TIMER) clearTimeout(TIMER);
+    var hidden = document.hidden;
+    TIMER = setTimeout(function () {
+      pull(false);
+      loop();
+    }, hidden ? 15000 : 5000);
+  }
+
+  function send() {
+    var inp = $('inp');
+    var t = (inp.value || '').trim();
+    if (!t) return;
+    inp.value = '';
+    var tmp = { r: 'u', t: t, at: Date.now() };
+    MSGS.push(tmp); paint(); save();
+    var body = JSON.stringify({ role: 'u', token: token(), dev: devId(), t: t });
+    req('POST', API + '/api/chat/send', body, function (code, j) {
+      if (!j || !j.ok) {
+        MSGS = MSGS.filter(function (m) { return m !== tmp; });
+        paint(); save();
+        dlg('发送失败：' + ((j && j.msg) || '网络问题，稍后再试'));
+      }
+    });
+  }
+
+  window.__pickCb = function (dataUrl) {
+    if (!dataUrl) return;
+    $('state').textContent = '正在发送图片…';
+    var mm = /^data:([^;]+);/.exec(dataUrl);
+    req('POST', API + '/api/chat/up', JSON.stringify({ token: token(), data: dataUrl, mime: (mm && mm[1]) || 'image/jpeg' }), function (c, j) {
+      if (!j || !j.ok) { $('state').textContent = '在线，一般当天回复'; dlg('图片发送失败：' + ((j && j.msg) || '')); return; }
+      req('POST', API + '/api/chat/send', JSON.stringify({ role: 'u', token: token(), dev: devId(), t: '图片', im: j.id }), function (c2, j2) {
+        $('state').textContent = '在线，一般当天回复';
+        if (!j2 || !j2.ok) { dlg('发送失败：' + ((j2 && j2.msg) || '')); return; }
+        LAST = 0; MSGS = []; pull(true);
+      });
+    });
+  };
+
+  $('back').addEventListener('click', function () {
+    try { if (window.CH && CH.close) { CH.close(); return; } } catch (e) {}
+    try { history.back(); } catch (e) {}
+  });
+  $('send').addEventListener('click', send);
+  $('inp').addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+  $('img').addEventListener('click', function () {
+    try {
+      if (window.CH && CH.pickImage) { CH.pickImage(); return; }
+      dlg('当前版本不支持发图片');
+    } catch (e) { dlg('打开相册失败'); }
+  });
+
+  MSGS = load();
+  LAST = MSGS.length ? MSGS[MSGS.length - 1].at : 0;
+  paint();
+  setTimeout(function () { pull(true); loop(); autoSend(); }, 150);
+
+  /* 被封号 / 误封申诉等场景带过来的首句：自动发出去，客服端立刻能看到并对话 */
+  function autoSend(txtExplicit) {
+    try {
+      var txt = String(txtExplicit || '');
+      if (!txt) {
+        var m = /[?&]auto=([^&]*)/.exec(location.search || '');
+        if (!m) return;
+        txt = decodeURIComponent(m[1].replace(/\+/g, ' '));
+      }
+      if (!txt) return;
+      var k = 'gdzk_chat_auto_' + txt.slice(0, 24);
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var inp = $('inp');
+      if (inp) inp.value = txt;
+      send();
+    } catch (e) {}
+  }
+  /* 原生侧（ChatActivity）加载完成后直接调这个，避免 file:// 丢 query */
+  window.__autoSend = function (t) { setTimeout(function () { autoSend(t); }, 60); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) pull(false); });
+  /* 图片内置查看器 */
+  (function () {
+    var v = document.getElementById('viewer');
+    var im = document.getElementById('vimg');
+    if (!v || !im) return;
+    function hide() { v.className = 'viewer'; im.removeAttribute('src'); }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'IMG' && t.hasAttribute('data-big')) {
+        im.src = t.getAttribute('data-big');
+        v.className = 'viewer on';
+        return;
+      }
+      if (t && (t.id === 'vclose' || t === v)) hide();
+    }, true);
+    window.__viewImg = function (src) { im.src = src; v.className = 'viewer on'; };
+  })();
+})();
+</script>
+</body>
+</html>

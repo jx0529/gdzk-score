@@ -581,6 +581,11 @@
       .then(function (d) {
         if (!d || !d.ok) return;
         var list = d.list || [];
+        if (!list.length) {
+          try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e9) {}
+          try { if (W.refresh) W.refresh(); else render(); } catch (e8) {}
+          return;
+        }
         var s1 = null;
         try { s1 = LIC.status(); } catch (e) { s1 = null; }
         var curCode = (s1 && s1.active && s1.code) ? LIC.norm(s1.code) : '';
@@ -631,6 +636,11 @@
     var tk = getToken();
     if (API_BASE && tk && tk !== 'local' && tk !== 'guest') {
       checkSession(tk, true);
+    } else {
+      /* 授权只认云端手机号：没登录就不该有授权，本机残留清掉 */
+      try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
+      try { localStorage.removeItem('gzw_lic_owner'); } catch (e1) {}
+      try { if (window.refresh) window.refresh(); else render(); } catch (e2) {}
     }
   }
 
@@ -703,6 +713,23 @@
     if (d) d.remove();
     try { document.body.style.overflow = ''; } catch (e) {}
   }
+  /* ---- 内嵌客服面板：网页里没有原生客服页，就直接在本页开聊天窗，能实时对话 ---- */
+  function chatPanel(firstLine) {
+    var msg = String(firstLine || '');
+    try {
+      var old = document.getElementById('__chatFrame');
+      if (old) old.parentNode.removeChild(old);
+      var f = document.createElement('iframe');
+      f.id = '__chatFrame';
+      f.src = 'chat.html' + (msg ? ('?auto=' + encodeURIComponent(msg) + '&from=web') : '?from=web');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100001;background:#f5f8ff';
+      document.body.appendChild(f);
+      return true;
+    } catch (e) {}
+    return false;
+  }
+  window.__openChat = chatPanel;
+
   function showBanOverlay(info) {
     if (document.getElementById(BAN_ID)) return;
     var at = '';
@@ -738,11 +765,14 @@
     try { document.body.style.overflow = 'hidden'; } catch (e) {}
     var btn = d.querySelector('#banChat');
     if (btn) btn.addEventListener('click', function () {
+      var ph = '';
+      try { ph = (getUser() || {}).phone || ''; } catch (x0) {}
+      var line = '管理员你好，我的账号' + (ph ? ('（' + ph + '）') : '') + '被提示封禁，原因是「'
+        + (why || '账号异常') + '」。我这边没有违规使用，麻烦帮忙核实一下能不能解封，谢谢。';
+      try { if (window.Android && Android.openChatMsg) { Android.openChatMsg(line); return; } } catch (x) {}
       try { if (window.Android && Android.openChat) { Android.openChat(); return; } } catch (x) {}
       try { if (window.Native && Native.openChat) { Native.openChat(); return; } } catch (x) {}
-      var c = (window.PAY && window.PAY.contact) || '在 App 里打开「客服」联系管理员';
-      if (W.toastMsg) { try { W.toastMsg(c); return; } catch (e) {} }
-      try { alert(c); } catch (e) {}
+      chatPanel(line);
     });
   }
   W.__ban = { show: showBanOverlay, hide: hideBanOverlay };

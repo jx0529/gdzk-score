@@ -560,6 +560,12 @@
     var dev = devId();
     var ph = '';
     try { ph = localStorage.getItem('gdzk_claim_phone') || ''; } catch (e) {}
+    /* 授权只存在云端、按手机号绑定：没登录就没有授权可刷 */
+    if (!tk || tk === 'guest' || tk === 'local') {
+      try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e1) {}
+      try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e2) {}
+      return Promise.resolve({ ok: false, needLogin: true, msg: '授权只跟着手机号走，请先登录账号再刷新' });
+    }
     var localAct = function (code) {
       var r = null;
       try { r = window.LIC.activate(code); } catch (e) { r = null; }
@@ -572,23 +578,18 @@
     var logged = !!(tk && tk !== 'guest' && tk !== 'local');
 
     var step = Promise.resolve(null);
-    /* 未登录但填过手机号：再认领一次（管理员可能刚授权） */
-    if (!logged && ph) {
-      step = post('/api/devclaim', { dev: dev, phone: ph }).then(function (d) {
-        return takeList(d) || 'CLAIMED';
-      }).catch(function () { return null; });
-    }
     return step.then(function (pre) {
       if (pre && pre !== 'CLAIMED') return pre;
       if (logged) {
         return get('/api/mylic?token=' + encodeURIComponent(tk) + '&dev=' + encodeURIComponent(dev))
           .then(takeList).catch(function () { return null; });
       }
-      return get('/api/mylic?dev=' + encodeURIComponent(dev)).then(takeList).catch(function () { return null; });
+      return Promise.resolve(null);
     }).then(function (list) {
       if (!list || !list.length) {
-        return { ok: false, msg: logged || ph ? '云端还没有给你开通，等管理员处理后再点一次'
-          : '还没绑定手机号：先点「已购买但没生效？绑定手机号自助开通」' };
+        try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e9) {}
+        try { if (window.__repaint) window.__repaint(); else if (window.render) window.render(); } catch (e8) {}
+        return { ok: false, msg: '云端还没有给你开通，等管理员处理后再点一次' };
       }
       var hit = '';
       for (var i = 0; i < list.length; i++) {
@@ -610,6 +611,10 @@
   function rebindRequest(fromPhone, code) {
     var tk = getToken();
     if (!tk || tk === 'guest' || tk === 'local') {
+      /* 授权只认云端手机号：没登录就不该有授权，本机残留一律清掉 */
+      try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
+      try { localStorage.removeItem('gdzk_lic_owner'); } catch (e1) {}
+      try { paint(); } catch (e2) {}
       return Promise.resolve({ ok: false, msg: '请先登录你要使用的账号，再申请换绑' });
     }
     return post('/api/rebindreq', { token: tk, fromPhone: String(fromPhone || '').replace(/\D/g, ''), code: String(code || '') })
@@ -769,13 +774,35 @@
     d.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null;
       if (b && b.hasAttribute('data-chat')) {
-        try { if (window.Android && Android.openChat) { Android.openChat(); return; } } catch (x) {}
-        try { if (window.Native && Native.openChat) Native.openChat(); } catch (x) {}
+        var ph = '';
+        try { ph = (getUser() || {}).phone || ''; } catch (x0) {}
+        chatOpen('管理员你好，我的账号' + (ph ? ('（' + ph + '）') : '') + '被提示封禁，原因是「'
+          + (why || '账号异常') + '」。我这边没有违规使用，麻烦帮忙核实一下能不能解封，谢谢。');
       }
     });
   }
   window.__showBanned = showBanned;
   window.__hideBanned = hideBanned;
+
+  /* ---- 联系客服：优先原生客服页，带上首句，客服端立刻能收到会话 ---- */
+  function chatOpen(firstLine) {
+    var msg = String(firstLine || '');
+    try { if (window.Android && Android.openChatMsg) { Android.openChatMsg(msg); return true; } } catch (x) {}
+    try { if (window.Android && Android.openChat) { Android.openChat(); return true; } } catch (x) {}
+    try { if (window.Native && Native.openChat) { Native.openChat(); return true; } } catch (x) {}
+    /* 没有原生桥：本页内嵌客服页（assets 里的 chat.html） */
+    try {
+      var old = document.getElementById('__chatFrame');
+      if (old) old.parentNode.removeChild(old);
+      var f = document.createElement('iframe');
+      f.id = '__chatFrame';
+      f.src = 'chat.html' + (msg ? ('?auto=' + encodeURIComponent(msg)) : '');
+      f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100001;background:#f5f8ff';
+      document.body.appendChild(f);
+      return true;
+    } catch (x) {}
+    return false;
+  }
 
   /* ---------------- 卡密被移除后的提示 ---------------- */
   function showRevoked(rev) {
@@ -804,8 +831,10 @@
       var b = e.target.closest ? e.target.closest('button') : null;
       if (b && b.hasAttribute('data-chat')) {
         d.remove();
-        try { if (window.Android && Android.openChat) { Android.openChat(); return; } } catch (x) {}
-        try { if (window.Native && Native.openChat) Native.openChat(); } catch (x) {}
+        var ph2 = '';
+        try { ph2 = (getUser() || {}).phone || ''; } catch (x0) {}
+        chatOpen('管理员你好，我的账号' + (ph2 ? ('（' + ph2 + '）') : '') + '名下的卡密被移除了，'
+          + '如果是误操作麻烦帮忙恢复一下，谢谢。');
         return;
       }
       if ((b && b.hasAttribute('data-ok')) || e.target === d) d.remove();

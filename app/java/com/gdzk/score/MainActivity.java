@@ -73,6 +73,7 @@ public class MainActivity extends Activity {
     private BroadcastReceiver dlRecv;
     /* 检测更新依次尝试：GitHub Release 固定别名（无 CDN 缓存，最准）→ jsDelivr 备用 */
     private static final String[] VER_URLS = new String[]{
+            "https://xinyu828.asia/gdzk/version.json",
             "https://github.com/jx0529/gdzk-score/releases/latest/download/version.json",
             "https://cdn.jsdelivr.net/gh/jx0529/gdzk-score@main/version.json"
     };
@@ -661,7 +662,11 @@ public class MainActivity extends Activity {
                                 String api = bo2.toString("UTF-8");
                                 java.util.regex.Matcher mm = java.util.regex.Pattern
                                         .compile("\"tag_name\"\\s*:\\s*\"v?([0-9][0-9.]*)\"").matcher(api);
-                                if (mm.find()) tag = mm.group(1);
+                                if (mm.find()) {
+                                    tag = mm.group(1);
+                                    /* 历史遗留的 7.x 老版本号不再参与比较，只认 1.x 主线 */
+                                    if (tag.startsWith("7.")) tag = "";
+                                }
                                 java.util.regex.Matcher ma = java.util.regex.Pattern
                                         .compile("\"browser_download_url\"\\s*:\\s*\"([^\"]*\\.apk[^\"]*)\"").matcher(api);
                                 if (ma.find()) apkDirect = ma.group(1);

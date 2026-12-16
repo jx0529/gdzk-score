@@ -3719,8 +3719,13 @@ function viewInvite(){
   return h;
 }
 
+function inviteTipHTML(){
+  return '<div class="card" style="border:1px solid #dfe7fb;background:linear-gradient(135deg,#f5f8ff,#fff)"><h2>特邀码</h2>'
+   +'<div class="note">拿到特邀码就填这里，系统会自动从卡池里给你领一张卡并绑定当前账号，不用再粘贴卡密。</div>'
+   +'<button class="licbtn" data-invgo="1" style="margin-top:10px">填特邀码，自动领卡开通</button></div>';
+}
 function viewAbout(){
-  return dlCardHTML()+updCardHTML()+licCardHTML()+clogCardHTML()
+  return inviteTipHTML()+dlCardHTML()+updCardHTML()+licCardHTML()+clogCardHTML()
   +'<div class="card"><h2>数据来源</h2><div class="note">'
   +'<b>专科投档分</b>：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》官方公告表，2022–2026 共 5 年，合计 1819 条院校专业组记录。<br><br>'
   +'<b>本科录取分</b>：2026 年各院校录取最低分汇总 + 2022–2025 年本科院校录取分数线汇总（满分 450 的合成总分）。<br><br>'

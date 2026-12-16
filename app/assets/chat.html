@@ -127,22 +127,35 @@
   };
   function req(method, url, body, cb) {
     var id = ++seq;
-    cbs[id] = function (code, text) {
+    var used = false;
+    var done = function (code, text) {
+      if (used) return;
+      used = true;
       var j = null;
       try { j = JSON.parse(text); } catch (e) { j = null; }
       cb(code, j, text);
     };
+    cbs[id] = function (code, text) { done(code, text); };
+    /* 先走 fetch（WebView 允许 file:// 跨域），不行再交给原生桥 */
+    var tryNative = function () {
+      if (used) return;
+      try {
+        if (window.CH && CH.http) { CH.http(method, url, body || '', id); return; }
+      } catch (e) { }
+      done(-1, '');
+    };
     try {
-      if (!window.CH || !CH.http) {
-        // 非 App 环境（例如用浏览器打开）：直接 fetch
-        delete cbs[id];
-        fetch(url, { method: method, headers: { 'Content-Type': 'application/json' }, body: body || undefined })
-          .then(function (r) { return r.text().then(function (t) { cb(r.status, null, t); }); })
-          .catch(function (e) { cb(-1, null, String(e)); });
+      if (typeof fetch === 'function') {
+        var opt = { method: method, headers: { 'Content-Type': 'application/json' }, cache: 'no-store' };
+        if (body) opt.body = body;
+        var timer = setTimeout(function () { if (!used) tryNative(); }, 4000);
+        fetch(url, opt).then(function (r) {
+          return r.text().then(function (s) { clearTimeout(timer); done(r.status, s); });
+        }).catch(function () { clearTimeout(timer); tryNative(); });
         return;
       }
-      CH.http(method, url, body || '', id);
-    } catch (e) { delete cbs[id]; cb(-1, null, String(e)); }
+    } catch (e) { }
+    tryNative();
   }
 
   function paint() {
@@ -185,7 +198,7 @@
     if (tk) q += '&token=' + encodeURIComponent(tk); else q += '&dev=' + encodeURIComponent(dv);
     req('GET', API + '/api/chat/history' + q, '', function (code, j) {
       if (!j || !j.ok) {
-        $('state').textContent = (j && j.msg) ? j.msg : '连接失败，正在重试…';
+        $('state').textContent = (j && j.msg) ? j.msg : ('连接失败（' + code + '），正在重试…');
         return;
       }
       var list = j.list || [];

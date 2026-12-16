@@ -4555,6 +4555,7 @@ app.addEventListener('click',function(e){
   if(cpick){ openCardPicker(); return; }
   var pset=t.closest('[data-pickset]');
   if(pset){
+    try{ if(window.LIC&&LIC.clearOff) LIC.clearOff(); }catch(e0){}
     var pc2=pset.dataset.pickset;
     var ac2=null;
     try{ ac2=LIC.activate(pc2); }catch(e){}
@@ -4588,7 +4589,7 @@ app.addEventListener('click',function(e){
     return;
   }
   var licok=t.closest('[data-licok]');
-  if(licok){ licActivate(); return; }
+  if(licok){ try{ if(window.LIC&&LIC.clearOff) LIC.clearOff(); }catch(e0){} licActivate(); return; }
   var claimb=t.closest('[data-claim]');
   if(claimb){ openSheet('<h3>请先登录账号</h3><div class="note" style="margin-top:10px;line-height:1.85">'
       +'授权只按<b>登录的手机号</b>判定，免登录的「绑定手机号自助开通」已经取消。<br><br>'
@@ -4605,6 +4606,7 @@ app.addEventListener('click',function(e){
   var licdo=t.closest('[data-licdo]');
   if(licdo){
     var _code=''; try{ var _s=LIC.status(); _code=(_s&&_s.code)||''; }catch(e){}
+    try{ if(window.LIC&&LIC.setOff) LIC.setOff(); }catch(e){}
     try{ if(window.ACC&&ACC.setNoAutoLic) ACC.setNoAutoLic(); }catch(e){}
     try{ if(window.ACC&&ACC.unbindDevice) ACC.unbindDevice(_code); }catch(e){}
     try{ LIC.clear(); }catch(e){}

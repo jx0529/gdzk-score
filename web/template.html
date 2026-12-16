@@ -4473,7 +4473,7 @@ app.addEventListener('click',function(e){
     return;
   }
   var licok=t.closest('[data-licok]');
-  if(licok){ licActivate(); return; }
+  if(licok){ try{ if(window.LIC&&LIC.clearOff) LIC.clearOff(); }catch(e0){} licActivate(); return; }
   var lpull=t.closest('[data-licpull]');
   if(lpull){ try{ if(window.ACC&&ACC.clearNoAutoLic) ACC.clearNoAutoLic(); }catch(e){} licPull(lpull); return; }
   var licclr=t.closest('[data-licclr]');
@@ -4481,6 +4481,7 @@ app.addEventListener('click',function(e){
   var licdo=t.closest('[data-licdo]');
   if(licdo){
     var _code=''; try{ var _s=LIC.status(); _code=(_s&&_s.code)||''; }catch(e){}
+    try{ if(window.LIC&&LIC.setOff) LIC.setOff(); }catch(e){}
     try{ if(window.ACC&&ACC.setNoAutoLic) ACC.setNoAutoLic(); }catch(e){}
     try{ if(window.ACC&&ACC.unbindDevice) ACC.unbindDevice(_code); }catch(e){}
     try{ LIC.clear(); }catch(e){}

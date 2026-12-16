@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.8",
- "versionCode": 126,
+ "versionName": "1.2.9",
+ "versionCode": 127,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 583012,
  "updatedAt": "2026-12-16",
- "note": "彻底关掉自动授权 + 卡片等宽",
+ "note": "清除授权后彻底不再自动开通",
  "apkUrl": "https://xinyu828.asia/gdzk/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "彻底关掉自动授权：点过「清除授权码」后，登录、启动、切前台、设备通道、云端同步都不会再把卡开回来，只有你点「刷新授权」或填特邀码才恢复",
-  "授权页会显示「已手动关闭自动授权」的提示，不会再出现莫名自己开通的情况",
-  "平板/电脑上说明页的卡片改成等宽等高的两列，特邀码卡片单独占一行，边缘对齐不再参差"
+  "把「不许自动授权」做进授权模块底层：清除过之后，任何来源（云端回填、启动同步、设备通道、登录）都写不进、也读不出授权，不会再自己恢复",
+  "只有三个动作会恢复：点「刷新授权」、粘贴激活一张卡、填特邀码领取",
+  "说明页授权区常驻提示「已手动关闭自动授权」"
  ],
  "date": "2026-12-16",
  "apkUrl2": "https://github.com/jx0529/gdzk-score/releases/latest/download/gdzk-score-latest.apk"

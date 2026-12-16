@@ -982,8 +982,14 @@
   /* ---------------- 启动 ---------------- */
   /* 用户手动清过卡密：除非他自己点「刷新授权」，否则启动时不再自动拉回 */
   function noAutoLic() { try { return localStorage.getItem('gdzk_nolic') === '1' || localStorage.getItem('gdzk_lic_off') === '1'; } catch (e) { return false; } }
-  function clearNoAutoLic() { try { localStorage.removeItem('gdzk_nolic'); localStorage.removeItem('gdzk_lic_off'); } catch (e) {} }
-  function setNoAutoLic() { try { localStorage.setItem('gdzk_nolic', '1'); localStorage.setItem('gdzk_lic_off', '1'); } catch (e) {} }
+  function clearNoAutoLic() {
+    try { localStorage.removeItem('gdzk_nolic'); localStorage.removeItem('gdzk_lic_off'); } catch (e) {}
+    try { if (window.LIC && LIC.clearOff) LIC.clearOff(); } catch (e) {}
+  }
+  function setNoAutoLic() {
+    try { localStorage.setItem('gdzk_nolic', '1'); localStorage.setItem('gdzk_lic_off', '1'); } catch (e) {}
+    try { if (window.LIC && LIC.setOff) LIC.setOff(); } catch (e) {}
+  }
 
   function boot() {
     injectCss();

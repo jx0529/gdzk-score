@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.1.4",
- "versionCode": 112,
+ "versionName": "1.1.5",
+ "versionCode": 113,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 570724,
  "updatedAt": "2026-12-16",
- "note": "平板自动横屏 + 宽屏自适应排版",
+ "note": "有卡时不再显示特邀码入口，新增我的授权卡切换",
  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "平板自动横屏显示，手机保持竖屏",
-  "电脑 / 平板打开网页版：页面加宽到 1080，说明页等卡片自动两列，底部导航变成居中悬浮条",
-  "表格、卡片、底部留白统一调整，避免文字被导航遮住"
+  "有授权卡时，授权卡片和「更多」里都不再显示特邀码，避免重复领取",
+  "新增「我的授权卡」：一个账号可以有多张卡（原来的卡 + 特邀码领的），点一张就能切换生效",
+  "清除授权码之后，特邀码入口会重新出现"
  ],
  "date": "2026-12-16"
 }

@@ -88,7 +88,17 @@
   function getToken() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
   function getUser() { try { return JSON.parse(localStorage.getItem(UK) || 'null'); } catch (e) { return null; } }
   function saveLogin(tk, user) {
-    try { localStorage.setItem(TK, tk); localStorage.setItem(UK, JSON.stringify(user)); } catch (e) {}
+    try {
+      var ph = String((user && user.phone) || '');
+      var owner = localStorage.getItem('gzw_lic_owner') || '';
+      /* 授权只认手机号：换账号登录时清掉上一个账号的本地授权，避免新号白得会员 */
+      if (ph && owner && owner !== ph) {
+        try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
+        try { localStorage.removeItem('gzw_tk'); } catch (e1) {}
+      }
+      if (ph) localStorage.setItem('gzw_lic_owner', ph);
+      localStorage.setItem(TK, tk); localStorage.setItem(UK, JSON.stringify(user));
+    } catch (e) {}
   }
   function clearLogin() { try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {} }
 

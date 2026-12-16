@@ -14,7 +14,18 @@
   function getToken() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
   function getUser() { try { return JSON.parse(localStorage.getItem(UK) || 'null'); } catch (e) { return null; } }
   function saveLogin(tk, u) {
-    try { localStorage.setItem(TK, tk); localStorage.setItem(UK, JSON.stringify(u || {})); } catch (e) {}
+    try {
+      var ph = String((u && u.phone) || '');
+      var owner = localStorage.getItem('gdzk_lic_owner') || '';
+      /* 授权跟着账号走：换了手机号登录，先把上一个账号留在本机的授权清掉，
+         再由服务端按这个手机号把属于他的卡带回来（不会继承别人的会员） */
+      if (ph && owner && owner !== ph) {
+        try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
+        try { localStorage.removeItem('gdzk_tk'); } catch (e1) {}
+      }
+      if (ph) localStorage.setItem('gdzk_lic_owner', ph);
+      localStorage.setItem(TK, tk); localStorage.setItem(UK, JSON.stringify(u || {}));
+    } catch (e) {}
   }
   function clearLogin() {
     try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {}

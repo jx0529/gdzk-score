@@ -568,6 +568,7 @@
   /* 只从云端拉「名下可用的卡」并恢复授权；本机已激活就什么都不做。
      管理员远程授权后靠它自动开通，不用重装或重登。登录与未登录都跑。 */
   function pullLic(tk) {
+    if (noAutoLic()) return Promise.resolve({ ok: false, msg: '本机已手动清除授权，点「刷新授权」再拉取' });
     var dev = devId();
     if (tk && tk !== 'guest' && tk !== 'local') {
       try { trialSync(); } catch (e9) {}
@@ -975,6 +976,11 @@
   }
 
   /* ---------------- 启动 ---------------- */
+  /* 用户手动清过卡密：除非他自己点「刷新授权」，否则启动时不再自动拉回 */
+  function noAutoLic() { try { return localStorage.getItem('gdzk_nolic') === '1'; } catch (e) { return false; } }
+  function clearNoAutoLic() { try { localStorage.removeItem('gdzk_nolic'); } catch (e) {} }
+  function setNoAutoLic() { try { localStorage.setItem('gdzk_nolic', '1'); } catch (e) {} }
+
   function boot() {
     injectCss();
     paint();
@@ -995,7 +1001,8 @@
       if (d && d.ok && d.user) {
         saveLogin(tk, d.user);
         paint();
-        syncLic(tk);
+        /* 用户自己清过卡密就别再偷偷开通，等他点「刷新授权」 */
+        if (!noAutoLic()) syncLic(tk);
         watchSession(tk);
         if (d.revoked) setTimeout(function () { showRevoked(d.revoked); }, 900);
       } else if (d && d.ok === false) {
@@ -1017,6 +1024,7 @@
     api: API, getToken: getToken, getUser: getUser,
     show: showMask, info: showInfo, boot: boot, paint: paint,
     pullLic: pullLic, pullDev: pullDev, claimPhone: claimPhone, rebindRequest: rebindRequest, refreshLic: refreshLic, syncTk: syncTk,
-    redeemInvite: redeemInvite, unbindDevice: unbindDevice
+    redeemInvite: redeemInvite, unbindDevice: unbindDevice,
+    setNoAutoLic: setNoAutoLic, clearNoAutoLic: clearNoAutoLic
   };
 })();

@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.2.1",
- "versionCode": 119,
+ "versionName": "1.2.2",
+ "versionCode": 120,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 578916,
  "updatedAt": "2026-12-16",
- "note": "清除卡密同步云端解绑，卡仍留在账号里",
+ "note": "手动清除后不再自动开通；清除同步云端解绑",
  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "清除授权码会同时通知云端解绑这台设备，不再只是本地清掉",
-  "清除后账号里的卡还留着：登录状态下「我的授权卡」照样能列出来，随时选回一张",
-  "没有本地授权时也保留「我的授权卡」入口，方便用特邀码再领或切回旧卡"
+  "手动点「清除授权码」之后，软件不会再自己把卡偷偷拉回来，要用就自己点「刷新授权」",
+  "清除时会同时通知云端解绑这台设备；卡仍留在账号里，「我的授权卡」随时能选回来",
+  "没本地授权时也保留「我的授权卡」入口，方便再用特邀码领一张或切回旧卡"
  ],
  "date": "2026-12-16"
 }

@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.1.8",
- "versionCode": 116,
+ "versionName": "1.2.0",
+ "versionCode": 118,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 578916,
  "updatedAt": "2026-12-16",
- "note": "受邀码入口铺到数据页 + 修「已授权却报连不上」",
+ "note": "修登录后仍显示未登录 + 顶部下拉切换组",
  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "「更多 → 数据」页底部固定一张「填特邀码，自动领卡开通」卡片，不依赖顶部标签滑不滑得到",
-  "刷新授权时如果本机已经有生效授权，网络不顺也不再弹「连不上服务器」",
-  "「更多」顶部标签固定是 数据 / 说明 / 特邀码 三个"
+  "修好「已经登录却显示没登录」：特邀码页原来只认旧存储键，现在认当前登录账号",
+  "中职组 / 初中组改成顶部下拉，院校与全部内容跟着切换",
+  "选中项不再是黑块，改成蓝色高亮"
  ],
  "date": "2026-12-16"
 }

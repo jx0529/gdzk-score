@@ -725,6 +725,14 @@
     });
   }
 
+  /* 本机清除卡密 → 同步云端解绑这台设备（卡仍留在账号名下，可随时选回来） */
+  function unbindDevice(code) {
+    var tk = getToken();
+    if (!tk || tk === 'guest' || tk === 'local') return Promise.resolve({ ok: false, msg: '没登录，只清了本机' });
+    return post('/api/unbind', { token: tk, code: code || '', deviceId: devId(), from: 'app' })
+      .catch(function () { return { ok: false, msg: '云端没连上，本机已清除' }; });
+  }
+
   /* 换绑：卡在别的手机号名下 → 申请绑到当前登录账号 */
   function rebindRequest(fromPhone, code) {
     var tk = getToken();
@@ -1009,6 +1017,6 @@
     api: API, getToken: getToken, getUser: getUser,
     show: showMask, info: showInfo, boot: boot, paint: paint,
     pullLic: pullLic, pullDev: pullDev, claimPhone: claimPhone, rebindRequest: rebindRequest, refreshLic: refreshLic, syncTk: syncTk,
-    redeemInvite: redeemInvite
+    redeemInvite: redeemInvite, unbindDevice: unbindDevice
   };
 })();

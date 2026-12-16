@@ -3388,6 +3388,7 @@ function licCardHTML(){
       +'<button class="licbtn" data-licok="1">激活</button>'
       +'<button class="licbuy" data-buy="1">获取授权码 · ¥4 起</button>'
 
+      +'<button class="licghost" data-cardpick="1" style="margin-top:7px">我的授权卡（选一张用 / 看账号里还剩什么）</button>'
       +'<button class="licghost" data-rebind="1" style="margin-top:7px">卡密在别的手机号？申请换绑到当前账号</button>'
       +'<button class="licghost" data-invgo="1" style="margin-top:7px">有特邀码？填码自动开通</button>'
       +'<div class="note" style="margin-top:10px">授权码与版本无关：以后升级软件，同一个码照样有效。</div>';
@@ -4398,7 +4399,14 @@ app.addEventListener('click',function(e){
   var licclr=t.closest('[data-licclr]');
   if(licclr){ licClear(); return; }
   var licdo=t.closest('[data-licdo]');
-  if(licdo){ try{ LIC.clear(); }catch(e){} closeSheet(); render(); return; }
+  if(licdo){
+    var _code=''; try{ var _s=LIC.status(); _code=(_s&&_s.code)||''; }catch(e){}
+    try{ if(window.ACC&&ACC.unbindDevice) ACC.unbindDevice(_code); }catch(e){}
+    try{ LIC.clear(); }catch(e){}
+    closeSheet(); render();
+    try{ toastMsg('本机授权已清除，云端已解绑这台设备；卡还在账号里，可随时选回来'); }catch(e){}
+    return;
+  }
   var licno=t.closest('[data-licno]');
   if(licno){ closeSheet(); return; }
   var golic=t.closest('[data-golic]');

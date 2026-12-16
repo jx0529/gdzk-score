@@ -1470,6 +1470,21 @@ function czBuild(y){
     var b=zi[czNorm(r.n)]||{n:r.n};
     return czMix(b,{n:r.n,hi:r.hi||b.hi||0,lo:r.lo||b.lo||0,cnt:r.cnt||b.cnt||0});
   });
+  /* 中职早年（2022/2023）官方只给逐专业分，学校层面的最高/最低由专业分现算，
+     并把 hist 里缺的学校补齐，避免「选 22 年只剩 9 所」 */
+  var ZM=(SZ.zzm&&SZ.zzm[String(y)])||null;
+  if(ZM){
+    var have={}; zz.forEach(function(x){ have[czNorm(x.n)]=1; });
+    Object.keys(ZM).forEach(function(nm){
+      var ms=(ZM[nm]||[]).filter(function(m){return m&&m[1];});
+      if(!ms.length) return;
+      var vs=ms.map(function(m){return m[1];});
+      var hi=Math.max.apply(null,vs), lo=Math.min.apply(null,vs), cnt=ms.length;
+      if(have[czNorm(nm)]){ zz.forEach(function(x){ if(czNorm(x.n)===czNorm(nm)){ x.hi=x.hi||hi; x.lo=x.lo||lo; x.cnt=x.cnt||cnt; } }); return; }
+      var b=zi[czNorm(nm)]||{n:nm};
+      zz.push(czMix(b,{n:nm,hi:hi,lo:lo,cnt:cnt}));
+    });
+  }
   return {year:y,gz:gz,zz:zz,ph:true};
 }
 function czTypeName(t){ return t==='zz' ? '中职 · 技校' : '初中升高中'; }
@@ -3097,7 +3112,73 @@ function viewData(){
   h+='</table></div>';
   return h+inviteTipHTML();
 }
-function lineChart(vals,label){
+/* ========== 初中组 · 数据（深圳中考，随组别切换） ========== */
+function czYearLib(y){ try{ return czBuild(y); }catch(e){ return {year:parseInt(y,10),gz:[],zz:[],ph:false}; } }
+function czStats(y){
+  var L=czYearLib(y), gz=L.gz||[], zz=L.zz||[];
+  function mm(a,k){ var v=a.map(function(x){return x[k]||0;}).filter(function(n){return n>0;});
+    return v.length?{hi:Math.max.apply(null,v),lo:Math.min.apply(null,v)}:{hi:0,lo:0}; }
+  var ga=mm(gz,'ac'), zd=mm(zz,'hi'), zl=mm(zz,'lo');
+  return {y:parseInt(y,10),gzN:gz.length,zzN:zz.length,
+    gzPub:gz.filter(function(x){return x.p==='公办';}).length, gzPri:gz.filter(function(x){return x.p==='民办';}).length,
+    zzPub:zz.filter(function(x){return x.p==='公办';}).length, zzPri:zz.filter(function(x){return x.p==='民办';}).length,
+    gzHi:ga.hi,gzLo:ga.lo,zzHi:zd.hi,zzLo:zl.lo,
+    majors:zz.reduce(function(s,x){return s+(x.cnt||0);},0), ph:!!L.ph};
+}
+function viewDataCZ(){
+  var ys=['2022','2023','2024','2025','2026'];
+  var S5=ys.map(czStats);
+  var cur=czStats(st.year);
+  var h='';
+  h+='<div class="card"><h2>近五年深圳录取线</h2>'
+   +'<table><tr><th class="l">年份</th><th>普高(深户)</th><th>中职专业分</th><th>学校数</th></tr>';
+  S5.slice().reverse().forEach(function(s){
+    h+='<tr><td class="l">'+s.y+' 年</td><td><b>'+(s.gzHi?s.gzHi+' / '+s.gzLo:'—')+'</b></td>'
+      +'<td><b>'+(s.zzHi?s.zzHi+' / '+s.zzLo:'—')+'</b></td>'
+      +'<td>'+s.gzN+' / '+s.zzN+'</td></tr>';
+  });
+  h+='</table><div class="note" style="margin-top:10px">每格两个数：最高线 / 最低线。普高按深户（AC 类）住宿线取；中职取各校最低专业分。中考满分 630。</div></div>';
+
+  h+='<div class="card"><h2>普高最低录取线走势</h2>'+lineChart(S5.map(function(s){return s.gzLo||0;}),'普高最低线','全市普高最低录取线（深户住宿）随年份变化')+'</div>';
+  h+='<div class="card"><h2>中职最高专业分走势</h2>'+lineChart(S5.map(function(s){return s.zzHi||0;}),'中职最高分','全市中职技校最高专业分随年份变化')+'</div>';
+
+  h+='<div class="card"><h2>'+cur.y+' 年招生规模</h2>'
+   +'<div class="stat">'
+   +'<div class="s"><div class="n">'+cur.gzN+'</div><div class="t">普通高中</div></div>'
+   +'<div class="s"><div class="n">'+cur.zzN+'</div><div class="t">中职技校</div></div>'
+   +'<div class="s"><div class="n">'+cur.majors+'</div><div class="t">中职专业</div></div>'
+   +'</div>'
+   +'<div class="muted" style="margin-top:10px;line-height:1.7">普高 公办 '+cur.gzPub+' / 民办 '+cur.gzPri
+   +'<br>中职 公办 '+cur.zzPub+' / 民办 '+cur.zzPri+'</div></div>';
+
+  h+='<div class="card"><h2>分数定位（'+st.year+' 年）</h2>'
+   +'<div class="muted" style="margin-bottom:8px">输入中考总分，看你在深圳大概能排到哪一档学校</div>'
+   +'<div class="searchbox" style="margin-top:0"><span class="si">分</span><input id="czDataIn" type="text" inputmode="numeric" maxlength="3" placeholder="输入分数" value=""></div>'
+   +'<div id="czDataOut" style="margin-top:12px"></div></div>';
+
+  h+='<div class="card"><h2>各年学校数量</h2><table><tr><th class="l">年份</th><th>普高</th><th>中职技校</th></tr>';
+  S5.slice().reverse().forEach(function(s){
+    h+='<tr><td class="l">'+s.y+' 年</td><td>'+s.gzN+'</td><td>'+s.zzN+'</td></tr>';
+  });
+  h+='</table></div>';
+  return h+inviteTipHTML();
+}
+function czDataCalc(v){
+  var s=parseInt(v,10); if(!s){ return ''; }
+  var L=czYearLib(st.year), gz=(L.gz||[]).filter(function(x){return (x.ac||x.dc||0)>0;});
+  var zz=(L.zz||[]).filter(function(x){return (x.hi||0)>0;});
+  var gzOk=gz.filter(function(x){return (x.ac||x.dc||0)<=s;}).length;
+  var zzOk=zz.filter(function(x){return (x.hi||0)<=s;}).length;
+  var top=gz.slice().sort(function(a,b){return (b.ac||0)-(a.ac||0);});
+  var best=null;
+  for(var i=0;i<top.length;i++){ if((top[i].ac||top[i].dc||0)<=s){ best=top[i]; break; } }
+  var o='<div class="banner ok" style="margin-top:0"><span class="ico">≈</span><span>'+s+' 分 · 普高可冲 <b>'+gzOk+'</b> / '+gz.length+' 所，中职技校 <b>'+zzOk+'</b> / '+zz.length+' 所满足</span></div>';
+  if(best) o+='<div class="muted" style="margin-top:8px">按线看，最靠上的是 <b>'+esc(best.n)+'</b>（'+(best.ac||best.dc)+' 分，'+(best.p||'')+'）</div>';
+  else o+='<div class="muted" style="margin-top:8px">'+st.year+' 年普高最低线都在你分数之上，建议主看中职技校或三二分段。</div>';
+  return o;
+}
+
+function lineChart(vals,label,cap){
   var w=340,h=112,pad=22;
   var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
   if(hi===lo) hi=lo+1;
@@ -3114,7 +3195,7 @@ function lineChart(vals,label){
     +'<line x1="'+axX+'" y1="'+axB+'" x2="'+axR+'" y2="'+axB+'" stroke="#e6ebf5" stroke-width="1"/>'
     +'<text x="1" y="'+(axT+5)+'" font-size="10" fill="#a9b3c4">'+hi+'</text>'
     +'<text x="1" y="'+(axB+1)+'" font-size="10" fill="#a9b3c4">'+lo+'</text>'
-    +'<text x="'+w/2+'" y="'+(h-2)+'" font-size="10" fill="#b7c0ce" text-anchor="middle">图为该校最低投档分（纵轴）随年份（横轴）的变化</text>';
+    +'<text x="'+w/2+'" y="'+(h-2)+'" font-size="10" fill="#b7c0ce" text-anchor="middle">'+esc(cap||('图为该校最低投档分（纵轴）随年份（横轴）的变化'))+'</text>';
   return '<svg width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;height:auto">'+axis
     +'<polyline class="chartline" fill="none" stroke="#2f5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'+dots.join('')+'</svg>'
     +'<div class="glab" style="margin-top:2px">'+Y.slice().reverse().map(function(y){return '<span>'+y.slice(2)+'年</span>';}).join('')+'</div>';
@@ -4199,7 +4280,7 @@ function render(keepY){
   else if(st.view==='major') h=viewMajor();
   else if(st.view==='rank') h=viewRank();
   else if(st.view==='bk') h=viewBK();
-  else if(st.view==='data') h=viewData();
+  else if(st.view==='data') h=((st.group||'zk')==='cz')?viewDataCZ():viewData();
   else if(st.view==='inv') h=viewInvite();
   else h=viewAbout();
   var _vchg=(_lastView!==st.view || _lastYear!==st.year);
@@ -4269,6 +4350,11 @@ function bindView(){
   if(ce) ce.addEventListener('input',function(){
     var v=clearInput(ce); st.cert=Math.min(45,parseInt(v||0,10)||0);
     saveState(); refreshBK();
+  });
+  var cdi=document.getElementById('czDataIn');
+  if(cdi) cdi.addEventListener('input',function(){
+    var v=clearInput(cdi); var o=document.getElementById('czDataOut');
+    if(o) o.innerHTML=czDataCalc(v);
   });
   var cs=document.getElementById('cvScore');
   if(cs) cs.addEventListener('input',function(){

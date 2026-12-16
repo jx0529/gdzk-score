@@ -38,14 +38,32 @@ header:after{
 }
 header>.wrap{position:relative;z-index:2}
 header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.4px}
-header .sub{margin:3px 0 0;font-size:11.5px;opacity:.82}
-.years{display:flex;gap:6px;margin-top:12px}
+.row.rankrow{display:block;align-items:stretch}
+.row.rankrow .rowtop{display:flex;gap:10px;align-items:center;min-width:0}
+.row.rankrow .rowmain{flex:1 1 auto;min-width:0}
+.row.rankrow .rowmain .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.rankrow .rowmain .m,.row.rankrow .rowmain .mjt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.rankrow .rowright{flex:0 0 auto;text-align:right;min-width:56px}
+.row.rankrow .rowright .sc{line-height:1.15}
+
+.spkbox{margin-top:8px;margin-right:4px}
+.spkbox.sm{margin-top:4px;margin-right:0}
+.spkbox svg{max-width:100%}
+header .sub{margin:3px 0 0;font-size:11.5px;opacity:.82;padding-right:104px;line-height:1.5}
+header h1{padding-right:96px}
+@media(max-width:390px){header h1{font-size:21px;padding-right:86px}header .sub{padding-right:92px}.gzgreet,.acgreet{font-size:10.5px}}
+/* 年份切换条：移到内容区顶部，随内容滚动 */
+.yearbar{margin:10px 0 0}
+.yearcard{background:var(--card);border-radius:14px;padding:9px 10px;box-shadow:0 2px 10px rgba(22,43,99,.05)}
+.yearbar .years{margin-top:0}
+.years{display:flex;gap:6px;margin-top:0}
 .years button{
-  flex:1 1 0;min-width:0;text-align:center;border:1px solid rgba(255,255,255,.34);
-  background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:12.5px;
-  padding:6px 0;border-radius:999px;letter-spacing:0
+  flex:1 1 0;min-width:0;text-align:center;border:1px solid #dde4f1;
+  background:#f7f9fd;color:#5a6b86;font:inherit;font-size:12.5px;font-weight:600;
+  padding:7px 0;border-radius:999px;letter-spacing:0
 }
-.years button.on{background:#fff;color:#16337a;border-color:#fff;font-weight:700}
+.years button.on{background:#1B3F8F;color:#fff;border-color:#1B3F8F;font-weight:700}
+.yearbar.hide{display:none}
 /* ===== card ===== */
 .card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px rgba(22,43,99,.055);contain:layout paint style}
 #res{contain:layout paint style}
@@ -184,6 +202,10 @@ nav button{
 }
 nav button.on{color:var(--pri);font-weight:700}
 nav svg{width:21px;height:21px;display:block}
+/* ===== 二级选项卡 ===== */
+.subtabs{display:flex;gap:6px;padding:4px;background:#fff;border-radius:14px;margin:12px 0 0;box-shadow:0 2px 10px rgba(22,43,99,.055)}
+.subtabs button{flex:1;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:#5a6b86;padding:8px 0;border-radius:10px;letter-spacing:.2px}
+.subtabs button.on{background:#1B3F8F;color:#fff;font-weight:700}
 /* ===== 表格 ===== */
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:9px 4px;text-align:center;border-bottom:1px solid #f0f3f9}
@@ -285,6 +307,20 @@ header{position:relative}
 .planline .nm{flex:1;font-weight:600}
 .planline .sc{font-weight:800;font-variant-numeric:tabular-nums;color:#3c4a63}
 .planline .ds{font-size:11px;width:52px;text-align:right;font-weight:700}
+/* 方案里的校情摘要（不含照片） */
+.planx{margin:-3px 0 10px;padding-left:34px}
+.planx .cxhead{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#54637c;background:#f6f9fe;border:1px solid #e6edf9;border-radius:9px;padding:6px 9px;line-height:1.5}
+.planx .cxsum{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.45}
+.planx .cxbtn{flex:none;color:#2f5cf6;font-weight:700}
+.planx .cxbody{display:none;padding:8px 10px 10px;background:#fbfcff;border:1px solid #e6edf9;border-top:0;border-radius:0 0 9px 9px}
+.planx.blurme .cxhead{filter:blur(3px);-webkit-filter:blur(3px);opacity:.7}
+.planx.blurme .cxbody{display:none!important}
+.planx.open .cxhead{border-radius:9px 9px 0 0}
+.planx.open .cxbody{display:block}
+.planx .cxk{font-size:10.5px;color:#8d97a9;font-weight:700;margin:7px 0 1px}
+.planx .cxk:first-child{margin-top:0}
+.planx .cxv{font-size:11.8px;line-height:1.65;color:#465468}
+.scx{font-size:9.5px;line-height:1.55;color:#5a6b86;margin-top:3px}
 .stat{display:flex;gap:8px;margin-top:4px}
 .stat .s{flex:1;background:#f7f9fd;border-radius:12px;padding:10px;text-align:center}
 .stat .s .n{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -321,7 +357,28 @@ header{position:relative}
 body.printing #app,body.printing #nav,body.printing #mask,body.printing #sheet,body.printing header{display:none!important}
 body.printing{background:#eef1f6}
 body.printing #printview{display:block;background:#fff;padding:14px}
-#printview .pdoc{max-width:800px;margin:0 auto;color:#1a1f29;font-size:12px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printview .pdoc,.pvbox .pdoc{max-width:800px;margin:0 auto;color:#1a1f29;font-size:12px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 导出前预览 */
+.pvnote{font-size:12px;color:#5a6b86;line-height:1.65;margin:6px 0 10px}
+.pvnote b{color:#1B3F8F}
+.pvbox{max-height:52vh;overflow:auto;background:#eef2fa;border:1px solid #e2e8f4;border-radius:12px;padding:8px;-webkit-overflow-scrolling:touch}
+.pvfit{position:relative;width:100%;overflow:hidden}
+.pvscale{width:800px;transform-origin:top left;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.10);border-radius:6px;overflow:hidden}
+.pvdir{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:11px 12px;background:#f7f9fd;border:1px solid #e6edf9;border-radius:11px;font-size:12.5px;line-height:1.5}
+.pvdir .dl{color:#8d97a9;flex:none}
+.pvdir .dp{flex:1;color:#22314e;font-weight:700;word-break:break-all}
+.pvdir .dx{flex:none;color:#2f5cf6;font-weight:700}
+.pvacts{display:flex;gap:9px;margin:12px 0 2px}
+.pvfl{margin-top:16px}
+.pvft{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#5a6b86;margin-bottom:2px}
+.pvft .pvr{font-weight:600;color:#2f5cf6}
+.pvf{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f4fa}
+.pvf-m{flex:1;min-width:0}
+.pvf-n{font-size:12.5px;color:#22314e;font-weight:600;word-break:break-all}
+.pvf-s{font-size:11px;color:#98a2b3;margin-top:2px}
+.pvf-d{flex:none;border:1px solid #f2d4d4;background:#fff6f6;color:#c0392b;font-size:12px;font-weight:700;border-radius:9px;padding:7px 11px}
+.pvfnone{font-size:12px;color:#98a2b3;padding:12px 0}
+.pvtip{font-size:11px;color:#98a2b3;line-height:1.6;margin-top:8px}
 .phead{background:linear-gradient(135deg,#1B3F8F,#2f5cf6);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .phead1{font-size:18px;font-weight:800;letter-spacing:.3px}
 .phead2{font-size:11px;opacity:.86;margin-top:3px}
@@ -422,7 +479,8 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 /* ---------- 免费版模糊 ---------- */
 .row.blurme{cursor:default}
 .row.blurme .rowmain,
-.row.blurme .rowright{
+.row.blurme .rowright,
+.row.blurme>.spkbox{
   filter:blur(3px);
   -webkit-filter:blur(3px);
   opacity:.7;
@@ -433,12 +491,14 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 }
 /* 滚动中临时关掉模糊滤镜并隐藏文字：手机上滚动不再掉帧，也看不到被遮内容 */
 body.scrolling .row.blurme .rowmain,
-body.scrolling .row.blurme .rowright{
+body.scrolling .row.blurme .rowright,
+body.scrolling .row.blurme>.spkbox{
   filter:none!important;
   -webkit-filter:none!important;
 }
 body.scrolling .row.blurme .rowmain *,
-body.scrolling .row.blurme .rowright *{visibility:hidden}
+body.scrolling .row.blurme .rowright *,
+body.scrolling .row.blurme>.spkbox svg{visibility:hidden}
 body.scrolling .mrow.blurme .nm,
 body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!important;visibility:hidden}
 .row.blurme .star{opacity:.25;pointer-events:none}
@@ -531,11 +591,15 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .clbbtn{padding:11px 22px;border:0;border-radius:11px;background:#2f5cf6;color:#fff;font-size:14px;font-weight:700}
 .clbbtn:active{opacity:.85}
 /* 方案页常驻导出条 */
-.expbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e6ebf5;backdrop-filter:blur(8px)}
+.expbar{display:flex;gap:9px;margin:16px 0 6px;padding:0}
+.expbar .expb{box-shadow:0 3px 10px rgba(27,63,143,.12)}
 .expb{flex:1;padding:12px 0;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:700}
 .expb.pri{background:#1B3F8F;color:#fff;border-color:#1B3F8F}
 .expb:active{opacity:.86}
 /* 排名/列表迷你走势：画线动画 */
+html.ios .row{content-visibility:visible!important;contain-intrinsic-size:auto!important}
+.chip{white-space:nowrap}
+html.ios polyline.spk{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
 polyline.spk{stroke-dasharray:1;stroke-dashoffset:1;animation:spkDraw 1.05s cubic-bezier(.4,.1,.2,1) .1s forwards}
 circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 @keyframes spkDraw{to{stroke-dashoffset:0}}
@@ -543,6 +607,7 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 @media (prefers-reduced-motion:reduce){polyline.spk{animation:none;stroke-dashoffset:0}circle.spkd{animation:none;opacity:1}}
 </style>
 <script src="site.js"></script>
+<script>(function(){try{var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className+=' ios';}catch(e){}})();</script>
 </head>
 <body>
 
@@ -550,32 +615,22 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
   <div class="wrap">
     <h1>3+证书 分数线定位</h1>
     <p class="sub">广东高职高考 · 2022–2026 五年专科投档 + 本科录取</p>
-    <div class="years" id="years"></div>
   </div>
-  <button class="upbtn" id="upbtn" data-updjump="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11A8 8 0 006.3 6.3L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M4 13a8 8 0 0013.7 4.7L20 15.4"/><path d="M20 20v-4.6h-4.6"/></svg><i id="upbadge" hidden></i></button>
 </header>
 
+<div class="wrap yearbar" id="yrbar"><div class="yearcard"><div class="years" id="years"></div></div></div>
 <main class="wrap" id="app"></main>
 
 <nav id="nav">
   <button data-v="zk" class="on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
     定位</button>
-  <button data-v="major">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21z"/><path d="M8 7.5h8M8 11h5"/></svg>
-    专业</button>
-  <button data-v="rank">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
-    排名</button>
-  <button data-v="bk">
+  <button data-v="sch">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.6 2.2 3 5 3s5-1.4 5-3v-4.5"/></svg>
-    本科</button>
-  <button data-v="data">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 15l4.5-5 3.5 3.5L16 8l4 4"/><path d="M4 20h16"/></svg>
-    数据</button>
-  <button data-v="about">
+    院校</button>
+  <button data-v="more">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.5"/><circle cx="12" cy="8.2" r=".9" fill="currentColor" stroke="none"/></svg>
-    说明</button>
+    更多</button>
 </nav>
 
 <div id="printview"></div>
@@ -721,6 +776,52 @@ function scoreOfRank(y,rk){
 
 /* ---------- 迷你走势 ---------- */
 var SPC={};
+function sparkFit(vals,h,color,light){
+  /* 宽度自适应容器：viewBox 固定 300 宽，按容器等比放大；横轴逐年标注 22→26 */
+  var W=300; h=h||76; color=color||'#8fb2ff';
+  var ck='F|'+(vals||[]).join(',')+'|'+h+'|'+color;
+  var hit=SPC[ck]; if(hit!==undefined) return hit;
+  var nums=[];
+  (vals||[]).forEach(function(v){ if(v!=null) nums.push(v); });
+  if(nums.length<2){ SPC[ck]=''; return ''; }
+  var lo=Math.min.apply(null,nums), hi=Math.max.apply(null,nums);
+  var loD=lo, hiD=hi; if(hi===lo) hi=lo+1;
+  var ax=38, axR=W-12, ayTop=24, ayBot=h-20;
+  var n=Math.max(1,(vals.length-1));
+  var step=(axR-ax)/n;
+  var pts=[], dots='';
+  (vals||[]).forEach(function(v,i){
+    if(v==null) return;
+    var x=ax+i*step, y=ayBot-(v-lo)/(hi-lo)*(ayBot-ayTop);
+    pts.push(x.toFixed(1)+','+y.toFixed(1));
+    dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="'+(light?'#b9a6ef':'#2f5cf6')+'"/>';
+  });
+  var last=pts[pts.length-1].split(',');
+  var yr=Y.slice().reverse();
+  var mid=Math.round((hiD+loD)/2);
+  var xlab='';
+  yr.forEach(function(y,i){
+    if(i>=vals.length) return;
+    var x=ax+i*step;
+    var anc=i===0?'start':(i===vals.length-1?'end':'middle');
+    var dx=i===0?(-2):(i===vals.length-1?2:0);
+    xlab+='<text x="'+(x+dx).toFixed(1)+'" y="'+(h-5)+'" font-size="10.5" fill="#aab4c4" text-anchor="'+anc+'">'+y.slice(2)+'</text>';
+  });
+  var out='<svg viewBox="0 0 '+W+' '+h+'" style="display:block;width:100%;height:auto;overflow:visible">'
+    +'<text x="2" y="12" font-size="10" fill="#c3ccdb">分数</text>'
+    +'<text x="'+(axR)+'" y="12" font-size="10" fill="#c3ccdb" text-anchor="end">年份 →</text>'
+    +'<line x1="'+ax+'" y1="'+ayTop+'" x2="'+ax+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
+    +'<line x1="'+ax+'" y1="'+ayBot+'" x2="'+axR+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
+    +'<line x1="'+ax+'" y1="'+((ayTop+ayBot)/2)+'" x2="'+axR+'" y2="'+((ayTop+ayBot)/2)+'" stroke="#f0f3f9" stroke-width="1" stroke-dasharray="3 4"/>'
+    +'<text x="'+(ax-7)+'" y="'+(ayTop+4)+'" font-size="11.5" fill="#98a4b8" text-anchor="end">'+hiD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+(ayBot+4)+'" font-size="11.5" fill="#98a4b8" text-anchor="end">'+loD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+((ayTop+ayBot)/2+4)+'" font-size="10" fill="#c3ccdb" text-anchor="end">'+mid+'</text>'
+    +xlab
+    +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
+    +dots
+    +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="4.2" fill="'+(light?'#8b6fd6':'#2f5cf6')+'"/></svg>';
+  SPC[ck]=out; return out;
+}
 function spark(vals,w,h,color){
   var ck=(vals||[]).join(',')+'|'+(w||0)+'x'+(h||0);
   var hit=SPC[ck]; if(hit!==undefined) return hit;
@@ -752,6 +853,18 @@ function spark(vals,w,h,color){
     +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
     +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
   SPC[ck]=out; return out;
+}
+
+/* ---------- 一级导航归属与二级选项卡 ---------- */
+function topOf(v){ if(v==='zk') return 'zk'; if(v==='data'||v==='about') return 'more'; return 'sch'; }
+function subTabsHTML(){
+  var v=st.view, its=null;
+  if(v==='rank'||v==='major'||v==='bk') its=[['rank','排名'],['major','专业'],['bk','本科']];
+  else if(v==='data'||v==='about') its=[['data','数据'],['about','说明']];
+  if(!its) return '';
+  return '<div class="subtabs">'+its.map(function(it){
+    return '<button data-v="'+it[0]+'" class="'+(it[0]===v?'on':'')+'">'+it[1]+'</button>';
+  }).join('')+'</div>';
 }
 
 /* ---------- 头部年份 ---------- */
@@ -958,13 +1071,13 @@ function rowHTML(x, bl){
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
   if((st.major||dirActive()) && x.noGrp && x.ms==='miss'){ dcls='none'; dtxt='该校该年无此大类'; }
   var faved=st.fav.indexOf(x.code)>=0;
-  return '<div class="row'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+  return '<div class="row rankrow'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+    +'<div class="rowtop">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
         +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
       +majLine(x.code)
-      +'<div style="margin-top:5px">'+spark(trend(x.code),108,42)+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright">'
@@ -974,6 +1087,8 @@ function rowHTML(x, bl){
         : '<div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
           +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>')
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
+  +'</div>'
+  +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
   +'</div>';
 }
 function bkComp(){
@@ -1042,6 +1157,36 @@ function planCondLine(){
   return st.year+' 年 · '+(st.rank?'排位 '+fmt(st.rank):(st.score?st.score+' 分':'未填'))+' · '
     +'专业 '+(st.major?st.major:(dirActive()?dirLabel():'不限'))+' · 城市 '+cityLabel()+' · '+st.nature;
 }
+function cxCut(s,n){ s=String(s||'').replace(/\s+/g,''); if(!s) return ''; return s.length>n?(s.slice(0,n)+'…'):s; }
+function cxFee(c){ var m=String((c&&c.dorm)||'').match(/住宿费[^。；]{0,24}/); return m?m[0]:''; }
+/* 方案列表里的校情块：一行摘要 + 可展开全文，不含照片 */
+function planCampusBlock(code, bl){
+  var c=campusOf(code); if(!c) return '';
+  var tags=(c.tags||[]).slice(0,4), sum=tags.map(esc).join(' · '), fee=cxFee(c);
+  if(fee) sum+=(sum?'　':'')+esc(fee);
+  var body='';
+  if(c.dorm) body+='<div class="cxk">宿舍</div><div class="cxv">'+esc(c.dorm)+'</div>';
+  if(c.power) body+='<div class="cxk">用电 / 限电</div><div class="cxv">'+esc(c.power)+'</div>';
+  if(c.free) body+='<div class="cxk">免费电量</div><div class="cxv">'+esc(c.free)+'</div>';
+  if(c.net) body+='<div class="cxk">网络</div><div class="cxv">'+esc(c.net)+'</div>';
+  if(c.gate) body+='<div class="cxk">门禁</div><div class="cxv">'+esc(c.gate)+'</div>';
+  if(!sum && !body) return '';
+  return '<div class="planx'+(bl?' blurme':'')+'"><div class="cxhead"><span>🏠</span><span class="cxsum">'+(sum||'校情档案')+'</span>'
+    +'<span class="cxbtn">详情</span></div><div class="cxbody">'+(body||'暂未收录细节')+'</div></div>';
+}
+/* PDF/打印表用途：单行极简校情，不含照片 */
+function campusPrintLine(code){
+  var c=campusOf(code); if(!c) return '';
+  var parts=[];
+  if(c.tags&&c.tags.length) parts.push(c.tags.slice(0,6).map(esc).join('·'));
+  var fee=cxFee(c); if(fee) parts.push(esc(fee));
+  var K={power:'用电',net:'网络',gate:'门禁'};
+  ['power','net','gate'].forEach(function(k){
+    if(c[k] && c[k].indexOf('未查到')!==0 && c[k].indexOf('未查到')<0) parts.push('　'+K[k]+'：'+esc(cxCut(c[k],26)));
+  });
+  if(!parts.length) return '';
+  return '<div class="scx">🏠 '+parts.join('　')+'</div>';
+}
 function planRowsHTML(D, mode, freeLimit){
   var limit=freeLimit||0;
   var n=0,out='',lastTier='';
@@ -1060,14 +1205,10 @@ function planRowsHTML(D, mode, freeLimit){
       var mt=MT[x.code]||{};
       var majs=(MJ[x.code]||[]);
       var majTxt='';
-      if(!majs.length){ majTxt='<span class="pwarn">该校专业名单未收录，请查 '+st.year+' 年《专业目录》</span>'; }
+      if(!majs.length){ majTxt=''; }
       else{
         var dm=dirMajors(x.code)||[];
-        majTxt='<span class="pmj">'+majs.map(esc).join(' · ')+'</span>';
-        if(dirActive()){
-          majTxt=(dm.length? '<span class="pok">✔ 对口 '+dm.length+' 个：'+dm.map(esc).join('、')+'</span><br>':'<span class="pwarn">名单中未见'+esc(dirLabel())+'类专业（名单可能不全，需核实）</span><br>')
-            +'<span class="pmj">全部专业：'+majs.map(esc).join(' · ')+'</span>';
-        }
+        majTxt=(dm.length? '<span class="pok">✔ 对口 '+dm.length+' 个：'+dm.map(esc).join('、')+'</span>':(dirLabel()?'<span class="pwarn">名单中未见'+esc(dirLabel())+'类专业（名单可能不全，需核实）</span>':''));
       }
       var con=[];
       if(mt.p) con.push('☎ '+esc(mt.p));
@@ -1076,7 +1217,8 @@ function planRowsHTML(D, mode, freeLimit){
         +'<div class="sn">'+esc(x.name)+'<span class="tg '+(x.t==='公办'?'tg1':'tg2')+'">'+esc(x.t)+'</span>'
         +(x.ms==='ok'&&dirActive()?'<span class="tg tg3">名单确认</span>':'')+'</div>'
         +'<div class="smeta">'+esc(x.city||'')+' · <b>'+x.g+' 组</b> · 计划 '+x.plan+' 人 · 最低分 <b>'+x.s+'</b> · 分差 <b class="'+(d!=null&&d<0?'neg':'pos')+'">'+dtxt+'</b></div>'
-        +'<div class="smtwo">'+majTxt+'</div>'
+        +(majTxt?'<div class="smtwo">'+majTxt+'</div>':'')
+        +campusPrintLine(x.code)
         +(con.length?'<div class="scon">'+con.join('　')+'</div>':'')
         +'</td></tr>';
       return;
@@ -1092,7 +1234,8 @@ function planRowsHTML(D, mode, freeLimit){
       +'<div class="muted" style="font-size:11px;font-weight:400">'+esc(x.city||'')+' · '+x.g+' 组 · 计划 '+x.plan+' 人</div>'
       +majLine(x.code)+'</span>'
       +'<span class="sc">'+x.s+'</span>'
-      +'<span class="ds" style="color:'+(d!=null&&d<0?'#e8890c':'#0f9d58')+'">'+dtxt+'</span></div>';
+      +'<span class="ds" style="color:'+(d!=null&&d<0?'#e8890c':'#0f9d58')+'">'+dtxt+'</span></div>'
+      +planCampusBlock(x.code, bl);
   });
   if(mode==='print') return '<table class="ptab"><colgroup><col class="pcn"><col></colgroup><tbody>'+out+'</tbody></table>';
   return out;
@@ -1135,8 +1278,8 @@ function openPlan(){
       +'<button class="chip ghost" data-city="" data-jumpback="1">不限城市</button></div>';
   }
   h+=planRowsHTML(Dshow,'screen', full?0:3);
-  h+='<div class="expbar"><button class="expb pri" data-export="1">导出 PDF</button>'
-    +'<button class="expb" data-exportimg="1">存成长图</button></div>';
+  h+='<div class="expbar"><button class="expb" data-exportimg="1">保存长图</button>'
+    +'<button class="expb pri" data-export="1">导出 A4 PDF</button></div>';
   if(!full){
     h+='<div class="liclock">'
      +'<div class="lict">前 3 条免费，后面 '+Math.max(0,D.pick.length-3)+' 条已模糊</div>'
@@ -1177,15 +1320,42 @@ function planDocHTML(D){
    +planRowsHTML(D,'print')
    +'<div class="pnote"><div class="pnt">使用说明</div>'
    +'1. 「最低分」为该院校专业组 '+st.year+' 年最低投档分；分差 = 我的分数 − 最低分，负数代表冲。<br>'
-   +'2. 专业名为该校招生计划表所列全部专业，<b>具体分到哪个专业组以当年《广东省普通高校春季高考统一招生专业目录（中职生版）》为准</b>。<br>'
-   +'3. 标「该校专业名单未收录 / 名单中未见」的不代表该校不开此专业，务必自行核实。<br>'
-   +'4. 电话号码与官网来自院校公开信息，仅供参考；本表不是录取承诺。<br>'
+   +'2. 本表不逐条罗列专业，只标出与所选方向对口的确认结果；<b>具体分到哪个专业组以当年《广东省普通高校春季高考统一招生专业目录（中职生版）》为准</b>。<br>'
+   +'3. 🏠 行为校情档案摘要（宿舍、住宿费、用电、网络、门禁），来自学校官网/招生章程与在校生反馈，入学当年以学校实际执行与《学生手册》为准。<br>'
+   +'4. 标「名单中未见」的不代表该校不开此专业；电话号码与官网来自院校公开信息，仅供参考，本表不是录取承诺。<br>'
    +'数据来源：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》。</div>'
    +'<div class="pfoot">广东 3+证书 分数线定位 · 离线查询工具 · 生成于 '+dateStr+'</div>'
    +'</div>';
   return h;
 }
-function exportPlan(){
+/* ---------- 导出：先预览内容，确认后再导出 ---------- */
+function appBridge(){ try{ return (window.Android && window.Android.savePdf) ? window.Android : null; }catch(e){ return null; } }
+function appExportDir(){
+  var A=appBridge(); if(!A) return '浏览器下载目录';
+  var s=''; try{ s=A.exportDirLabel(); }catch(e){}
+  return s||'';
+}
+function fitPreview(){
+  var box=document.getElementById('pvBox'), fit=document.getElementById('pvFit'), sc=document.getElementById('pvScale');
+  if(!box||!sc||!fit) return;
+  var w=box.clientWidth-18;
+  var k=Math.max(0.2, Math.min(1, w/800));
+  sc.style.transform='scale('+k+')';
+  fit.style.height=Math.round(sc.offsetHeight*k)+'px';
+}
+function renderExportFiles(){
+  var box=document.getElementById('pvFiles'); if(!box) return;
+  var A=appBridge(); if(!A){ box.innerHTML=''; return; }
+  var arr=[];
+  try{ arr=JSON.parse(A.listExports()||'[]'); }catch(e){ arr=[]; }
+  if(!arr.length){ box.innerHTML='<div class="pvfnone">这个文件夹里还没有导出过 PDF</div>'; return; }
+  box.innerHTML=arr.map(function(f){
+    return '<div class="pvf"><div class="pvf-m"><div class="pvf-n">'+esc(f.n)+'</div>'
+      +'<div class="pvf-s">'+esc(f.s||'')+(f.t?' · '+esc(f.t):'')+'</div></div>'
+      +'<button class="pvf-d" data-pvdel="'+esc(f.n)+'">删除</button></div>';
+  }).join('');
+}
+function openExportPreview(){
   var D=planData();
   if(!D) return;
   if(!LIC.isPro()){
@@ -1193,19 +1363,101 @@ function exportPlan(){
       +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
     return;
   }
+  var A=appBridge();
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):'浏览器下载目录';
+  var h='<h3>导出前预览</h3>'
+   +'<div class="pvnote">下面是导出的 A4 表格实际内容，共 <b>'+D.pick.length+'</b> 条志愿。看完没问题点底部「确认导出」。</div>'
+   +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
+   +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
+   +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
+   +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
+   +'<button class="expb pri" data-pvgo="1">确认导出 PDF</button></div>';
+  if(A){
+    h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
+      +'<div id="pvFiles"></div>'
+      +'<div class="pvtip">列表直接读手机里的这个文件夹，你在系统「文件管理」里删掉的，这里刷新后也会同步消失；点「删除」会连手机里的原文件一起删。</div></div>';
+  }
+  openSheet(h);
+  setTimeout(fitPreview,60);
+  window.onresize=function(){ fitPreview(); };
+  if(A) renderExportFiles();
+}
+window.__onExportDir=function(label){
+  var e=document.getElementById('pvDirTxt'); if(e) e.textContent=label||'未选择';
+  toastMsg('保存位置：'+(label||'未选择'));
+  if(window.__pvPendingExport){ window.__pvPendingExport=false; setTimeout(doExportPdf,220); }
+};
+function buildPdf(el){
+  return ensurePdfLibs().then(function(){
+    return html2canvas(el,{scale:1.8,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  }).then(function(canvas){
+    _wm(canvas);
+    var JsPDF=window.jspdf.jsPDF;
+    var pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    var PW=210,PH=297,M=10,CW=PW-M*2,CH=PH-M*2;
+    var mmPerPx=CW/canvas.width;
+    var pagePx=Math.floor(CH/mmPerPx);
+    var ratio=canvas.height/(el.offsetHeight||canvas.height);
+    var bounds=[], nodes=el.querySelectorAll('tr.prow,tr.pgap,tr.pth,.pnote,.pfoot');
+    for(var i=0;i<nodes.length;i++) bounds.push(Math.round((nodes[i].offsetTop+nodes[i].offsetHeight)*ratio));
+    bounds.sort(function(a,b){return a-b;});
+    function snap(target,minY){
+      var best=0;
+      for(var i=0;i<bounds.length;i++){ var b=bounds[i]; if(b>target) break; if(b>minY+pagePx*0.55) best=b; }
+      return best||target;
+    }
+    var y=0,first=true,guard=0;
+    while(y<canvas.height-2 && guard++<40){
+      var end=Math.min(y+pagePx,canvas.height);
+      if(end<canvas.height) end=snap(end,y);
+      var hh=end-y;
+      var cv=document.createElement('canvas');
+      cv.width=canvas.width; cv.height=hh;
+      cv.getContext('2d').drawImage(canvas,0,y,canvas.width,hh,0,0,canvas.width,hh);
+      if(!first) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg',0.88),'JPEG',M,M,CW,hh*mmPerPx,undefined,'FAST');
+      first=false; y=end;
+    }
+    var n=pdf.getNumberOfPages();
+    for(var p=1;p<=n;p++){ pdf.setPage(p); pdf.setFontSize(8); pdf.setTextColor(150); pdf.text(p+' / '+n,PW/2,PH-4,{align:'center'}); }
+    return pdf;
+  });
+}
+function doExportPdf(){
+  var D=planData(); if(!D) return;
+  var A=appBridge();
+  if(A && !appExportDir()){
+    window.__pvPendingExport=true;
+    setTimeout(function(){ window.__pvPendingExport=false; },15000);
+    try{ A.pickExportDir(); }catch(e){}
+    toastMsg('先选一个保存文件夹，选好就自动导出');
+    return;
+  }
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
   var el=document.getElementById('printview');
   el.innerHTML=planDocHTML(D);
   document.body.classList.add('printing');
-  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
-  try{
-    if(window.Android && window.Android.printPage){
-      window.Android.printPage(title);
+  _pdfTip('正在生成 PDF…',true);
+  buildPdf(el.querySelector('.pdoc')).then(function(pdf){
+    if(A){
+      var data=pdf.output('datauristring');
+      var b64=data.substring(data.indexOf(',')+1);
+      var r='err';
+      try{ r=A.savePdf(title+'.pdf', b64); }catch(e){ r='err:'+e; }
+      window.__printDone();
+      if(r && r.indexOf('ok')===0){ _pdfTip('已导出：'+title+'.pdf'); renderExportFiles(); }
+      else{ _pdfTip('导出失败：'+(r||'未知错误')); }
     }else{
-      // 网页版：前端直接生成 PDF 文件并下载
-      webExportPdf(title);
+      pdf.save(title+'.pdf');
+      window.__printDone();
+      _pdfTip('PDF 已下载（'+pdf.getNumberOfPages()+' 页）');
     }
-  }catch(e){}
+  }).catch(function(){
+    window.__printDone();
+    _pdfTip('生成失败，可试试浏览器「打印 → 另存为 PDF」');
+  });
 }
+function exportPlan(){ openExportPreview(); }
 
 /* ---------- 水印 / 长图 ---------- */
 function _wm(cv){
@@ -1291,8 +1543,9 @@ var _pdfLibs=null;
 function ensurePdfLibs(){
   if(window.html2canvas && window.jspdf) return Promise.resolve();
   if(_pdfLibs) return _pdfLibs;
-  _pdfLibs=_ldjs('https://xinyu828.asia/lib/html2canvas.min.js')
-    .then(function(){ return _ldjs('https://xinyu828.asia/lib/jspdf.umd.min.js'); })
+  var _lb=(window.Android?'file:///android_asset/lib/':'https://xinyu828.asia/lib/');
+  _pdfLibs=_ldjs(_lb+'html2canvas.min.js')
+    .then(function(){ return _ldjs(_lb+'jspdf.umd.min.js'); })
     .catch(function(e){ _pdfLibs=null; throw e; });
   return _pdfLibs;
 }
@@ -1390,12 +1643,15 @@ function rankRows(){
   if(!arr.length) return '<div class="empty">没有符合条件的院校</div>';
   return arr.map(function(x,i){
     var bcls=i===0?'rkbadge t1':i===1?'rkbadge t2':i===2?'rkbadge t3':(x.t==='民办'?'rkbadge mb':'rkbadge');
-    return '<div class="row" data-code="'+x.code+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+    return '<div class="row rankrow" data-code="'+x.code+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+      +'<div class="rowtop">'
       +'<div class="'+bcls+'">'+(i+1)+'</div>'
       +'<div class="rowmain"><div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 排位 '+fmt(x.rank)+'</div></div>'
       +'<div class="rowright"><div class="sc" style="font-size:19px">'+x.min+'</div>'
-      +'<div style="margin-top:2px">'+spark(trend(x.code),92,34)+'</div></div>'
+      +'<div class="rk">最低投档分</div></div>'
+      +'</div>'
+      +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
     +'</div>';
   }).join('');
 }
@@ -1721,7 +1977,7 @@ function bkRowHTML(r,comp,noName){
   return '<div class="row" data-bk="'+esc(r.s)+'|'+esc(r.m)+'">'
     +'<div class="rowmain">'+(noName?'':'<div class="n">'+esc(r.s)+'<span class="tag '+(r.t==='公办'?'g':'m')+'">'+r.t+'</span></div>')
     +'<div class="m"'+(noName?' style="font-size:14px;font-weight:700;color:#1a2333;margin-top:0"':'')+'>'+esc(r.m)+'</div>'+tags
-    +'<div style="margin-top:5px">'+spark(r.y,100,38,'#c4b1f0')+'</div></div>'
+    +'<div class="spkbox">'+sparkFit(r.y,92,'#b39cf0',1)+'</div></div>'
     +'<div class="rowright"><div class="sc" style="color:#5a35b0">'+(r.v==null?'—':r.v)+'</div>'
     +'<div class="rk">合成总分</div><div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
@@ -1860,13 +2116,13 @@ function viewMajor(){
     h+='<div class="card" style="padding:13px 14px">'
       +'<div class="cathead" data-cat="'+esc(c)+'"><span class="catname">'+esc(c)+'</span>'
       +(cert?'<span class="certtag">需对口证书</span>':'')
-      +'<span class="cnt" style="margin-left:auto;color:#8d97a9;font-size:12px">'+arr.length+' 个专业 '+(open?'▾':'▸')+'</span></div>';
-    if(open){
-      h+='<div class="chips">'+arr.map(function(x){
+      +'<span class="cnt" style="margin-left:auto;color:#8d97a9;font-size:12px">'+arr.length+' 个专业 <span class="arw">'+(open?'▾':'▸')+'</span></span></div>';
+    h+='<div class="catbody"'+(open?'':' style="display:none"')+'>'
+      +'<div class="chips">'+arr.map(function(x){
         return '<span class="chip" data-major="'+esc(x.n)+'">'+esc(x.n)+'<i>'+x.c+'</i></span>';
-      }).join('')+'</div>';
-      if(cert) h+='<div class="muted" style="margin-top:8px;font-size:11px">需 '+cert+'</div>';
-    }
+      }).join('')+'</div>'
+      +(cert?'<div class="muted" style="margin-top:8px;font-size:11px">需 '+cert+'</div>':'')
+      +'</div>';
     h+='</div>';
   });
   return h;
@@ -2109,9 +2365,10 @@ function licCardHTML(){
   var act=!!(stt&&stt.active);
   var h='<div class="card" id="liccard"><h2>授权码</h2>';
   if(act){
-    h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+'，完整功能已开放'))
+    h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+' 00:00，完整功能已开放'))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
+      +(stt.atStr?('<div class="note" style="margin-top:6px;font-size:11.5px;opacity:.75">激活时间 '+stt.atStr+'</div>'):'')
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
@@ -2313,7 +2570,7 @@ function applyRedeem(code, plan, cached){
   var pc=PLAN_DAYS[plan]||{name:''};
   openSheet('<h3>领取成功</h3><div class="note" style="margin-top:12px;line-height:1.9">'
     +'套餐：<b>'+(pc.name||'')+'</b><br>'
-    +(r.forever?'有效期：<b>永久</b>':('有效期至：<b>'+r.exp+'</b>'))
+    +(r.forever?'有效期：<b>永久</b>':('有效期至：<b>'+r.exp+' 00:00</b>'))
     +'<br><br>完整方案与 PDF 导出已解锁。这张授权码以后重装也能继续用，建议截图保存：<br>'
     +'<b style="font-size:15px;letter-spacing:1px">'+esc(code)+'</b></div>'
     +'<div class="btnline"><button class="pri" data-copy="'+esc(code)+'">复制授权码</button></div>');
@@ -2337,7 +2594,7 @@ function openBuy(){
   try{ var r=LIC.status(); act=!!(r&&r.active); }catch(e){}
   if(act){
     var r0=LIC.status();
-    openSheet('<h3>你已经激活</h3><div class="note" style="margin-top:10px">'+(r0.forever?'永久授权，无需再买。':('有效期至 '+r0.exp+'。'))+'</div>');
+    openSheet('<h3>你已经激活</h3><div class="note" style="margin-top:10px">'+(r0.forever?'永久授权，无需再买。':('有效期至 '+r0.exp+' 00:00。'))+'</div>');
     return;
   }
   var h='<h3>获取授权码</h3>';
@@ -2412,7 +2669,7 @@ function licActivate(){
   function done(msgExtra){
     render();
     openSheet('<h3>激活成功</h3><div class="note" style="margin-top:10px;line-height:1.8">'
-      +(r.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+r.exp+'</b>。'))
+      +(r.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+r.exp+' 00:00</b>。'))
       +(msgExtra?('<br>'+msgExtra):'')
       +'<br><br>现在可以看完整方案、导出 PDF 了。</div>');
   }
@@ -2420,7 +2677,7 @@ function licActivate(){
   openSheet('<h3>正在核对</h3><div class="note" style="margin-top:10px">正在确认这张授权码是否已被其他设备使用…</div>');
   apiPost('/api/activate',{ deviceId:devId(), code:v }, function(d){
     if(d && d.ok){
-      done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 到期。'));
+      done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 00:00 到期。'));
       return;
     }
     if(d && d.used){
@@ -2541,8 +2798,8 @@ function campusBanner(code){
 function clbList(code){
   var c=campusOf(code); if(!c) return [];
   var arr=[];
-  (c.photos||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
-  (c.env||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  (c.photos||[]).forEach(function(p){ if(typeof p==='string'){ arr.push({u:p,t:''}); } else { arr.push({u:(p&&(p.u||p.f))||'',t:(p&&p.t)||''}); } });
+  (c.env||[]).forEach(function(p){ if(typeof p==='string'){ arr.push({u:p,t:''}); } else { arr.push({u:(p&&(p.u||p.f))||'',t:(p&&p.t)||''}); } });
   return arr;
 }
 function clbOpen(code, idx){
@@ -2652,8 +2909,10 @@ function campusHTML(code){
     var o=label?'<div class="ck" style="margin:12px 0 6px">'+label+'</div>':'';
     o+='<div class="cstrip">'+arr.map(function(p,i){
       var gi=(offset||0)+i;
-      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy">'
-        +'<span class="czoom">⤢</span><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
+      var pu=(typeof p==='string')?p:((p&&(p.u||p.f))||'');
+      var pt=(typeof p==='string')?'':((p&&p.t)||'');
+      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+pu+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+        +'<span class="czoom">⤢</span><figcaption>'+esc(pt)+'</figcaption></figure>';
     }).join('')+'</div>';
     return o;
   }
@@ -2828,6 +3087,7 @@ function animateCharts(){
 }
 function render(keepY){
   renderYears();
+  var _yb=document.getElementById('yrbar'); if(_yb) _yb.classList.toggle('hide', st.view==='about'||st.view==='data');
   var h='';
   if(st.view==='zk') h=viewZK();
   else if(st.view==='major') h=viewMajor();
@@ -2836,11 +3096,11 @@ function render(keepY){
   else if(st.view==='data') h=viewData();
   else h=viewAbout();
   var _vchg=(_lastView!==st.view || _lastYear!==st.year);
-  app.innerHTML=h;
+  app.innerHTML=subTabsHTML()+h;
   _lastView=st.view; _lastYear=st.year;
   if(_vchg){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   animateCharts();
-  document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===st.view); });
+  document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===topOf(st.view)); });
   var bdn=document.getElementById('upbadge'); if(bdn) bdn.classList.toggle('on',!!newerEx());
   if(st.view==='zk') refreshRes();
   if(st.view==='major'){ var mq=document.getElementById('mqIn'); if(mq) mq.addEventListener('input',function(){ st.mq=this.value; render(); setTimeout(function(){ var e=document.getElementById('mqIn'); if(e){ e.focus(); e.setSelectionRange(e.value.length,e.value.length);} },0); }); }
@@ -2922,6 +3182,8 @@ app.addEventListener('click',function(e){
   if(cp0){ copyText(cp0.dataset.copy); return; }
   var lock0=t.closest('.blurme');
   if(lock0){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
+  var cxt=t.closest('.cxhead');
+  if(cxt){ cxt.parentNode.classList.toggle('open'); return; }
   var qb=t.closest('[data-q]');
   if(qb){ st.score=parseInt(qb.dataset.q,10); render(); return; }
   var nb=t.closest('[data-n]');
@@ -3022,7 +3284,19 @@ app.addEventListener('click',function(e){
   var pm=t.closest('[data-pickmajor]');
   if(pm){ st.major=pm.dataset.pickmajor; saveState(); closeSheet(); st.view='zk'; render(); return; }
   var cb=t.closest('[data-cat]');
-  if(cb){ var cn=cb.dataset.cat; st.catOpen[cn]=!st.catOpen[cn]; rerenderAnchored('[data-cat="'+cn+'"]'); return; }
+  if(cb){
+    var cn=cb.dataset.cat;
+    var body=cb.parentNode.querySelector('.catbody');
+    if(body){
+      var opening=body.style.display==='none';
+      body.style.display=opening?'':'none';
+      var arw=cb.querySelector('.arw');
+      if(arw) arw.textContent=opening?'▾':'▸';
+    }
+    st.catOpen[cn]=!!(body&&body.style.display!=='none');
+    saveState();
+    return;
+  }
   var mb=t.closest('[data-more]');
   if(mb){
     var k=mb.dataset.more; st.open[k]=!st.open[k];
@@ -3057,6 +3331,32 @@ app.addEventListener('click',function(e){
 });
 sheet.addEventListener('click',function(e){
   var t=e.target;
+  var scx=t.closest('.cxhead');
+  if(scx){
+    if(scx.closest('.blurme')){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
+    scx.parentNode.classList.toggle('open'); return;
+  }
+  var pvgo=t.closest('[data-pvgo]');
+  if(pvgo){ doExportPdf(); return; }
+  var pvc=t.closest('[data-pvcancel]');
+  if(pvc){ closeSheet(); return; }
+  var pvdir=t.closest('[data-pvdir]');
+  if(pvdir){ var _A=appBridge(); if(_A){ try{ _A.pickExportDir(); }catch(e){} } else { toastMsg('网页版保存到浏览器下载目录'); } return; }
+  var pvrf=t.closest('[data-pvrefresh]');
+  if(pvrf){ renderExportFiles(); fitPreview(); toastMsg('已刷新'); return; }
+  var pvdl=t.closest('[data-pvdel]');
+  if(pvdl){
+    var _nm=pvdl.dataset.pvdel;
+    if(!pvdl.dataset.armed){
+      pvdl.dataset.armed='1'; pvdl.textContent='确认删除？';
+      setTimeout(function(){ try{ pvdl.dataset.armed=''; pvdl.textContent='删除'; }catch(e){} },4000);
+      return;
+    }
+    var _B=appBridge(), _rr='err';
+    if(_B){ try{ _rr=_B.deleteExport(_nm); }catch(e){} }
+    toastMsg(_rr==='ok'?'已删除，手机存储里的文件也删掉了':'删除失败');
+    renderExportFiles(); return;
+  }
   var cp1=t.closest('[data-copy]');
   if(cp1){ copyText(cp1.dataset.copy); return; }
   var ssv=t.closest('[data-srvset]');
@@ -3172,9 +3472,19 @@ document.getElementById('years').addEventListener('click',function(e){
   var b=e.target.closest('button[data-y]'); if(!b) return;
   st.year=b.dataset.y; render();
 });
+document.getElementById('app').addEventListener('click',function(e){
+  var b=e.target.closest('.subtabs button[data-v]'); if(!b) return;
+  st.view=b.dataset.v; render();
+  if(st.view==='about' && !UPD.checked && !UPD.busy) checkUpdate(false);
+});
 document.getElementById('nav').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b) return;
-  st.view=b.dataset.v; render();
+  var v=b.dataset.v;
+  if(v===topOf(st.view)){ try{window.scrollTo({top:0,behavior:'smooth'});}catch(err){window.scrollTo(0,0);} return; }
+  if(v==='sch'){ if(st.view!=='rank'&&st.view!=='major'&&st.view!=='bk') st.view='rank'; }
+  else if(v==='more'){ if(st.view!=='data'&&st.view!=='about') st.view='data'; }
+  else st.view=v;
+  render();
   if(st.view==='about' && !UPD.checked && !UPD.busy) checkUpdate(false);
 });
 var upb=document.getElementById('upbtn');

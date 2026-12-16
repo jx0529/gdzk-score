@@ -114,13 +114,29 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk, from: 'web',
+          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk, from: 'web', devName: uaName(),
           deviceId: ((navigator.userAgent || '') + '|web').slice(0, 60)
         })
       }).catch(function () {});
     } catch (e) {}
   }
 
+  function fmtSec(ts) {
+    var n = Number(ts) || 0; if (!n) return '';
+    var d = new Date(n); if (isNaN(d.getTime())) return '';
+    function p(x){ return (x < 10 ? '0' : '') + x; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' '
+      + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function uaName() {
+    try {
+      var ua = navigator.userAgent || '';
+      var os = /iPhone|iPad/.test(ua) ? 'iPhone' : (/Android/.test(ua) ? 'Android' : (/Windows/.test(ua) ? 'Windows' : (/Macintosh/.test(ua) ? 'Mac' : '')));
+      var br = /Edg\//.test(ua) ? 'Edge' : (/MicroMessenger/.test(ua) ? '微信' : (/Firefox\//.test(ua) ? 'Firefox' : (/Chrome\//.test(ua) ? 'Chrome' : (/Safari/.test(ua) ? 'Safari' : ''))));
+      var t = [os, br].filter(Boolean).join(' · ');
+      return ((t || '浏览器') + ' 网页版').slice(0, 48);
+    } catch (e) { return '网页版'; }
+  }
   function norm(s) { return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
   function _get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function _set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -141,9 +157,10 @@
       if (!rmReady) { loadRemote(); return { ok: false, reason: '正在下载卡密清单，暂停 2 秒再点一次' }; }
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
     }
-    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'code' }));
+    var at0 = Date.now();
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at0, src: 'code' }));
     reportUse(n);
-    return { ok: true, forever: true };
+    return { ok: true, forever: true, at: at0, atStr: fmtSec(at0) };
   }
   /* 账号直通：服务端已确认这个账号有可用授权，直接放行，不再校验本地卡清单 */
   function acctActivate(code) {
@@ -151,8 +168,9 @@
     if (n.length !== 20) return { ok: false, reason: '卡号异常' };
     var h = sha256hex(n);
     if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废' };
-    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'acct' }));
-    return { ok: true, forever: true };
+    var at1 = Date.now();
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at1, src: 'acct' }));
+    return { ok: true, forever: true, at: at1, atStr: fmtSec(at1) };
   }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
 
@@ -160,7 +178,7 @@
   function trialGet() { return tg(); }
   function trialAdd() { var n = tg() + 1; _set(TRIAL_KEY, String(n)); return n; }
   function trialLeft() { return Math.max(0, TRIAL_MAX - tg()); }
-  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || '') } : { active: false, reason: '未激活' }; }
+  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at) } : { active: false, reason: '未激活' }; }
 
   window.LIC = {
     TRIAL_MAX: TRIAL_MAX,

@@ -27,6 +27,7 @@ import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
 import android.provider.Settings;
+import android.provider.DocumentsContract;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
@@ -58,6 +59,9 @@ import java.net.URL;
 public class MainActivity extends Activity {
     private String pickCb = null;
     private static final int REQ_PICK = 9013;
+    /* 导出 PDF 的目标文件夹（SAF 目录授权，长期有效） */
+    private static final int REQ_DIR = 9014;
+    private static final String SP_EXPORT = "gdzk_export";
 
 
     private WebView web;
@@ -183,6 +187,111 @@ public class MainActivity extends Activity {
                         doPrint(title);
                     }
                 });
+            }
+
+            /* ---------- 导出 PDF：系统文件夹 / 保存 / 列表 / 删除 ---------- */
+            @JavascriptInterface
+            public String exportDirLabel() {
+                String u = exportTreeUri();
+                if (u == null || u.length() == 0) return "";
+                try { return treeLabel(Uri.parse(u)); } catch (Throwable t) { return ""; }
+            }
+
+            @JavascriptInterface
+            public void pickExportDir() {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            Intent it = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+                            it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                    | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                                    | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                            startActivityForResult(it, REQ_DIR);
+                        } catch (Throwable e) {
+                            toast("本机不支持选择文件夹");
+                        }
+                    }
+                });
+            }
+
+            @JavascriptInterface
+            public String listExports() {
+                String u = exportTreeUri();
+                if (u == null || u.length() == 0) return "[]";
+                try {
+                    org.json.JSONArray arr = new org.json.JSONArray();
+                    for (JSONObject o : scanExports(Uri.parse(u))) arr.put(o);
+                    return arr.toString();
+                } catch (Throwable t) { return "[]"; }
+            }
+
+            @JavascriptInterface
+            public String deleteExport(String name) {
+                try {
+                    String u = exportTreeUri();
+                    if (u == null || u.length() == 0) return "err:未设置文件夹";
+                    Uri tree = Uri.parse(u);
+                    for (JSONObject o : scanExports(tree)) {
+                        if (name != null && name.equals(o.optString("n"))) {
+                            DocumentsContract.deleteDocument(getContentResolver(),
+                                    DocumentsContract.buildDocumentUriUsingTree(tree, o.optString("id")));
+                            return "ok";
+                        }
+                    }
+                    return "err:文件不存在";
+                } catch (Throwable e) {
+                    return "err:" + e.getClass().getSimpleName();
+                }
+            }
+
+            @JavascriptInterface
+            public String savePdf(String name, String b64) {
+                try {
+                    String u = exportTreeUri();
+                    if (u == null || u.length() == 0) return "err:还没选保存文件夹";
+                    if (b64 == null || b64.length() < 100) return "err:内容为空";
+                    Uri tree = Uri.parse(u);
+                    Uri parent = DocumentsContract.buildDocumentUriUsingTree(tree,
+                            DocumentsContract.getTreeDocumentId(tree));
+                    String fn = (name == null || name.trim().length() == 0)
+                            ? ("广东3+证书报考指引-" + System.currentTimeMillis() + ".pdf") : name.trim();
+                    if (!fn.toLowerCase().endsWith(".pdf")) fn += ".pdf";
+                    for (JSONObject o : scanExports(tree)) {
+                        if (fn.equals(o.optString("n"))) {
+                            try {
+                                DocumentsContract.deleteDocument(getContentResolver(),
+                                        DocumentsContract.buildDocumentUriUsingTree(tree, o.optString("id")));
+                            } catch (Throwable ignored) {}
+                        }
+                    }
+                    Uri f = DocumentsContract.createDocument(getContentResolver(), parent, "application/pdf", fn);
+                    if (f == null) return "err:该文件夹不能写入，换一个试试";
+                    OutputStream os = getContentResolver().openOutputStream(f);
+                    os.write(Base64.decode(b64, Base64.DEFAULT));
+                    os.flush();
+                    os.close();
+                    return "ok";
+                } catch (Throwable e) {
+                    return "err:" + e.getClass().getSimpleName();
+                }
+            }
+
+            @JavascriptInterface
+            public String devLabel() {
+                try {
+                    String mk = android.os.Build.MANUFACTURER == null ? "" : android.os.Build.MANUFACTURER;
+                    String md = android.os.Build.MODEL == null ? "" : android.os.Build.MODEL;
+                    if (md.toLowerCase().startsWith(mk.toLowerCase())) mk = "";
+                    String name = (mk + " " + md).trim();
+                    if (name.length() == 0) name = "Android";
+                    String rel = android.os.Build.VERSION.RELEASE == null ? "" : android.os.Build.VERSION.RELEASE;
+                    if (rel.length() > 0 && rel.indexOf('.') > 0) {
+                        String[] pa = rel.split("\\.");
+                        if (pa.length >= 2) rel = pa[0] + "." + pa[1];
+                    }
+                    return (name + (rel.length() > 0 ? (" · Android " + rel) : "")).trim();
+                } catch (Exception e) { return "Android"; }
             }
 
             @JavascriptInterface
@@ -322,6 +431,28 @@ public class MainActivity extends Activity {
                             @Override
                             public void run() {
                                 try { web.evaluateJavascript(js, null); } catch (Exception e) {}
+                            }
+                        });
+                    }
+                }).start();
+            }
+
+            @JavascriptInterface
+            public void forcePatch() {
+                final int before = localPatchV();
+                new Thread(new Runnable() {
+                    public void run() {
+                        checkPatch();
+                        final int after = localPatchV();
+                        runOnUiThread(new Runnable() {
+                            public void run() {
+                                if (after > before || after > pagePatchV) {
+                                    pagePatchV = after;
+                                    toast("界面已更新到 " + (after / 100) + "." + (after % 100) + "，正在重载");
+                                    try { web.reload(); } catch (Throwable t) {}
+                                } else {
+                                    toast("界面已是最新（补丁 " + (after > 0 ? ((after / 100) + "." + (after % 100)) : "内置") + "）");
+                                }
                             }
                         });
                     }
@@ -661,6 +792,74 @@ public class MainActivity extends Activity {
         }
     }
 
+    /* ================= 导出目录（SAF）辅助 ================= */
+    private String exportTreeUri() {
+        try {
+            return getSharedPreferences(SP_EXPORT, MODE_PRIVATE).getString("tree", "");
+        } catch (Throwable t) { return ""; }
+    }
+
+    private void saveExportTreeUri(String v) {
+        try {
+            getSharedPreferences(SP_EXPORT, MODE_PRIVATE).edit().putString("tree", v == null ? "" : v).apply();
+        } catch (Throwable ignored) {}
+    }
+
+    /** 把 content:// 的目录树转成人能看懂的位置，如「内部存储/Download/报考指引/」 */
+    private String treeLabel(Uri tree) {
+        try {
+            String id = DocumentsContract.getTreeDocumentId(tree);   // primary:Download/报考指引
+            int i = id.indexOf(':');
+            String vol = i > 0 ? id.substring(0, i) : "";
+            String path = i > 0 ? id.substring(i + 1) : id;
+            String base = (vol.length() == 0 || "primary".equals(vol)) ? "内部存储" : vol;
+            if (path == null) path = "";
+            path = path.replaceAll("^/+", "");
+            return path.length() == 0 ? (base + "/") : (base + "/" + path + "/");
+        } catch (Throwable t) { return "未知位置"; }
+    }
+
+    private String humanSize(long sz) {
+        if (sz <= 0) return "";
+        if (sz >= 1048576L) return String.format(java.util.Locale.CHINA, "%.1f MB", sz / 1048576.0);
+        return Math.max(1, sz / 1024) + " KB";
+    }
+
+    /** 实时扫描所选文件夹里的 PDF：系统里删掉后，这里也自然不再出现 */
+    private java.util.List<JSONObject> scanExports(Uri tree) {
+        java.util.List<JSONObject> out = new java.util.ArrayList<JSONObject>();
+        android.database.Cursor c = null;
+        try {
+            Uri kids = DocumentsContract.buildChildDocumentsUriUsingTree(tree,
+                    DocumentsContract.getTreeDocumentId(tree));
+            c = getContentResolver().query(kids, new String[]{
+                    DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                    DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                    DocumentsContract.Document.COLUMN_SIZE,
+                    DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+                    DocumentsContract.Document.COLUMN_MIME_TYPE
+            }, null, null, DocumentsContract.Document.COLUMN_LAST_MODIFIED + " DESC");
+            while (c != null && c.moveToNext()) {
+                String mime = c.getString(4);
+                if (mime != null && mime.equals(DocumentsContract.Document.MIME_TYPE_DIR)) continue;
+                String nm = c.getString(1);
+                if (nm == null || !nm.toLowerCase().endsWith(".pdf")) continue;
+                JSONObject o = new JSONObject();
+                o.put("id", c.getString(0));
+                o.put("n", nm);
+                o.put("s", humanSize(c.getLong(2)));
+                long t = c.getLong(3);
+                o.put("t", t > 0 ? new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm",
+                        java.util.Locale.CHINA).format(new java.util.Date(t)) : "");
+                out.add(o);
+            }
+        } catch (Throwable t) {
+        } finally {
+            if (c != null) { try { c.close(); } catch (Throwable ignored) {} }
+        }
+        return out;
+    }
+
     private void doPrint(String title) {
         try {
             String job = (title == null || title.trim().length() == 0)
@@ -682,10 +881,12 @@ public class MainActivity extends Activity {
     /* ================= 云端热更新（界面补丁） =================
        站点目录 app/patch/ 下放 current.json 与 patch.zip：
        current.json = {"v":6601,"base":66,"zip":"v6601.zip","hash":"<sha256>","note":"..."}
-       base 必须等于本机 versionCode，避免大版本错配；v 单调递增。 */
+       base 为补丁适配的版本号，新装的 APK 允许套用更早 base 的补丁（界面文件一致），v 单调递增。 */
     private static final String PATCH_HOST = "https://xinyu828.asia/app/patch/";
     private boolean patchReady = false;
     private String patchVerStr = "内置";
+    private int pagePatchV = 0;            // 当前 WebView 实际渲染的补丁版本
+    private boolean patchReloaded = false; // 本次启动是否已因补丁自动重载过
 
     private File patchRoot() { return new File(getFilesDir(), "patch"); }
 
@@ -711,9 +912,10 @@ public class MainActivity extends Activity {
     private String patchEntry() {
         try {
             JSONObject o = new JSONObject(readTxt(patchStateFile()));
-            if (o.optInt("base", -1) != myCode()) return null;
+            if (o.optInt("base", -1) > myCode()) return null;
             File idx = new File(new File(patchRoot(), o.optString("dir", "")), "index.html");
             if (!idx.exists() || idx.length() < 20000) return null;
+            pagePatchV = o.optInt("v", 0);
             patchVerStr = "补丁 " + (o.optInt("v", 0) / 100) + "." + (o.optInt("v", 0) % 100);
             return "file://" + idx.getAbsolutePath();
         } catch (Throwable t) { return null; }
@@ -749,7 +951,7 @@ public class MainActivity extends Activity {
             in.close();
             JSONObject o = new JSONObject(new String(bo.toByteArray(), "UTF-8"));
             int v = o.optInt("v", 0), base = o.optInt("base", -1);
-            if (base != myCode() || v <= localPatchV()) return;
+            if (base > myCode() || v <= localPatchV()) return;
             String zipName = o.optString("zip", "");
             String hash = o.optString("hash", "");
             if (zipName.length() == 0) return;
@@ -799,11 +1001,14 @@ public class MainActivity extends Activity {
             File[] all = patchRoot().listFiles();
             if (all != null) for (File f : all) if (f.isDirectory() && !f.getName().equals("v" + v)) deleteTree(f);
 
-            runOnUiThread(new Runnable() {
-                public void run() {
-                    toast(patchReady ? "界面已更新，下次打开会生效" : "界面已更新到最新");
-                }
-            });
+            // 下载完成即刻热重载：界面当场生效，用户不必手动重启
+            if (v > pagePatchV && !patchReloaded) {
+                patchReloaded = true;
+                pagePatchV = v;
+                runOnUiThread(new Runnable() {
+                    public void run() { try { web.reload(); } catch (Throwable t) {} }
+                });
+            }
         } catch (Throwable t) {
             // 静默失败，继续用当前界面
         }
@@ -924,6 +1129,25 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_DIR) {
+            if (res != RESULT_OK || data == null || data.getData() == null) return;
+            Uri u = data.getData();
+            try {
+                getContentResolver().takePersistableUriPermission(u,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Throwable ignored) {}
+            saveExportTreeUri(u.toString());
+            final String lbl = treeLabel(u);
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        web.evaluateJavascript("window.__onExportDir&&window.__onExportDir(" + JSONObject.quote(lbl) + ")", null);
+                    } catch (Throwable ignored) {}
+                }
+            });
+            return;
+        }
         if (req != REQ_PICK) return;
         if (res != RESULT_OK || data == null || data.getData() == null) { replyPick(""); return; }
         try {

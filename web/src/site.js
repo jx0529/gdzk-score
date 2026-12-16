@@ -117,7 +117,7 @@
     + '.gzerr{min-height:18px;font-size:12.5px;color:#d93f3f;margin-top:10px;text-align:center}'
     + '.gzfoot{font-size:11px;color:#9aa4b5;text-align:center;margin-top:12px;line-height:1.7}'
     + 'body.printing #gzUser,body.printing #gzDl,body.printing #expbar{display:none!important}'
-    + '#gzUser{position:fixed;right:12px;top:12px;z-index:46;width:34px;height:34px;padding:0;'
+    + '#gzUser{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:46;width:34px;height:34px;padding:0;'
     + 'border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.55);display:none;'
     + 'align-items:center;justify-content:center;overflow:hidden;cursor:pointer;'
     + 'box-shadow:0 3px 10px rgba(16,34,72,.16)}'
@@ -125,7 +125,7 @@
     + '#gzUser span{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
     + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}'
     + '#gzUser em{display:none!important}'
-    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px;letter-spacing:.1px}'
+    + '.gzgreet{position:absolute;right:56px;top:19px;font-size:11.5px;color:rgba(255,255,255,.9);font-weight:600;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;letter-spacing:.1px}'
     + '#gzProf{position:fixed;inset:0;z-index:80;background:rgba(12,26,52,.42);display:flex;align-items:center;'
     + 'justify-content:center;padding:18px;backdrop-filter:blur(2px)}'
     + '.gzpbox{width:100%;max-width:340px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:18px 18px 16px;'
@@ -323,14 +323,14 @@
 
   /* 问候语：某某某同学，你好 */
   function paintGreet() {
-    var app = document.getElementById('app');
-    if (!app) return;
+    var hd = document.querySelector('header');
+    if (!hd) return;
     var el = document.getElementById('gzGreet');
     if (!el) {
-      el = document.createElement('div');
+      el = document.createElement('span');
       el.id = 'gzGreet';
       el.className = 'gzgreet';
-      app.insertBefore(el, app.firstChild);
+      hd.appendChild(el);
     }
     var u = getUser() || {};
     var nm = String(u.name || '').replace(/[<>&]/g, '');

@@ -38,14 +38,32 @@ header:after{
 }
 header>.wrap{position:relative;z-index:2}
 header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.4px}
-header .sub{margin:3px 0 0;font-size:11.5px;opacity:.82}
-.years{display:flex;gap:6px;margin-top:12px}
+.row.rankrow{display:block;align-items:stretch}
+.row.rankrow .rowtop{display:flex;gap:10px;align-items:center;min-width:0}
+.row.rankrow .rowmain{flex:1 1 auto;min-width:0}
+.row.rankrow .rowmain .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.rankrow .rowmain .m,.row.rankrow .rowmain .mjt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.rankrow .rowright{flex:0 0 auto;text-align:right;min-width:56px}
+.row.rankrow .rowright .sc{line-height:1.15}
+
+.spkbox{margin-top:8px;margin-right:4px}
+.spkbox.sm{margin-top:4px;margin-right:0}
+.spkbox svg{max-width:100%}
+header .sub{margin:3px 0 0;font-size:11.5px;opacity:.82;padding-right:104px;line-height:1.5}
+header h1{padding-right:96px}
+@media(max-width:390px){header h1{font-size:21px;padding-right:86px}header .sub{padding-right:92px}.gzgreet,.acgreet{font-size:10.5px}}
+/* 年份切换条：移到内容区顶部，随内容滚动 */
+.yearbar{margin:10px 0 0}
+.yearcard{background:var(--card);border-radius:14px;padding:9px 10px;box-shadow:0 2px 10px rgba(22,43,99,.05)}
+.yearbar .years{margin-top:0}
+.years{display:flex;gap:6px;margin-top:0}
 .years button{
-  flex:1 1 0;min-width:0;text-align:center;border:1px solid rgba(255,255,255,.34);
-  background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:12.5px;
-  padding:6px 0;border-radius:999px;letter-spacing:0
+  flex:1 1 0;min-width:0;text-align:center;border:1px solid #dde4f1;
+  background:#f7f9fd;color:#5a6b86;font:inherit;font-size:12.5px;font-weight:600;
+  padding:7px 0;border-radius:999px;letter-spacing:0
 }
-.years button.on{background:#fff;color:#16337a;border-color:#fff;font-weight:700}
+.years button.on{background:#1B3F8F;color:#fff;border-color:#1B3F8F;font-weight:700}
+.yearbar.hide{display:none}
 /* ===== card ===== */
 .card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px rgba(22,43,99,.055);contain:layout paint style}
 #res{contain:layout paint style}
@@ -184,6 +202,10 @@ nav button{
 }
 nav button.on{color:var(--pri);font-weight:700}
 nav svg{width:21px;height:21px;display:block}
+/* ===== 二级选项卡 ===== */
+.subtabs{display:flex;gap:6px;padding:4px;background:#fff;border-radius:14px;margin:12px 0 0;box-shadow:0 2px 10px rgba(22,43,99,.055)}
+.subtabs button{flex:1;border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:600;color:#5a6b86;padding:8px 0;border-radius:10px;letter-spacing:.2px}
+.subtabs button.on{background:#1B3F8F;color:#fff;font-weight:700}
 /* ===== 表格 ===== */
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:9px 4px;text-align:center;border-bottom:1px solid #f0f3f9}
@@ -285,6 +307,20 @@ header{position:relative}
 .planline .nm{flex:1;font-weight:600}
 .planline .sc{font-weight:800;font-variant-numeric:tabular-nums;color:#3c4a63}
 .planline .ds{font-size:11px;width:52px;text-align:right;font-weight:700}
+/* 方案里的校情摘要（不含照片） */
+.planx{margin:-3px 0 10px;padding-left:34px}
+.planx .cxhead{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#54637c;background:#f6f9fe;border:1px solid #e6edf9;border-radius:9px;padding:6px 9px;line-height:1.5}
+.planx .cxsum{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.45}
+.planx .cxbtn{flex:none;color:#2f5cf6;font-weight:700}
+.planx .cxbody{display:none;padding:8px 10px 10px;background:#fbfcff;border:1px solid #e6edf9;border-top:0;border-radius:0 0 9px 9px}
+.planx.blurme .cxhead{filter:blur(3px);-webkit-filter:blur(3px);opacity:.7}
+.planx.blurme .cxbody{display:none!important}
+.planx.open .cxhead{border-radius:9px 9px 0 0}
+.planx.open .cxbody{display:block}
+.planx .cxk{font-size:10.5px;color:#8d97a9;font-weight:700;margin:7px 0 1px}
+.planx .cxk:first-child{margin-top:0}
+.planx .cxv{font-size:11.8px;line-height:1.65;color:#465468}
+.scx{font-size:9.5px;line-height:1.55;color:#5a6b86;margin-top:3px}
 .stat{display:flex;gap:8px;margin-top:4px}
 .stat .s{flex:1;background:#f7f9fd;border-radius:12px;padding:10px;text-align:center}
 .stat .s .n{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -321,7 +357,28 @@ header{position:relative}
 body.printing #app,body.printing #nav,body.printing #mask,body.printing #sheet,body.printing header{display:none!important}
 body.printing{background:#eef1f6}
 body.printing #printview{display:block;background:#fff;padding:14px}
-#printview .pdoc{max-width:800px;margin:0 auto;color:#1a1f29;font-size:12px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printview .pdoc,.pvbox .pdoc{max-width:800px;margin:0 auto;color:#1a1f29;font-size:12px;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 导出前预览 */
+.pvnote{font-size:12px;color:#5a6b86;line-height:1.65;margin:6px 0 10px}
+.pvnote b{color:#1B3F8F}
+.pvbox{max-height:52vh;overflow:auto;background:#eef2fa;border:1px solid #e2e8f4;border-radius:12px;padding:8px;-webkit-overflow-scrolling:touch}
+.pvfit{position:relative;width:100%;overflow:hidden}
+.pvscale{width:800px;transform-origin:top left;background:#fff;box-shadow:0 2px 10px rgba(20,30,60,.10);border-radius:6px;overflow:hidden}
+.pvdir{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:11px 12px;background:#f7f9fd;border:1px solid #e6edf9;border-radius:11px;font-size:12.5px;line-height:1.5}
+.pvdir .dl{color:#8d97a9;flex:none}
+.pvdir .dp{flex:1;color:#22314e;font-weight:700;word-break:break-all}
+.pvdir .dx{flex:none;color:#2f5cf6;font-weight:700}
+.pvacts{display:flex;gap:9px;margin:12px 0 2px}
+.pvfl{margin-top:16px}
+.pvft{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#5a6b86;margin-bottom:2px}
+.pvft .pvr{font-weight:600;color:#2f5cf6}
+.pvf{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f4fa}
+.pvf-m{flex:1;min-width:0}
+.pvf-n{font-size:12.5px;color:#22314e;font-weight:600;word-break:break-all}
+.pvf-s{font-size:11px;color:#98a2b3;margin-top:2px}
+.pvf-d{flex:none;border:1px solid #f2d4d4;background:#fff6f6;color:#c0392b;font-size:12px;font-weight:700;border-radius:9px;padding:7px 11px}
+.pvfnone{font-size:12px;color:#98a2b3;padding:12px 0}
+.pvtip{font-size:11px;color:#98a2b3;line-height:1.6;margin-top:8px}
 .phead{background:linear-gradient(135deg,#1B3F8F,#2f5cf6);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .phead1{font-size:18px;font-weight:800;letter-spacing:.3px}
 .phead2{font-size:11px;opacity:.86;margin-top:3px}
@@ -422,7 +479,8 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 /* ---------- 免费版模糊 ---------- */
 .row.blurme{cursor:default}
 .row.blurme .rowmain,
-.row.blurme .rowright{
+.row.blurme .rowright,
+.row.blurme>.spkbox{
   filter:blur(3px);
   -webkit-filter:blur(3px);
   opacity:.7;
@@ -433,12 +491,14 @@ body.printing #printview{display:block;background:#fff;padding:14px}
 }
 /* 滚动中临时关掉模糊滤镜并隐藏文字：手机上滚动不再掉帧，也看不到被遮内容 */
 body.scrolling .row.blurme .rowmain,
-body.scrolling .row.blurme .rowright{
+body.scrolling .row.blurme .rowright,
+body.scrolling .row.blurme>.spkbox{
   filter:none!important;
   -webkit-filter:none!important;
 }
 body.scrolling .row.blurme .rowmain *,
-body.scrolling .row.blurme .rowright *{visibility:hidden}
+body.scrolling .row.blurme .rowright *,
+body.scrolling .row.blurme>.spkbox svg{visibility:hidden}
 body.scrolling .mrow.blurme .nm,
 body.scrolling .mrow.blurme .sc{filter:none!important;-webkit-filter:none!important;visibility:hidden}
 .row.blurme .star{opacity:.25;pointer-events:none}
@@ -531,11 +591,15 @@ polyline.chartline{stroke-dasharray:var(--L,700);stroke-dashoffset:var(--L,700);
 .clbbtn{padding:11px 22px;border:0;border-radius:11px;background:#2f5cf6;color:#fff;font-size:14px;font-weight:700}
 .clbbtn:active{opacity:.85}
 /* 方案页常驻导出条 */
-.expbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e6ebf5;backdrop-filter:blur(8px)}
+.expbar{display:flex;gap:9px;margin:16px 0 6px;padding:0}
+.expbar .expb{box-shadow:0 3px 10px rgba(27,63,143,.12)}
 .expb{flex:1;padding:12px 0;border:1px solid #d8dfee;border-radius:11px;background:#fff;color:#5a6b86;font-size:14px;font-weight:700}
 .expb.pri{background:#1B3F8F;color:#fff;border-color:#1B3F8F}
 .expb:active{opacity:.86}
 /* 排名/列表迷你走势：画线动画 */
+html.ios .row{content-visibility:visible!important;contain-intrinsic-size:auto!important}
+.chip{white-space:nowrap}
+html.ios polyline.spk{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
 polyline.spk{stroke-dasharray:1;stroke-dashoffset:1;animation:spkDraw 1.05s cubic-bezier(.4,.1,.2,1) .1s forwards}
 circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 @keyframes spkDraw{to{stroke-dashoffset:0}}
@@ -662,7 +726,7 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
     + '.gzerr{min-height:18px;font-size:12.5px;color:#d93f3f;margin-top:10px;text-align:center}'
     + '.gzfoot{font-size:11px;color:#9aa4b5;text-align:center;margin-top:12px;line-height:1.7}'
     + 'body.printing #gzUser,body.printing #gzDl,body.printing #expbar{display:none!important}'
-    + '#gzUser{position:fixed;right:12px;top:12px;z-index:46;width:34px;height:34px;padding:0;'
+    + '#gzUser{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:46;width:34px;height:34px;padding:0;'
     + 'border-radius:50%;background:#fff;border:1px solid rgba(255,255,255,.55);display:none;'
     + 'align-items:center;justify-content:center;overflow:hidden;cursor:pointer;'
     + 'box-shadow:0 3px 10px rgba(16,34,72,.16)}'
@@ -670,7 +734,7 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
     + '#gzUser span{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3f6fff,#6a8dff);color:#fff;'
     + 'display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}'
     + '#gzUser em{display:none!important}'
-    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px;letter-spacing:.1px}'
+    + '.gzgreet{position:absolute;right:56px;top:19px;font-size:11.5px;color:rgba(255,255,255,.9);font-weight:600;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;letter-spacing:.1px}'
     + '#gzProf{position:fixed;inset:0;z-index:80;background:rgba(12,26,52,.42);display:flex;align-items:center;'
     + 'justify-content:center;padding:18px;backdrop-filter:blur(2px)}'
     + '.gzpbox{width:100%;max-width:340px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:18px 18px 16px;'
@@ -868,14 +932,14 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 
   /* 问候语：某某某同学，你好 */
   function paintGreet() {
-    var app = document.getElementById('app');
-    if (!app) return;
+    var hd = document.querySelector('header');
+    if (!hd) return;
     var el = document.getElementById('gzGreet');
     if (!el) {
-      el = document.createElement('div');
+      el = document.createElement('span');
       el.id = 'gzGreet';
       el.className = 'gzgreet';
-      app.insertBefore(el, app.firstChild);
+      hd.appendChild(el);
     }
     var u = getUser() || {};
     var nm = String(u.name || '').replace(/[<>&]/g, '');
@@ -1137,6 +1201,7 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
 })();
 
 </script>
+<script>(function(){try{var u=navigator.userAgent||'';if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.className+=' ios';}catch(e){}})();</script>
 </head>
 <body>
 
@@ -1144,32 +1209,22 @@ circle.spkd{opacity:0;animation:spkDot .35s ease 1.02s forwards}
   <div class="wrap">
     <h1>3+证书 分数线定位</h1>
     <p class="sub">广东高职高考 · 2022–2026 五年专科投档 + 本科录取</p>
-    <div class="years" id="years"></div>
   </div>
-  <button class="upbtn" id="upbtn" data-updjump="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11A8 8 0 006.3 6.3L4 8.6"/><path d="M4 4v4.6h4.6"/><path d="M4 13a8 8 0 0013.7 4.7L20 15.4"/><path d="M20 20v-4.6h-4.6"/></svg><i id="upbadge" hidden></i></button>
 </header>
 
+<div class="wrap yearbar" id="yrbar"><div class="yearcard"><div class="years" id="years"></div></div></div>
 <main class="wrap" id="app"></main>
 
 <nav id="nav">
   <button data-v="zk" class="on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
     定位</button>
-  <button data-v="major">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15.5H6.5A2.5 2.5 0 004 21z"/><path d="M8 7.5h8M8 11h5"/></svg>
-    专业</button>
-  <button data-v="rank">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
-    排名</button>
-  <button data-v="bk">
+  <button data-v="sch">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.6 2.2 3 5 3s5-1.4 5-3v-4.5"/></svg>
-    本科</button>
-  <button data-v="data">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 15l4.5-5 3.5 3.5L16 8l4 4"/><path d="M4 20h16"/></svg>
-    数据</button>
-  <button data-v="about">
+    院校</button>
+  <button data-v="more">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.5"/><circle cx="12" cy="8.2" r=".9" fill="currentColor" stroke="none"/></svg>
-    说明</button>
+    更多</button>
 </nav>
 
 <div id="printview"></div>
@@ -1414,7 +1469,7 @@ window.CAMPUS = {
   },
   '13929': {
     bg: '13929_env.jpg',
-    photos: ['13929_dorm.jpg', '13929_dorm2.jpg'],
+    photos: [ { u: '13929_dorm.jpg', t: '' }, { u: '13929_dorm2.jpg', t: '' } ],
     env: [ { u: '13929_env.jpg', t: '科教城校区正门与中心景观' } ],
     dorm: '科教城校区（主校区）西区 8 栋公寓，六人间，桌柜一体式公寓床（上床下桌），每间配 2 个独立卫生间 + 独立淋浴房 + 阳台 + 空调 + 风扇 + 电梯，住宿费 1100 元/学年。海珠校区以 4–8 人间为主，部分楼栋为老楼；花都校区为四人间上床下桌、电热水器。',
     tags: ['6人间', '上床下桌', '空调', '双卫独浴', '阳台', '电梯', '公用洗衣机'],
@@ -1429,7 +1484,7 @@ window.CAMPUS = {
   },
   '13713': {
     bg: '13713_env.jpg',
-    photos: ['13713_dorm.jpg', '13713_dorm2.jpg'],
+    photos: [ { u: '13713_dorm.jpg', t: '' }, { u: '13713_dorm2.jpg', t: '' } ],
     env: [ { u: '13713_env.jpg', t: '学校正门' } ],
     dorm: '共 7 栋学生宿舍，四人间与六人间并存：男生 1 栋四人间、2/4/7 栋六人间；女生 3 栋四人间、5/6 栋六人间。四人间为上床下桌，六人间为两边床位（两人上铺、一人下铺）+ 一人一柜；全部宿舍装空调，6 栋有电梯，住宿费 1200 元/学年。',
     tags: ['4/6人间', '上床下桌', '空调', '阳台', '饮水机', '电梯'],
@@ -1444,7 +1499,7 @@ window.CAMPUS = {
   },
   '12327': {
     bg: '',
-    photos: ['12327_dorm.jpg'],
+    photos: [ { u: '12327_dorm.jpg', t: '' } ],
     env: [],
     dorm: '校内宿舍全部为四人间上床下桌，统一 1700 元/人·学年，每间配空调、风扇、独立卫生间和独立阳台，床尺寸约 190×90cm；两栋宿舍楼配公共洗衣机。',
     tags: ['4人间', '上床下桌', '空调', '独卫', '阳台'],
@@ -1459,7 +1514,7 @@ window.CAMPUS = {
   },
   '12040': {
     bg: '12040_env.jpg',
-    photos: ['12040_dorm.jpg', '12040_dorm2.jpg'],
+    photos: [ { u: '12040_dorm.jpg', t: '' }, { u: '12040_dorm2.jpg', t: '' } ],
     env: [ { u: '12040_env.jpg', t: '花都赤坭校区校园' } ],
     dorm: '三个校区差异很大：花都赤坭校区（新校区，18 栋宿舍）以四人间为主、少量三人套间，独立上床下桌；机场路校区 3/4/5 人间；白云机场校区以 6 人间为主、上下床。三个校区都有空调、风扇、独立卫生间和独立淋浴间，每间免费配一台饮水机（桶装水 6 元/桶）。赤坭住宿费 1200 元/学年，机场路与白云机场校区 750 元/学年。',
     tags: ['4/6人间', '上床下桌/上下床', '空调', '独卫独浴', '饮水机', '阳台'],
@@ -1471,6 +1526,1021 @@ window.CAMPUS = {
     src: ['广州民航职业技术学院后勤处《2025 年花都赤坭校区新生后勤服务指南》（四人间、8 度电 5 吨水、0.626 元/度、1200W 吹风机）',
           '后勤处《白云机场校区后勤服务指南》（6 人间、8 度电、校园网 30 元/月）',
           '后勤处《机场路校区开学生存指南》（3/4/5 人间、独卫独浴）']
+  },
+  '14845': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '共 9 栋宿舍，分“博”字 5 栋（K1–K5）与“雅”字 4 栋（H1–H4）依山而建。新生宿舍为 4–5 人间（2026 级统一 5 人套间），全部上床下桌，配空调、独立卫浴（干湿分离）和独立阳台，每人一套书桌、衣柜、抽屉，床铺 1.9m×0.9m。每层设饮水机与公共洗衣区，一楼有门禁闸机、生活老师值班室和自动贩卖机；校内另有免费“宝宝巴士”和百步梯旁的扶手电梯代步。',
+    tags: ['4/5人间','上床下桌','空调','独卫','阳台','饮水机','公共洗衣','人脸门禁','电梯'],
+    power: '未查到明确的功率上限与免费电量标准，宿舍用电按实际计量缴费，大功率电器禁用，具体以《学生手册》为准。',
+    net: '可到学生服务中心办理宿舍宽带接入；体育馆外及宿舍区有运营商设点办理手机业务。',
+    gate: '宿舍实行人脸识别门禁，一人一闸机通行、禁止尾随；按分配入住，不得私自调换宿舍。',
+    grade: 'A',
+    src: ['深圳城市职业学院《2026 级新生报到指南》（5 人间、上床下桌、人脸门禁、独立阳台卫浴）',
+          '深圳城市职业学院《深城职宿舍全攻略》（4–5 人间、空调、每层洗衣区、9 栋 K/H 编号）']
+  },
+  '12959': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '白云校区 12 栋、8 层，全部上床下桌 + 空调 + 独卫独浴 + 电梯：1–3 栋 4 人间（1800 元/年），4–10 栋 6 人间（1500 元/年），11、12 栋为新建楼。天河校区较旧：东 3 为 8–10 人上下铺、东 4 为 8 人上床下桌、西 2 上床下桌，其余为上下床。荔湾校区为 4 人间上床下桌、带空调。床 1.9m×0.9m。',
+    tags: ['4/6人间','上床下桌','空调','独卫','独浴','电梯','阳台','风扇'],
+    power: '每人每月送 8 度电，用完到圈存机充值；冬天送热水，但 23:30 左右停洗澡水。',
+    net: '校园网上网时间 7:00–23:30（周五、周六到 24:00，即周日到周四 23:30 断网）。',
+    gate: '未查到公开的门禁时间，宿舍楼设管理值班与书院制管理（子诚、子勤、子新、子博书院）。',
+    grade: 'B',
+    src: ['广东工贸职业技术学院《教育收费公示栏》（白云 1–3 栋 1800 元、4–10 栋 1500 元、荔湾 4 人间）',
+          '广东工贸职业技术学院宿舍介绍（白云 12 栋、上床下桌、空调、独卫独浴、电梯）',
+          '学生反馈（天河校区东 3 为 8–10 人上下铺、每人每月 8 度电、23:30 断网）']
+  },
+  '13919': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '中山校区 10 栋宿舍：男生 2/4/6/8/10 栋，女生 1/3/5/7 栋，9 栋为教工与学生混住。以 4 人间（上床下桌）为主，6 人间为一半上床下桌、一半上下铺；每间独立卫浴、独立洗漱台、阳台，配空调、电热水器（24 小时热水）、风扇，多数楼栋无电梯，楼层或一楼设扫码洗衣机；4 人间住宿费 1400 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','电热水器','洗衣机'],
+    power: '每人每月免费 10 度电、5 吨水，超额电费 0.64 元/度，以宿舍为单位到宿管处缴费，欠费停水停电；不限功率但严禁大功率电器，会查寝没收。',
+    net: '电信校园网 49 元/20M、59 元/50M、79 元/100M（绑电信卡）；周日到周四 23:30 断网、次日 6:00 恢复，周五周六不断网。',
+    gate: '未查到公开熄灯时间；宿舍与舍友由学校统一分配，不得随意调换，也不可提前入住。',
+    grade: 'A',
+    src: ['广东理工职业学院财务部《中山校区 11–13 号学生公寓收费标准》（4/2 人间、独卫、空调、1400 元）',
+          '广东理工职业学院新生指南（10 栋宿舍、4/6 人间、每人 10 度电 5 吨水、23:30 断网）']
+  },
+  '13711': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '潮连校区 1–19 栋（旧饭堂区 1–11 栋、新饭堂区 13–19 栋）：6 人间为 2 张上下铺 + 2 张上床下桌（9、10 栋为教育系宿舍，有电梯），8 人间为 2 张上下铺 + 4 张上床下桌，10 人间较少；独立冲凉房、卫生间、阳台，一人一桌一椅一柜。新宁学院（台山）宿舍统一 6 人间上床下桌。床 0.9m×1.9m，住宿费 1300–1800 元/年。',
+    tags: ['6/8人间','上床下桌','空调','独卫','冲凉房','阳台','电梯'],
+    power: '空调需到校内空调服务中心租赁（自愿）；只能使用 800W 以下吹风筒，其他电器（电脑、电风扇、复读机除外）一律禁用；赠送少量水电，超出充值（约 100 元/150 度）。',
+    net: '周日到周四 23:30 关灯并断网，周五、周六 24:00 关灯且不断网；每间有校园宽带独立接口。',
+    gate: '宿舍门禁 23:30；热水刷卡限时供应，男女楼栋时段不同。',
+    grade: 'B',
+    src: ['江门职业技术学院招生信息网《答考生问》（6–8 人间、空调、独立冲凉房卫浴阳台）',
+          '江门职业技术学院 2026 春季招生咨询答问（4–8 人间公寓式管理、宽带独立接口）',
+          '学生反馈（9/10 栋电梯、800W 限电、23:30 门禁与断网、住宿费 1300–1800 元）']
+  },
+  '12958': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '统一 6 人间，每间约 48 平方米：上床下桌，每人一个柜子，配空调、两台风扇、双阳台、双卫生间（含冲凉），有热水与净水供应；床 0.9m×1.9m，住宿费 1200 元/年。床位由报到时系统按专业班级自动分配。',
+    tags: ['6人间','上床下桌','空调','双卫','双阳台','热水','风扇'],
+    power: '不断电；住宿费含每生每月 8 千瓦时电、4 立方米水 + 1.6 立方米热水，超出部分宿舍平摊结算，饮水机按学年 80 元水费。',
+    net: '周日到周四 23:00 断宽带网并熄灯；周五、周六门禁与熄灯延到 24:00。各栋略有差异。',
+    gate: '周日至周四 23:00 门禁，周五、周六 24:00；热水供应 5:00–22:00（高楼层更晚）。',
+    grade: 'A',
+    src: ['清远市物价部门《学生宿舍住宿费标准核准表》（6 人间、独卫阳台、空调、含 8 千瓦时电与 4 立方水）',
+          '清远职业技术学院招生信息（6 人间 48 平方米、双阳台双卫生间、住宿费 1200 元）',
+          '学生反馈（不断电、23:00 断网熄灯、门禁周末 24:00）']
+  },
+  '10862': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '从化校区宿舍集中在生活区，7 层带架空层：一般 6–8 人间，室内一侧为新式上下铺、另一侧两张上床下桌共 6 个写字位（因此 6 人间也有上下铺）；每间配空调、风扇、阳台、独立卫生间。女生住 b2、b2 附楼，男生住 b3、b5，另有 c1、c11、A15。天河校区 6–10 人间，女生宿舍空调全覆盖，男生宿舍大部分有空调。',
+    tags: ['6/8人间','空调','独卫','阳台','风扇','公共洗衣'],
+    power: '严禁电炉、电热杯、电热棒、电饭煲、电热壶、电熨斗、酒精炉等大功率与明火电器；空调用电按学校规定另行购买分摊。',
+    net: '教学区无线 WIFI 全覆盖、免费使用；宿舍网络需自行办理。',
+    gate: '周一到周四、周日 23:00 熄灯，周五、周六 24:00；熄灯铃响后不得进入宿舍区，迟到需说明原因。热水分楼栋定时：b2 18:00–23:30，b3、b5 17:30–18:30 与 21:30–23:30，b2 附楼 24 小时。',
+    grade: 'B',
+    src: ['广东水利电力职业技术学院招生信息网《答考生问》（从化 6–8 人间、全配空调、独卫；天河 6–10 人间）',
+          '广东水利电力职业技术学院宿舍介绍（一侧上下铺 + 两张上床下桌、公共洗衣机 3 元/次、熄灯 23:00）',
+          '学校《住宿费收费标准公示》（从化 1000 元/年，天河 500–750 元/年，空调用电另行分摊）']
+  },
+  '12741': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '清远校区为标准 4 人间、上床下桌，配独立分体空调、独立卫生间与冲凉房、独立阳台、洗衣机位与热水供应系统，公共区域监控与无线网络全覆盖，住宿费 1000–1500 元/年 + 空调费 200 元/年。广州校区为 8 人间上下铺（部分有空调），住宿费 980 元/年 + 空调费 200 元/年。',
+    tags: ['4人间','上床下桌','空调','独卫','阳台','洗衣机','无线覆盖'],
+    power: '宿舍用电上限约 4000W，超功率跳闸；大功率电器（电饭煲、电热壶等）禁用。',
+    net: '无线网络全校覆盖；周日到周四 23:00 断网。',
+    gate: '未查到明确门禁时间；周日到周四 23:00 断网、24:00 断热水。',
+    grade: 'B',
+    src: ['广东建设职业技术学院招生办《2023 年咨询问答》（独立分体空调、独立阳台冲凉房卫生间、洗衣机、热水系统、无线覆盖）',
+          '广东建设职业技术学院招生资料（清远校区宿舍均为标准四人间）',
+          '学生反馈（用电上限 4000W、周日到周四 23:00 断网、24:00 断热水）']
+  },
+  '12322': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '增城校区统一 6 人间：一侧上下床、一侧连排电脑桌，配空调、风扇、饮水机、独立卫生间（含冲凉房）、阳台，校园 WIFI 可用。粤垦（天河）校区多为 8 人间，上下铺 + 个人书桌、两个壁扇、一个阳台、厕所与冲凉合并，有空调；新宿舍有 4 人间上床下桌。床 0.9m×1.9m，住宿费 1100–1200 元/年。',
+    tags: ['6/8人间','上下床','空调','独卫','阳台','风扇','饮水机','WIFI'],
+    power: '宿舍电压较小，禁用电磁炉、电热水壶等大功率电器；水电费按学期结算。',
+    net: '增城校区有校园 WIFI；未查到统一断网时间。',
+    gate: '宿舍楼下刷校园卡开门，门禁一般 23:00（周末略有延长）；热水供应约 16:30/17:00–23:00。',
+    grade: 'B',
+    src: ['阳光高考·广东农工商职业技术学院院校信息库（6 人间左右、空调、独卫、洗手台、冲凉房、阳台）',
+          '广东农工商职业技术学院宿舍介绍（增城 6 人间一边上下床一边电脑桌、粤垦 8 人间、住宿费 1100–1200 元）',
+          '学生反馈（刷校园卡进门、电压小、热水 16:30–23:30）']
+  },
+  '14066': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '东区 1–2、3–4、9–11 栋为 6 人间，5–6 栋 4 人间，7–8 栋 7 人间；西区 1–5 栋 6 人间。2026 年新建西区 4、5 栋投入使用（12、13 层，600 余间、3800 多个床位），按六人间标准、全部上床下桌。每间配空调、电扇、独立卫生间与冲凉房、常年热水，配电脑桌、椅、柜；楼道有投币洗衣机与直饮水机，每栋设自动售货机，每床位一个网络端口，移动、电信无线覆盖全校。床 0.9m×1.9m（西区 1–5 栋）或 1m×1.9m。住宿费 1200 元/年。',
+    tags: ['4/6/7人间','上床下桌','空调','独卫','冲凉房','热水','洗衣机','饮水机','WIFI'],
+    power: '每人每月免费 8 度电，超出按 0.66 元/度计费（楼下与饭堂门口有圈存机充值）；水费目前免费，洗漱热水刷卡、每人每天有免费额度，超出从饭卡扣。',
+    net: '每人一个网络端口，中国移动、中国电信无线网络校园全覆盖；未查到统一断网时间。',
+    gate: '公寓实行 24 小时值班管理；熄灯与门禁按各楼栋管理规定执行。',
+    grade: 'B',
+    src: ['中山职业技术学院《我校2026级新生开启求学之旅》《新建宿舍楼投入使用，新增3800多个床位》（西区新建宿舍、全部上床下桌）',
+          '中山职业技术学院学生会《生活篇》（东区 6 人间/4 人间/7 人间、西区 6 人间、8 度电 0.66 元/度、热水刷卡）',
+          '中山职业技术学院招生信息（空调、电扇、独卫、冲凉房、常年热水、投币洗衣机、直饮水、网络端口、住宿费 1200 元）']
+  },
+  '14063': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '清远校区 6 人间、上床下桌；白云校区大一 6–8 人间上下床，大二大三 6 人间上床下桌；天河校区 6–8 人间，2022 年整体改造后配学习桌、储物柜。全部宿舍有空调，配独立洗澡间与卫生间、阳台、储物柜、书桌、风扇、热供水，各校区宿舍均配洗衣机。住宿费 900–1500 元/年。',
+    tags: ['6/8人间','上床下桌','空调','独卫','热水','洗衣机','风扇'],
+    power: '未查到明确的免费电量与大功率上限；宿舍用电按学校规定执行，禁用大功率电器。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间，按各校区学生社区管理规定执行（学校为教育部“一站式”学生社区试点，社区设服务大厅）。',
+    grade: 'B',
+    src: ['广东科贸职业学院《2022 年春季高考咨询问答》（清远 6 人间上床下桌、白云大一 6–8 人上下床、天河 6–8 人、全部宿舍有空调）',
+          '广东科贸职业学院招生信息（各校区 6 人间、独卫、阳台、储物柜、书桌、空调、风扇、热供水）',
+          '广东科贸职业学院 2025 年招生章程（住宿费 950–1500 元）']
+  },
+  '12573': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '校内宿舍 4–6 人间（公寓化，约 4 人一间；上床下桌类为 6 人间），配独立卫生间、阳台、热水、电扇、床架、桌椅、储物柜，一楼设洗衣点。南区为 4 人间上床下桌，空调 + 吊扇，大阳台（洗手台在阳台）；北区宿舍没有空调。校外还有龙洞北公寓（旧、上下床）与龙洞南公寓（新、上床下桌，3/4/5 人间可选）。住宿费 1000–1500 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','热水','电扇'],
+    power: '每学期配 60 度电，不够自行充电卡（60 元 90 度）；≥800W 大功率电器属违章（空调专用线路除外），<800W 电吹风须带自动断电保护且人走断电。',
+    net: '需自行到校外电信报装点报装（2/4/6M 可选）；宿舍区会断网。',
+    gate: '宿舍 6:00–23:00 限时封闭，之外进出需凭证登记；周日至周四 23:00、周五周六 23:30 门禁。热水 16:30–23:00。',
+    grade: 'A',
+    src: ['广东食品药品职业学院《学生宿舍管理办法》（6:00–23:00 封闭、≥800W 违章电器、空调专用线）',
+          '广东食品药品职业学院宿舍介绍（4–6 人间、独卫、阳台、热水、南区 4 人间有空调吊扇、住宿费 1000–1500 元）',
+          '学生反馈（每学期 60 度电、60 元 90 度、热水 16:30–23:00、门禁 23:00/23:30）']
+  },
+  '14065': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '番禺校区 6 栋宿舍（2、3、4、5、E、F 栋），6 人间：2 张上下铺 + 4 张上铺连桌（上床下桌混合），24 级新生入住的新宿舍改为落地玻璃推拉门、空间更宽。黄埔（光宝）校区 6 人间，上下床 + 独立课桌，空间最大、管理较宽松。南沙校区 4 人间，上下床 + 木质课桌，被称“海景房”。均配独立卫浴、空调。',
+    tags: ['4/6人间','上床下桌','空调','独卫','热水','洗衣房'],
+    power: '未查到免费电量与功率上限的具体标准，按学校宿舍管理规定执行。',
+    net: '周日至周四约 6:00–23:30 可用，周五周六不断网。',
+    gate: '门禁 6:00–22:45（早于多数学校）；热水全天供应；三号楼 1 楼有扫码免费洗衣房。',
+    grade: 'B',
+    src: ['广州科技贸易职业学院宿舍介绍（番禺 6 栋、6 人间 2 上下铺 + 4 上铺连桌、黄埔 6 人间、南沙 4 人间）',
+          '学生/第三方汇总（独卫、空调、三号楼洗衣房扫码免费、热水全天、门禁 6:00–22:45、网络 6:00–23:30）']
+  },
+  '12742': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '番禺校区学生公寓分 6 人间（非电梯楼 1400 元/年、电梯楼 1500 元/年）、8 人间（900 元/年）、10 人间（600 元/年），海珠校区 8 人间 700 元/年、10 人间 560 元/年。全部教学场所与学生公寓都装了空调，部分公寓有电梯；每间配饮水机、独立卫生间、浴室、阳台、衣柜，室内太阳能热水供应，每层楼设洗衣机。学校只招女生。',
+    tags: ['6/8/10人间','空调','电梯','独卫','浴室','阳台','饮水机','洗衣机','太阳能热水'],
+    power: '热水按 20 立方米计量收费（服务性收费备案）；未查到免费电量与大功率限值的公开标准。',
+    net: '未查到统一断网时间。',
+    gate: '未查到统一门禁时间；公寓按楼栋管理。',
+    grade: 'A',
+    src: ['广东女子职业技术学院《教育收费标准》（番禺 6/8/10 人间与电梯楼、海珠校区住宿费）',
+          '广东女子职业技术学院 2022 年春季高考招生简章·经典问答（全部公寓装空调、部分有电梯、每层洗衣机、独卫浴室阳台、太阳能热水）',
+          '广东女子职业技术学院 2026 年自主招生简章（办学地点番禺校区，只招女生）']
+  },
+  '13708': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '宿舍 2008 年启用，以 4 人间为主（少数 6 人间），人均面积约 8 平方米；每间配独立卫生间、冲凉房、阳台、热水器、饮水机与网络，装空调。住宿费 1200 元/年（4 人空调房）、1000 元/年（6 人空调房）。',
+    tags: ['4/6人间','空调','独卫','冲凉房','阳台','热水器','饮水机'],
+    power: '未查到免费电量与功率上限的公开标准，按学院宿舍管理规定执行。',
+    net: '宿舍有互联网接口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；学生多为运动员与体育生，训练部宿舍另按队伍管理。',
+    grade: 'A',
+    src: ['广州体育职业技术学院招生章程（住宿费 1000 元 6 人空调房、1200 元 4 人空调房）',
+          '广州体育职业技术学院招生简章·答考生问（4 人间为主、少数 6 人间、独卫独浴阳台、热水器饮水机网络、人均 8 平方米）']
+  },
+  '14610': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '共 13 栋宿舍楼，新旧差异较大：1、2、3 栋最旧，为 8 人间上下铺；9–12 栋较新；13 栋是唯一的上床下桌楼（9 层、有电梯，4 人间与双人间）。学校口径为 4–6 人间，配独立卫生间、空调、饮水机、热水与 WiFi。住宿费 950–1800 元/年。',
+    tags: ['4/6/8人间','上床下桌','空调','独卫','饮水机','热水','WIFI','电梯'],
+    power: '未查到免费电量与功率上限的公开标准；宿舍每晚 22:30 查寝、每天检查内务（叠被、桌面整洁否则扣分）。',
+    net: 'WiFi 全覆盖；未查到统一断网时间。',
+    gate: '每晚 22:30 查寝；未查到门禁具体时间。',
+    grade: 'B',
+    src: ['广东江门中医药职业学院招生信息（宿舍 4–6 人间、独立卫生间、空调、饮水机、热水、WiFi，住宿费 950–1800 元）',
+          '广东高职高考网《江门市高职食宿条件》（13 栋宿舍新旧差异、1–3 栋 8 人间上下铺、13 栋上床下桌带电梯）',
+          '学生反馈（每晚 22:30 查寝、每天检查内务）']
+  },
+  '14592': {
+    bg: '',
+    photos: [],
+    env: [],
+    dorm: '白云校区：A、B、C、E 栋为女生宿舍，D 栋男生，水文站另有民族班；E 栋 6 人间（1200 元/年，独卫、浴室、洗漱台、阳台），A–D 栋 8 人间（900 元/年），9 号楼 6 人以上 750 元，6、11 号楼 8–12 人 500 元（公共洗漱间与卫生间）。从化校区：11 栋 4 人间 1500 元/年，2、3 号楼 12 人间 600 元，4、5、10 栋 8–11 人 500 元。天河校区 6–8 人间、上床下桌，750/650/600 元。各宿舍均有空调（冷气）、风扇、热水与直饮水。',
+    tags: ['4/6/8人间','空调','独卫','阳台','热水','直饮水','风扇'],
+    power: '住宿费已含每生每月 4–5 立方米水、8–10 千瓦时电；E 栋与从化 11 栋另含每月不低于 1.6 立方米免费热水，超额另计。',
+    net: '未查到统一断网时间；宿舍提供网络接入。',
+    gate: '门禁 23:30；网络可用时段约 7:00–23:30（周五周六不断网）。',
+    grade: 'A',
+    src: ['广州市发改委《关于广州卫生职业技术学院白云校区学生宿舍住宿费标准的批复》（穗发改价批〔2024〕，E 栋 6 人间 1200 元、A–D 栋 8 人间 900 元、6/11 号楼 500 元、含水 4–5 立方与电 8–10 度）',
+          '广州市发改委《关于广州卫生职业技术学院从化校区学生宿舍住宿费标准的批复》（11 栋 4 人间 1500 元、2/3 号楼 12 人间 600 元、4/5/10 栋 500 元）',
+          '广州卫生职业技术学院宿舍介绍（白云 A/B/C/E 女生、D 男生、从化 11 号楼女生高级公寓、天河 6–8 人间上床下桌）']
+  },
+  '14509': {
+    bg: '', photos: [], env: [],
+    dorm: '天河校区 7 栋（1–6 栋、8 栋）：多为 6–10 人间，5 栋与女生 8 栋为 6 人间上床下桌，其余为上下床或“床上桌”式；海珠校区为上下床。全部宿舍装空调、有独立卫生间与阳台（冲凉房与厕所分开），床 193×90cm。住宿费 700–1200 元/年。',
+    tags: ['6/8/10人间','上床下桌','空调','独卫','阳台','冲凉房'],
+    power: '宿舍最大电压约 800W，超压断电；不可煮饭，电吹风需注意功率。',
+    net: '宿舍有网线，供网 6:00–23:30，周五、周六不断网。',
+    gate: '热水 16:30–22:30（夏天中午也有一段）；未查到统一门禁时间。',
+    grade: 'B',
+    src: ['广东生态工程职业学院招生网《校园设施》（学生公寓 4–6 人间、空调、独立卫浴、热水器）',
+          '学生汇总（天河 1–6/8 栋 6–10 人间、5 栋与 8 栋上床下桌、800W 限电、6:00–23:30 供网、热水 16:30–22:30）']
+  },
+  '13930': {
+    bg: '', photos: [], env: [],
+    dorm: '清远校区为标准 4–5 人间：空调、风扇、上床下桌（床 0.9×1.9m，相邻两床共用扶梯）、座椅柜子，配电梯、洗衣机；广州校区 4–6 人间，部分 9 人间。全部宿舍装空调，配独立卫生间与热水系统，无线网络全覆盖，另有投币洗衣机与监控。',
+    tags: ['4/5人间','上床下桌','空调','独卫','电梯','洗衣机','无线覆盖'],
+    power: '宿舍内严禁使用大功率电器（超功率跳闸），具体限值以宿舍管理规定为准。',
+    net: '校园无线网络全覆盖；未查到统一断网时间。',
+    gate: '未查到统一门禁时间，按各校区公寓管理规定执行。',
+    grade: 'A',
+    src: ['广东工程职业技术学院《2026 年新生入学指南》',
+          '广东工程职业技术学院招生信息（全部宿舍装空调、独立卫生间、热水系统、无线全覆盖、投币洗衣机）',
+          '广东工程职业技术学院院校环境介绍（清远 4 人间、空调上床下桌电梯洗衣机；广州 4–6 人间部分 9 人间）']
+  },
+  '14756': {
+    bg: '', photos: [], env: [],
+    dorm: '科教城校区 8 栋宿舍围绕画意湖：标准 4 人间为主（部分 6 人间），上床下桌，每套含床铺、超大电脑桌书架、独立衣柜储物柜；独立阳台、干湿分离卫生间、24 小时热水淋浴间，空调 + 风扇双配置，每层配自助洗衣机。林和校区 A/B 栋为 4 人间（1200 元）与 8 人间（650 元），独卫阳台。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','24小时热水','洗衣机','湖景'],
+    power: '住宿费已含每生每月 4–5 立方米水、8–10 千瓦时电，一级公寓另含不少于 1.6 立方米热水，超额另计。',
+    net: '校园网络与无线网络覆盖；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；宿舍 9 月新生按专业分配。',
+    grade: 'A',
+    src: ['广州市发改委《关于广州幼儿师范高等专科学校林和校区学生宿舍住宿费标准的批复》（4 人间 1200 元、8 人间 650 元、含水电与热水）',
+          '广州幼儿师范高等专科学校《广州幼专生活剧透》（8 栋宿舍、4–6 人间、空调、自助洗衣机、热水、校园网）',
+          '信息时报《广幼新生指南》（标准 4 人间上床下桌、独立阳台、干湿分离卫生间、24 小时热水、空调 + 风扇）']
+  },
+  '13709': {
+    bg: '', photos: [], env: [],
+    dorm: '从化校区宿舍分“禀艺社区”（男生，9 层、两部电梯）与“立品社区”（女生，7 层、无电梯，3 栋与 6 栋也住男生）：一般 7 人一间、角落大房 9 人，公寓式套间可住 11–12 人；配空调、独立卫生间、太阳能热水器、书桌与柜子。住宿费 750–900 元/年。',
+    tags: ['6/7/9人间','空调','独卫','太阳能热水','电梯'],
+    power: '未查到免费电量与功率上限的公开标准，按宿舍管理规定执行。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；立品社区门口设值班亭查电费。',
+    grade: 'B',
+    src: ['广州工程技术职业学院《食宿条件》（6–7 人一间、4.5㎡/人、独卫、书桌床空调太阳能热水器、750–900 元/年）',
+          '广州工程技术职业学院宿舍介绍（禀艺社区男生 9 层两部电梯、立品社区女生 7 层无电梯、公寓式 11–12 人）']
+  },
+  '14408': {
+    bg: '', photos: [], env: [],
+    dorm: '公寓式宿舍有 4 人间（1200 元/年）、6 人间（1050 元/年，二级公寓，上床下桌）与 9 人间（750 元/年，三个上下床 + 三个上床下衣柜）；每间约 22 平方米，配独立阳台、卫生间与冲凉房，专用写字台椅、柜子，空调、WIFI 覆盖，楼下有洗衣机。床约 1.9×0.9m（单人床 100×200cm）。',
+    tags: ['4/6/9人间','上床下桌','空调','独卫','冲凉房','阳台','WIFI','洗衣机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍 WIFI 覆盖、宽带接入；未查到统一断网时间。',
+    gate: '晚上 22:30 熄灯并门禁，周末 23:00。',
+    grade: 'A',
+    src: ['惠州市发改局《2020 年惠发改价核第 1 号》（9 人间 750 元、6 人间 1050 元、4 人间 1200 元）',
+          '惠州卫生职业技术学院招生问答（6 人间、阳台、独卫、写字台衣柜、床 100×200cm、宽带接入）',
+          '惠州卫生职业技术学院《校园生活环境》（公寓式、每间 22 平方米、独卫浴室阳台、住 6 人）']
+  },
+  '14667': {
+    bg: '', photos: [], env: [],
+    dorm: '清远校区宿舍分竹苑、兰苑、榕苑、梅苑等苑区：标准 4 人间、上床下桌、独立卫浴（24 小时热水）、空调全覆盖，二期宿舍配电梯；2022 年起增设 6 人间供选择（迎新系统自选，未选由学校统筹），住宿费 4 人间 1400 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','24小时热水','电梯'],
+    power: '未查到免费电量与功率上限的公开标准，按宿舍管理规定执行。',
+    net: '校园网络覆盖广州、清远两校区；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；电瓶车在校内接送。',
+    grade: 'A',
+    src: ['广东财贸职业学院《校园开放日》（四人间、六人间样板宿舍配独立卫浴、24 小时热水、空调，二期宿舍电梯）',
+          '广州日报新花城《新生公寓“订单”来了》（清远校区标准 4 人间 1400 元/人/年，2022 起增设 6 人间可选）',
+          '广东财贸职业学院宿舍介绍（竹苑、兰苑、榕苑、梅苑，4 人间上床下桌、独卫、空调全覆盖）']
+  },
+  '13710': {
+    bg: '', photos: [], env: [],
+    dorm: '1、2 栋女生、3、4 栋男生为 6 人间（上床下桌与上下铺混合，部分“两连体三人位”组合家具）；5、6 栋男生为 2–4 人间（性价比高）；7、8、10、14 号楼按政府核准为一级公寓 6 人间，带独立卫生间、阳台、公寓床、桌椅储物柜、空调、供热水，10 与 14 号楼另有电梯。12、13 栋（“公主楼”）全部上床下桌。床 2m×0.9m，住宿费 500–1300 元/年。',
+    tags: ['2/4/6人间','上床下桌','空调','独卫','阳台','电梯','风扇'],
+    power: '未查到免费电量与功率上限的公开标准；大功率电器禁用。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '有门禁（具体时间未公开）；周日到周四 23:00 熄灯，周五、周六 23:30。',
+    grade: 'A',
+    src: ['中山市发改局《广东省中等职业技术学校和高等院校学生宿舍住宿费标准核准表》（7、8、10、14 号楼一级公寓 6 人间 1100 元、独卫阳台空调、10/14 号楼电梯）',
+          '中山火炬职业技术学院招生章程（普通宿舍 500、二级公寓 700、一级公寓 900、新建公寓 1300 元）',
+          '学生汇总（1/2 栋女、3/4 栋男 6 人间、5/6 栋 2–4 人间、12/13 栋上床下桌、23:00 熄灯）']
+  },
+  '12953': {
+    bg: '', photos: [], env: [],
+    dorm: '江门校区宿舍 6–8 人间，多数为上床下桌；广州校区宿舍大多 8 人间、全部上下床。两个校区宿舍均装空调，配独立卫生间、淋浴热水、宽带端口，校园 Wi-Fi 全覆盖，课室、图书馆、实训室也都有空调。住宿费：广州校区 900 元/年，江门校区 1050 元/年。',
+    tags: ['6/8人间','上床下桌','空调','独卫','淋浴热水','WiFi'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '校园 Wi-Fi 全覆盖，宿舍有宽带端口；周日到周四 23:00 断网（学生反馈）。',
+    gate: '未查到官方门禁时间；宿舍楼设管理值班。',
+    grade: 'A',
+    src: ['广东邮电职业技术学院《答考生问》（两个校区宿舍配独立卫生间、淋浴热水、宽带端口、Wi-Fi 全覆盖，广州 900 元、江门 1050 元）',
+          '阳光高考·广东邮电职业技术学院院校信息库（江门 6–8 人间多数上床下桌；广州多数 8 人间全部上下床）',
+          '学生反馈（周日到周四 23:00 断网）']
+  },
+  '14311': {
+    bg: '', photos: [], env: [],
+    dorm: '统一 6 人间（老资料也有 4 人间），同一宿舍内既有上床下桌也有上下床、床位随机分配；每间独立卫生间（含洗澡间）、阳台，配组合式床桌柜、椅子、风扇、饮水机、空调，宿舍区无线网络覆盖，每层或楼下有公共洗衣机，7、8 栋有电梯。住宿费：佛山校区 1300–1500 元/年（六人间、空调房、部分电梯），广州校区 650 元/年。',
+    tags: ['6人间','上床下桌','空调','独卫','阳台','饮水机','洗衣机','电梯'],
+    power: '未查到免费电量与功率上限的公开标准；宿舍配空调与风扇。',
+    net: '宿舍有校园网有线端口，宿舍区布设无线网络；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；生活区有超市、洗衣房、理发室等配套。',
+    grade: 'A',
+    src: ['广东环境保护工程职业学院《答考生问》（统一六人间、上床下桌与上下床混排、空调、独卫、公共洗衣机、7/8 栋电梯）',
+          '广东环境保护工程职业学院招生信息（佛山校区 1400–1500 元/年六人间空调房部分电梯，广州校区 650 元/年）',
+          '广东省生态环境厅招生访谈（4 人或 6 人间、独立阳台卫浴、组合家具、风扇饮水机、有线端口与无线网络）']
+  },
+  '12736': {
+    bg: '', photos: [], env: [],
+    dorm: '高明校区 12 栋：山下 1–6 栋为 4 人间、山上 7–10 栋为 6 人间、校外 11/12 栋为 4 人间，每间独立卫生间、有热水，空调全覆盖，每月宿舍免费 8 度电、2 吨自来水。禅城校区 6 栋：A/B/C 栋单号 6 人间、双号 10 人间，F/G 栋单号 12 人间、双号 14 人间，D1–D3 为 4 人间与 6 人间一房一厅（公用浴室厕所），每间已装空调。住宿费：高明 1300–1700 元（4 人间 1500/带空调 1700，6 人间 1300/带空调 1500），禅城 850–900 元。',
+    tags: ['4/6/10人间','上床下桌','空调','独卫','热水','免费水电'],
+    power: '每月每间宿舍免费 8 度电、2 吨水，超出自行充值；大功率电器禁用。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；高明校区山下山上宿舍分区管理。',
+    grade: 'A',
+    src: ['广东职业技术学院招生章程·住宿费标准（高明 4 人间 1500/空调 1700、6 人间 1300/空调 1500，禅城 850–900 元）',
+          '广东职业技术学院宿舍介绍（高明 12 栋、山下 4 人间山上 6 人间、每月免费 8 度电 2 吨水、空调全覆盖；禅城 A–G 栋房型）']
+  },
+  '14664': {
+    bg: '', photos: [], env: [],
+    dorm: '共 A、B、C、D 四栋宿舍楼，每栋配 4–6 台电梯；均为 6 人间、上床下桌，每间约 36 平方米，阳台为内阳台、厕浴分开；配风扇、空调、饮水机、独立卫浴、洗手台，另有公用洗衣房。',
+    tags: ['6人间','上床下桌','空调','独卫','内阳台','饮水机','电梯','洗衣房'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；宿舍楼电梯需刷卡。',
+    grade: 'A',
+    src: ['广东江门幼儿师范高等专科学校·院校信息库（学生宿舍 6 人一间、上床下桌）',
+          '广东江门幼儿师范高等专科学校宿舍介绍（A–D 四栋、4–6 台电梯、6 人间、风扇空调饮水机独卫小阳台、公用洗衣房）',
+          '媒体汇总（每间约 36 平方米、内阳台、厕浴分开）']
+  },
+  '11114': {
+    bg: '', photos: [], env: [],
+    dorm: '清远校区 7 栋公寓：以 6 人间为主（每层尽头另有 2 间 3 人间），也有 4 人间；独立卫生间与浴室、淋浴热水、饮水机、空调、网络端口，楼内有公用自助洗衣机，床 200×90cm。天河校区为 2、4、6、8 人间。黄埔校区另有公寓。',
+    tags: ['3/4/6/8人间','空调','独卫','浴室','饮水机','洗衣机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍有网络端口；未查到统一断网时间。',
+    gate: '各栋设值班室与值班电话；未查到统一门禁时间。床位按报到顺序分配。',
+    grade: 'A',
+    src: ['广东南华工商职业学院《后勤服务信息公开（学生公寓）》（清远 7 栋、6 人或 4 人一间、独卫浴室热水、饮水机空调网络端口、公用洗衣机）',
+          '广东南华工商职业学院《新生咨询问题解答》（3/4/6 人间、空调、公共洗衣机、床 1.9×0.9m）',
+          '广东南华工商职业学院 2026 级新生入学须知（宿舍提供桌椅床柜空调直饮水热水，床位 200×90cm）']
+  },
+  '14609': {
+    bg: '', photos: [], env: [],
+    dorm: '6 个宿舍园区：行知公寓、信园、智园、谨园、雅园、正园（行知、信园、谨园、正园为男生，智园、信园 1A 栋、雅园为女生）。高职以 6 人间为主，少量 4 人间，除雅园为上下床外均为上床下桌；配空调、独立卫生间与淋浴间、阳台、个人书桌衣柜、24 小时直饮水，行知等新楼有电梯。住宿费 950–1150 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','淋浴间','阳台','直饮水','电梯','洗衣房'],
+    power: '不可使用超过 700W 的电器（电火锅、煮饭电器等禁用），超功率跳闸。',
+    net: '宿舍区校园网络覆盖，可办校园卡或宽带；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；热水刷卡或扫码，供应约 17:00–23:30。',
+    grade: 'B',
+    src: ['惠州工程职业学院宿舍介绍（6 园区、高职 6 人间少量 4 人间、雅园上下床、空调独卫洗手台饮水机风扇、每层洗衣机、智园电梯）',
+          '惠州工程职业学院招生信息（4–6 人间、空调、独立卫浴、衣柜书桌、网络接口、专职管理员）',
+          '学生反馈（700W 限电、热水 17:00–23:30、住宿费 950–1150 元）']
+  },
+  '14760': {
+    bg: '', photos: [], env: [],
+    dorm: '已建成 10 栋学生公寓、约 4.76 万平方米：全部为标准 4 人间，配空调、中央热水系统、一体化床桌柜、阳台与网络，引入物业公司统一管理；校园内还有超市、银行自助机、快递复印、手机电脑维修等配套。',
+    tags: ['4人间','一体化床桌柜','空调','中央热水','阳台','物业'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍有网络接入，校园信息化建设配套；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；公寓由物业公司管理。',
+    grade: 'A',
+    src: ['广东云浮中医药职业学院 2024 年春季高考招生简章（四人高标准公寓、阳台、空调、中央热水系统、网络、物业公司服务）',
+          '广东云浮中医药职业学院院校信息库·食宿条件（已建 10 栋宿舍约 47630 平方米、均四人间、空调热水一体化床桌柜）']
+  },
+  '14510': {
+    bg: '', photos: [], env: [],
+    dorm: '共 10 栋宿舍：东校区梅园、兰园、菊园、竹园、桃园、杏园，西校区松园、楠园、榕园、桂园。榕园为上床下桌，杏园为 4 人酒店式公寓（1 个独立卫生间），其余多为 6 人间上下床（也有 8 人间）；每栋配空调、桌椅、储物柜，除杏园外每间两个卫生间，每层 2–3 台洗衣机（购币使用）。住宿费 750–1500 元/年。',
+    tags: ['4/6/8人间','上床下桌','空调','独卫','洗衣机'],
+    power: '空调为租赁制（交押金与租金后使用）；不使用大功率电器，超过 800W 自动跳闸（部分楼栋 500W）。',
+    net: '联通有线 + Giwifi 无线两种方式；周日到周四 23:00 断网，周末通宵。',
+    gate: '未查到统一门禁时间；桶装水需到园区楼下自购。',
+    grade: 'B',
+    src: ['惠州城市职业学院 2026 年春季高考招生章程（住宿费 750–1500 元/年）',
+          '惠州城市职业学院宿舍介绍（10 栋、东区梅兰菊竹桃杏、西区松楠榕桂、榕园上床下桌、杏园 4 人公寓、空调桌椅储物柜、每层洗衣机）',
+          '学生反馈（空调租赁、800W 跳闸、联通 + Giwifi、周日到周四 23:00 断网）']
+  },
+  '12772': {
+    bg: '', photos: [], env: [],
+    dorm: '宿舍分 A、B、C、D、S 五个区，有 4 人间、6 人间、8 人间三种规格；热水器、空调、饮水机全部配齐。住宿费：A/D 区 1500 元/年，B/C 区 1450 元/年（B/C 区先按 1500 元预收，宿舍调整稳定后退 50 元）。',
+    tags: ['4/6/8人间','空调','热水器','饮水机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；饭堂与商业街紧邻 A、D 区。',
+    grade: 'A',
+    src: ['河源职业技术学院 2026 年教育收费公示 / 收费公示专栏（A/D 区 1500 元、B/C 区 1450 元，B/C 区预收 1500 后退 50 元）',
+          '河源职业技术学院招生章程（住宿费 1500 元/生·学年）',
+          '河源职业技术学院院校介绍（A/B/C/D/S 五区、4/6/8 人间、热水器空调饮水机齐备）']
+  },
+  '12962': {
+    bg: '', photos: [], env: [],
+    dorm: '燕岭校区以 6–8 人间为主、上下铺：女生在 A、B、C、D、F 栋（A–D 栋有电梯），E 栋前半女生后半男生，G 栋男生；配独立卫浴、阳台、空调、电扇、书桌、壁柜，阳台设直饮水机、24 小时热水。五山校区女生南栋 7 人间、北栋 8 人间，山顶 6、7 栋 10 人间，男生在山顶 4 栋与 2、3、8、9 栋。床 0.9×1.9m，住宿费 750–1200 元/年。',
+    tags: ['6/8/10人间','上下铺','空调','独卫','阳台','电梯','直饮水','洗衣房'],
+    power: '宿舍 24 小时不断电，但所有电器不得高于 750W，且不可用持续发热电器（卷发棒、电煮锅等）。',
+    net: '校园网全覆盖，宿舍校园网需自行充值；未查到统一断网时间。',
+    gate: '门禁：周日到周四 22:45，周五、周六 23:00；热水刷卡分早 6:30–8:00、中 11:30–14:00、晚 16:30–24:00。',
+    grade: 'A',
+    src: ['广东省外语艺术职业学院《2026 级新生入学报到全攻略》（校园网全覆盖需充值、床 0.9×1.9m、电器不超 750W、门禁 22:45/23:00、饮水机每间一台）',
+          '广东省外语艺术职业学院宿舍介绍（6–8 人间上下铺、空调两台吊扇、八个衣柜四张桌椅、独卫、公用洗衣机扫码）',
+          '广东春季高考信息网·广外艺报考指南（燕岭 A–D 栋电梯、E 栋男女、G 栋男、住宿费 750–1200 元、热水分时段）']
+  },
+  '12577': {
+    bg: '', photos: [], env: [],
+    dorm: '花都校区 A、B、C 栋与 D 栋，白云校区 1–4 栋；宿舍男女分楼，一般 6–8 人一间，设独立卫生间，配太阳能热水供应。住宿费：花都 A/B/C 栋 1100 元、D 栋 1430 元，白云校区 1400–1500 元/年。',
+    tags: ['6/8人间','独卫','太阳能热水'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；宿舍楼按男女分栋管理。',
+    grade: 'A',
+    src: ['广东行政职业学院《学生公寓（宿舍）住宿费标准》（花都 A/B/C 栋 1100 元、D 栋 1430 元，白云 1400 元）',
+          '广东行政职业学院 2026 年春季高考招生章程（花都 1100–1700 元、白云 1500 元）',
+          '广东行政职业学院院校信息（6–8 人一间、独立卫生间、太阳能热水）']
+  },
+  '12765': {
+    bg: '', photos: [], env: [],
+    dorm: '全校 15 栋宿舍，A 区 13 栋、B 区 2 栋，实行公寓化管理：旧宿舍上下铺 8–10 人间（A 区 1、3–8 栋为 10 人间，A2 为 8 人间，720 元/年），配 1 个阳台、2 个卫生间、每层 1 台洗衣机但没有独立衣柜；新宿舍 6 人间、上床下桌，2 个卫生间、2 台风扇。全部宿舍装空调、通网络，有前后阳台、晾衣杆、直饮水。',
+    tags: ['6/8/10人间','上床下桌','空调','独卫','阳台','直饮水','洗衣机'],
+    power: '用电功率不得超 800W；电费除空调费外基本免费，冷水免费、热水收费（16:30–23:30 供应）。',
+    net: '校园网需自行购买；宿舍不熄灯，校园门禁 23:00。',
+    gate: '校园门禁 23:00；宿舍不熄灯。旧宿舍无独立衣柜，需自备收纳箱。',
+    grade: 'A',
+    src: ['汕尾职业技术学院《住宿费收费标准公示表》（A 区 1–8 栋 10/8 人间 720 元、独卫洗漱间洗衣台空调前后阳台直饮水）',
+          '汕尾职业技术学院宿舍介绍（15 栋 A/B 区、旧 8–10 人间上下铺、新 6 人间上床下桌、空调网络全覆盖）',
+          '学生反馈（800W 限电、不断电、校园网自购、门禁 23:00、热水 16:30–23:30 收费）']
+  },
+  '12770': {
+    bg: '', photos: [], env: [],
+    dorm: '宿舍按价位分档：500 元为 8–10 人间上下床；750 元如 11 号楼为 4 人间上床下桌、带独立卫生间，10 号楼为 4 人间两张上下床；1200 元为 6 人间上床下桌；1700 元为新公寓 4–6 人间上床下桌、有空调（需先到先得）。新校区为公寓式 6 人间上床下桌、两台电梯。校内宿舍在饭堂旁、校外宿舍在门口，均有独立卫浴、阳台、热水（热水卡）、饮水机；多数宿舍已有空调。',
+    tags: ['4/6/8/10人间','上床下桌','空调','独卫','阳台','饮水机','电梯'],
+    power: '未查到免费电量与功率上限的公开标准，可带台式电脑。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '门禁 23:00 前回宿舍，周五、周六 23:30；宿位由学校分配，新公寓先到先得。',
+    grade: 'B',
+    src: ['罗定职业技术学院《2020 级宿舍费用标准》（500/750/1200/1600/1700 元各档楼栋）',
+          '罗定职业技术学院宿舍介绍（500 元 8–10 人上下床、1200 元 6 人上床下桌、1700 元新公寓 4–6 人带空调、11 号楼 4 人上床下桌）',
+          '学生反馈（新校区 6 人间上床下桌、两台电梯、门禁 23:00/23:30）']
+  },
+  '13707': {
+    bg: '', photos: [], env: [],
+    dorm: '番禺、白云两个校区：宿舍有上床下桌也有上下床，配空调、直饮水、独立卫浴、小阳台（厕所、洗手台分开），有公共洗衣机与烘干机可扫码使用；番禺校区毗邻地铁 22 号线市广路站，白云校区毗邻 3 号线同和站。住宿费 900–1500 元/年。',
+    tags: ['上床下桌/上下床','空调','独卫','小阳台','直饮水','洗衣烘干'],
+    power: '未查到免费电量与功率上限的公开标准；宿舍设备损坏可报修。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；两个校区均在地铁站旁。',
+    grade: 'A',
+    src: ['广东文艺职业学院 2025 年春季高考热点问题答疑（宿舍上床下桌/上下床、空调直饮水、独立卫浴小阳台、公共洗衣机烘干机、住宿费 900–1500 元）',
+          '广东文艺职业学院《学生宿舍住宿费核准表》（6 号楼等各房型 900–1200 元、独立阳台、床架书桌储物柜、室内供热水）',
+          '广东文艺职业学院招生简章（番禺、白云校区，住宿费 1500 元/年）']
+  },
+  '14556': {
+    bg: '', photos: [], env: [],
+    dorm: '主推 6 人一间、上床下桌：配两间卫生间（含冲凉房）、花洒、洗手台、晾衣杆、衣柜、电脑桌书架、2 台风扇、空调、网络接口，每层有公用洗衣机与电吹风。老校区另有 8 人间（上下铺，条件较差，部分为 10 人间）。住宿费 800–1180 元/年（2020 年核准 6 人间一级公寓 1100 元，含每月 5 立方米水、10 千瓦时电）。',
+    tags: ['6/8人间','上床下桌','空调','独卫','冲凉房','风扇','洗衣机'],
+    power: '一级公寓住宿费含每生每月 5 立方米水、10 千瓦时电，超额另计；大功率电器禁用。',
+    net: '宿舍有宽带接入、网络接口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；热水刷卡取用，每层设公共洗衣机和电吹风。',
+    grade: 'A',
+    src: ['茂名市发展和改革局《关于核定广东茂名健康职业学院学生宿舍住宿费收费标准的复函》（6 人间一级公寓 1100 元、双卫含冲凉、空调风扇 2 台、含水 5 立方电 10 度）',
+          '广东茂名健康职业学院 2026 年春季高考招生章程（住宿费 800–1180 元/生·学年）',
+          '广东茂名健康职业学院 2020 级新生入学指南（六人一间、上铺下桌、空调、宽带接入；H、I 栋为新建二级公寓）']
+  },
+  '14758': {
+    bg: '', photos: [], env: [],
+    dorm: '校本部（东区、西区、北区）与广梅产业园校区：北校区为 2022 年新建校区，宿舍上床下桌、有柜子、配空调与独立卫浴；东、西区条件相对旧一些；广梅园校区条件最差，机电工程与部分信息工程专业安排在此。住宿费 750 元/年。',
+    tags: ['上床下桌','空调','独卫'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；无早自习、晚自习（学生反馈）。',
+    grade: 'B',
+    src: ['广东梅州职业技术学院 2021 年夏季高考招生章程（住宿费 750 元/生·学年、校本部与广梅产业园校区地址）',
+          '广东梅州职业技术学院学校简介（校本部东/西/北区、广梅园校区、占地 600 亩）',
+          '学生反馈（上床下桌、有空调、独立卫浴；广梅园校区条件较差，机电与部分信息工程专业在此）']
+  },
+  '13712': {
+    bg: '', photos: [], env: [],
+    dorm: '文明北校区与水东湾新城（南）校区：一级公寓 6 人间、上床下桌；二级公寓 8 人间、上下床。均配独立卫生间、独立阳台、储物柜、电热水器与太阳能热水、空调，每间有网络接口。住宿费：北校区一级 1340 元、二级 850 元；南校区一级 1240 元、二级 800 元/年（含每生每月 5 立方米水、8 千瓦时电）。',
+    tags: ['6/8人间','上床下桌','空调','独卫','阳台','太阳能热水'],
+    power: '住宿费含每生每月 5 立方米水与 8 千瓦时电，超额另计；大功率电器禁用。',
+    net: '每间宿舍有网络接口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；学校原则上按专业班级安排住宿。',
+    grade: 'A',
+    src: ['茂名职业技术学院 2026 年春季/夏季高考招生章程（北校区一级 1340 元、二级 850 元；南校区一级 1240 元、二级 800 元）',
+          '茂名市发改局《住宿费标准核准表（2026 年茂发改价核字第 12 号）》（8 人间 800 元含 5 立方水 8 千瓦时电、独卫阳台空调供热水）',
+          '茂名职业技术学院官方问答（一级 6 人上床下桌、二级 8 人上下床、独卫阳台储物柜太阳能热水器空调、网络接口）']
+  },
+  '14759': {
+    bg: '', photos: [], env: [],
+    dorm: '2021 年新建的公寓：每间 6 人，每人一套组合床（上层床铺、下层衣柜书桌书架），配两间独立卫生间（含淋浴室）、热水供应、阳台、空调，每栋宿舍楼都装电梯。宿舍与教学实训场所均配空调。',
+    tags: ['6人间','组合床桌柜','空调','双卫','淋浴','阳台','电梯'],
+    power: '每名学生每月免费 9 度电、4.5 吨冷水、1.6 吨热水，超出部分缴费，电费 0.71 元/度；2P 空调较耗电，注意用电习惯。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；校门口有 K2 快线直达潮汕高铁站。',
+    grade: 'A',
+    src: ['广东潮州卫生健康职业学院 2024 年夏季高考报考指南（每栋宿舍楼装电梯、每间两间独卫淋浴室热水、6 人、组合式床铺）',
+          '澎湃新闻报道·校方回应宿舍电费（每人每月免 9 度电、4.5 吨冷水、1.6 吨热水，超出 0.71 元/度）',
+          '掌上高考·院校食宿条件（全新公寓、独卫浴室热水阳台空调电梯、6 人一间、组合床位）']
+  },
+  '12060': {
+    bg: '', photos: [], env: [],
+    dorm: '曲江、浈江、莲花三个校区。男生住楠园（1500 元/年，4 人间）及松华楼、松实楼、学一~学十三；女生住桂园（1500 元/年，4 人间）、松园。其他房型：松园、松华楼、松实楼、学九 750 元/年，学一~学六、学十~学十三 650 元/年，学七、学八 550 元/年。学生宿舍空调已全覆盖，住宿费 550–1500 元/年。',
+    tags: ['4/6/8人间','空调','分级公寓'],
+    power: '未查到免费电量与功率上限的公开标准（部分宿舍住宿费含水电）。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；按公寓等级与楼栋分配。',
+    grade: 'A',
+    src: ['广东松山职业技术学院 2026 年夏季高考招生章程（住宿费 550–1500 元/生·学年）',
+          '广东松山职业技术学院院校信息·学生宿舍（楠园/桂园 1500 元 4 人间、松园等 750 元、学一~六等 650 元、学七/学八 550 元、空调全覆盖）',
+          '广东松山职业技术学院 2018 年转段章程（住宿费分 4 类 5 档 500–1400 元）']
+  },
+  '14638': {
+    bg: '', photos: [], env: [],
+    dorm: '学生公寓 A、B 幢：6 人间，人均建筑面积大于 7 平方米，配独立卫生间、阳台、6 套多功能床（独立书桌、储物柜、插座、网络接口）、室内供热水设备、1.5 匹空调一台，外配公共洗衣房与电吹风。部分楼栋改造为 9 人间、人均小于 5 平方米。住宿费 1100 元/年（含每生每月 5 立方米水、8 千瓦时电）。',
+    tags: ['6人间','上床下桌','空调','独卫','阳台','公共洗衣房'],
+    power: '住宿费含每生每月 5 立方米水、8 千瓦时电，超额另计。',
+    net: '每个床位有网络接口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；公寓有专人负责公共清洁与安全保卫。',
+    grade: 'A',
+    src: ['茂名市发改局《关于核定广东茂名农林科技职业学院学生宿舍住宿费收费标准的复函》（6 人/间 1100 元、独卫阳台、多功能床桌柜、1.5 匹空调、含 5 立方水 8 度电）',
+          '茂名市发改局 2025 年核准表（学生公寓 A/B 幢 6 人间 1100 元；9 人间 800 元）',
+          '广东茂名农林科技职业学院院校信息·学生宿舍（6 人间、空调、网线、热水供应系统）']
+  },
+  '14407': {
+    bg: '', photos: [], env: [],
+    dorm: '佛山校区 1–5 号学生公寓为 6 人间（1170 元/年）与 8 人间（875 元/年），6 号公寓为 6 人间（1083 元/年），培训楼宿舍 6 人间（830 元/年）；广州校区 8 人间 600 元、6 人间 650 元/年。6 人间多为「两上下铺 + 两上床下桌」组合，均带独立卫生间、阳台、书桌衣柜、风扇、空调与热水器，床 190×90cm。',
+    tags: ['6/8人间','上床下桌','空调','独卫','阳台','热水器','风扇'],
+    power: '电压约 800W，禁用锅、刀、热水壶等违禁品，不定期查寝；电费 0.73 元/度，热水 25 元/吨。',
+    net: '供网 6:00–24:00，周五、周六不断网。',
+    gate: '宿舍门禁 23:30，晚归或夜不归宿名单上报学生管理部门。',
+    grade: 'A',
+    src: ['广东艺术职业学院（原广东舞蹈戏剧职业学院）《教育收费标准公示》（佛山 1–5 号公寓 6 人间 1170/8 人间 875、6 号公寓 1083、培训楼 830；广州 8 人间 600、6 人间 650）',
+          '广东舞蹈戏剧职业学院宿舍介绍（6 人间两上下铺 + 两上床下桌、独卫阳台、空调热水器、800W、门禁 23:30、供网 6:00–24:00）',
+          '大学生必备网（8 人间上下铺、独立浴室、空调饮水机、热水时段、床 190×90cm）']
+  },
+  '14587': {
+    bg: '', photos: [], env: [],
+    dorm: '茂名校区为 6 人间（人均约 5.66 平方米）：独立卫生间、阳台、床架桌椅储物柜、直饮水、1.5 匹空调与供热水设备；高州校区大部分 8 人间（1050 元/年，含风扇与 1.5 匹空调），另有 2 人间 1100 元。住宿费 1100 元/年（含每生每月 5 立方米水、10 千瓦时电）。',
+    tags: ['6/8人间','空调','独卫','阳台','直饮水','热水'],
+    power: '住宿费含每生每月 5 立方米水、10 千瓦时电，超额另计。',
+    net: '宿舍配电话与网线；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；实行学生公寓管理。',
+    grade: 'A',
+    src: ['茂名市发改局《住宿费标准核准表（2025 年茂发改价核字第 X 号）》（茂名校区公寓 6 人间 1100 元、独卫阳台直饮水 1.5 匹空调、含 5 立方水 10 度电）',
+          '茂名市发改局关于核定该校住宿费的复函（高州校区 8 人间 1050 元、2 人间 1100 元、含 5 立方水 10 度电）',
+          '广东茂名幼儿师范专科学校院校信息·学生宿舍（茂名校区 6 人间配空调电话网线热水；高州校区多数 8 人间配空调风扇课桌）']
+  },
+  '12771': {
+    bg: '', photos: [], env: [],
+    dorm: '宿舍分南区（全部女生）与北区（男女均有），一般 8 人一间；配独立卫生间、阳台、风扇与空调，部分楼栋有热水器。住宿费 400–1500 元/年（多数在 800–1200 元之间，按实际所住人数与楼栋定）。另设银岭、阳东校区。',
+    tags: ['6/8人间','空调','独卫','阳台','风扇'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍可连阳江移动 WiFi（用阳江卡免费），有电脑可另开联通 6M 宽带 38 元/月；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；宿舍按专业班级安排，床位先到先选。',
+    grade: 'B',
+    src: ['阳江职业技术学院招生章程（住宿费 400–1500 元/生·学年）',
+          '阳江职业技术学院《报考常见问题》（南区全女生、北区男女，一般 8 人一间，住宿费 800–1200 元，宿舍由学院按专业班别安排、床位自选）',
+          '阳江职业技术学院院校信息（宿舍可连阳江移动 WiFi 免费，联通 6M 宽带 38 元/月）']
+  },
+  '50853': {
+    bg: '', photos: [], env: [],
+    dorm: '湖光（主）校区公寓分梅苑、兰苑、竹苑、菊苑与立心、立学、立行、立功苑，有 4、5、6、8 人间（床 1.9×0.9m），六层楼，空调全覆盖，配阳台、洗衣机、独立浴室与卫生间、书桌、插座、网络接口、饮水机（每层另有饮水机）。赤坎校区东苑、西苑空调全覆盖、独立浴室卫生间；遂溪校区 6/10/12 人间；廉江校区 6–10 人间。住宿费 650–1400 元/年。',
+    tags: ['4/5/6/8人间','空调','独卫','阳台','洗衣机','饮水机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '每床位有网络接口、宿舍电话线；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；湖光校区公寓按 4 个舍区管理。',
+    grade: 'A',
+    src: ['湛江幼儿师范专科学校 2026 年招生章程（住宿费 650–1400 元/生·学年）',
+          '湛江幼儿师范专科学校院校信息·学生宿舍（主校区公寓 4–8 人、公寓床电脑桌衣柜、空调电话线网线、独卫阳台；廉江 2–6 人）',
+          '湛江幼儿师范专科学校宿舍介绍（湖光 8 个苑、4/5/6/8 人间、床 1.9×0.9m、空调全覆盖、阳台洗衣机独卫、每层饮水机）']
+  },
+  '12956': {
+    bg: '', photos: [], env: [],
+    dorm: '4–6 人一间、公寓式管理：配床、电脑桌、储物柜、椅子，独立卫生间与阳台（卫生间配电热水器），装有校园宽带独立接口与空调，每层配直饮水机，宿舍刷脸门禁进出。住宿费 950 元/年，水电有免费基础额度、超额缴费。',
+    tags: ['4/6人间','空调','独卫','阳台','电热水器','直饮水','刷脸门禁'],
+    power: '水电有免费基础额度，超额自行缴费；电热锅、大功率卷发棒、电热毯等违规电器禁带。',
+    net: '每间有校园宽带独立接口；未查到统一断网时间。',
+    gate: '闭寝：周一至周四、周日 23:00，周五、周六 23:30；宿舍刷脸门禁。',
+    grade: 'A',
+    src: ['揭阳职业技术学院 2026 年新生攻略《温馨安居宿舍盒》（独立卫浴阳台空调智能热水器、每层直饮水、950 元/年、水电免费额度、刷脸门禁、闭寝 23:00/23:30）',
+          '揭阳职业技术学院 2026 年夏季高考招生章程（住宿费 950 元/生·学年）',
+          '揭阳职业技术学院院校信息·学生宿舍（4–6 人公寓式、床桌椅储物柜、宽带独立接口、空调、独卫阳台电热水器、楼层直饮水）']
+  },
+  '14757': {
+    bg: '', photos: [], env: [],
+    dorm: '北山湾（校本部）为海景公寓、四合院式布局，6 人间上床下桌，配独立卫浴、独立阳台、空调、书桌衣柜、直供热水与校园网，住宿费 1000 元/年；桑浦山（过渡）校区 4 人间 1200 元/年、6 人间 900 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','海景','直供热水'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍配校园网；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；两校区均实行智能化管理。',
+    grade: 'A',
+    src: ['广东汕头幼儿师范高等专科学校 2026 年春季高考招生章程（校本部 1000 元、过渡校区 4 人间 1200 元/6 人间 900 元）',
+          '广东汕头幼儿师范高等专科学校 2026 年夏季招生简章（北山湾 1000 元、桑浦山 900–1200 元；各专业就读校区安排）',
+          '广东汕头幼儿师范高等专科学校院校库（海景公寓、上床下桌 6 人/间、空调、独卫阳台、直供热水、1800 元/年口径已更新为 1000–1200 元）']
+  },
+  '12954': {
+    bg: '', photos: [], env: [],
+    dorm: '四个校区（本部、金园、新津、东墩）：6–12 人间，本部 6 号楼为上床下桌、其余多为上下铺；金园校区有独立卫生间、风扇、部分宿舍有空调；新津校区条件较简陋（独立卫浴、两台风扇、个别有阳台）；东墩校区每人有独立抽屉与卫生间。住宿费 500–1700 元/年（按楼栋差异较大）。',
+    tags: ['6/8/12人间','上床下桌/上下铺','部分空调','独卫'],
+    power: '水电不收费；大功率电器禁用。',
+    net: '周日到周四 23:30 断网，周五、周六不断网。',
+    gate: '未查到统一门禁时间；四个校区均无集中热水供应，需下楼打水（老资料）。',
+    grade: 'B',
+    src: ['汕头职业技术学院 2026 年夏季招生简章 / 2023 年春季招生简章（住宿费 500–1700 元/生·学年，四个校区）',
+          '学生汇总（本部 6 号楼上床下桌其余上下铺、金园独卫风扇部分空调、新津较简陋、东墩独立抽屉、水电不收费、周日到周四 23:30 断网）']
+  },
+  '13717': {
+    bg: '', photos: [], env: [],
+    dorm: '学生公寓分 4 人间与 6 人间，可自主选择房型：标配空调、洗衣机、独立卫浴（淋浴室）、酒店式 IC 智能门锁与网络全覆盖。广州校区在白云区钟落潭高校园区（地铁 14 号线新和站旁），滨海校区在茂名电白区高地智慧城。',
+    tags: ['4/6人间','空调','独卫','淋浴室','洗衣机','智能门锁'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '校园及宿舍网络全覆盖；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；酒店式 IC 卡门锁。',
+    grade: 'A',
+    src: ['广州科技职业技术大学招生网《吃住在广科大》（4/6 人间、空调、独立卫浴、洗衣机、智能门锁、网络全覆盖）',
+          '广州科技职业技术大学招生网《高考志愿填报攻略》（宿舍可自主选择四人间、六人间，标配独立卫浴、空调、洗衣机、IC 智能门锁）',
+          '广州科技职业技术大学招生网（广州校区白云区钟落潭、滨海校区茂名电白，两校区共 2074 亩）']
+  },
+  '13719': {
+    bg: '', photos: [], env: [],
+    dorm: '南城校区：南苑、博苑学生公寓 6 人间（2800 元/年）、雅苑学生公寓（2600 元/年）；松山湖校区：学生公寓 6 人间 2800 元/年、4 人间 3800 元/年。四人间与六人间均为公寓式，配空调、独立卫浴、阳台、书桌衣柜。',
+    tags: ['4/6人间','空调','独卫','阳台'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；新生宿舍由学校统一分配，按标准预交、多退少补。',
+    grade: 'A',
+    src: ['广东科技学院《教育收费公示栏》（南城雅苑 2600、南苑博苑 6 人间 2800、松山湖 6 人间 2800/4 人间 3800）',
+          '东莞本地宝·广东科技学院 2026 年招生计划（住宿费 6 人间 2800 元/年、4 人间 3800 元/年）',
+          '广东科技学院宿舍介绍（南城分南苑、博苑、雅苑公寓，松山湖校区学生公寓）']
+  },
+  '12325': {
+    bg: '', photos: [], env: [],
+    dorm: '宿舍区位于学校北区，宿舍楼均配电梯：每间 4–6 人，配空调、热水器、独立卫浴与阳台。普通宿舍 2000 元/年；教育国际交流部四人间 4500 元/年（该部门学生可自愿选择普通宿舍或四人间）。',
+    tags: ['4/6人间','空调','独卫','阳台','热水器','电梯'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；宿舍楼均有电梯，教学区在南区。',
+    grade: 'A',
+    src: ['广东新安职业技术学院《2026 级学杂费收费标准》（普通宿舍 2000 元/学年、国际交流部四人间 4500 元/学年）',
+          '广东新安职业技术学院官方宣传（宿舍区在北区、楼栋配电梯、空调热水器独卫阳台齐备、每间 4–6 人）',
+          '南方+ / 澎湃转载（宿舍区位于北区、教学区位于南区、食堂两层装空调）']
+  },
+  '10965': {
+    bg: '', photos: [], env: [],
+    dorm: '公寓式学生宿舍 6 人间：配空调、高速光纤网、电脑桌、衣柜、双卫生间、独立阳台，住宿费 1400 元/年。学校在普宁市大学路，另设广州校区。',
+    tags: ['6人间','空调','双卫','阳台','光纤网'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍配高速光纤网；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；校内设菜鸟驿站，校外有快宝驿站。',
+    grade: 'A',
+    src: ['阳光高考·潮汕职业技术学院院校信息库（公寓式 6 人间 1400 元/年、空调、高速光纤网、电脑桌、衣柜、双卫生间、独立阳台）',
+          '潮汕职业技术学院《快问快答》《报读必看》（公寓式 6 人间、空调光纤电脑桌衣柜双卫独立阳台）',
+          '掌上高考·院校食宿条件（6 人间 1400 元/年）']
+  },
+  '12575': {
+    bg: '', photos: [], env: [],
+    dorm: '宿舍采用 4 人间或 6 人间「上床下桌」布局，每间配独立空调（部分为冷暖空调）、洗衣机、饮水机与中央热水系统，独立卫浴套间；东区学生宿舍配人脸识别门禁与电梯直达，宿管 24 小时在岗。住宿费 3000 元（6 人间及以上）、3500 元（新改造 6 人间冷暖空调）、4800 元（东区 4 人间），均含每月 4 吨冷水、8 度电。',
+    tags: ['4/6人间','上床下桌','空调','独卫','洗衣机','饮水机','电梯','人脸门禁'],
+    power: '住宿费含每月 4 吨冷水与 8 度电，超额另计；大功率电器禁用。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '东区宿舍人脸识别门禁、电梯直达；未查到统一熄灯时间。',
+    grade: 'A',
+    src: ['广州康大职业技术学院《2025–2026 学年收费公示》（24-25#27#30#32#33# 公寓 3000 元、新改造 23#26#28#29#31#34# 公寓 3500 元、东区 3 号公寓 4800 元，均含 4T 冷水与 8 度电）',
+          '广州康大职业技术学院 2026 年春季高考招生章程（住宿费 3500–4800 元/生·学年）',
+          '掌上高考《乐居康大》（四/六人间上床下桌、独立空调洗衣机中央热水、独立卫浴、东区人脸识别门禁与电梯）']
+  },
+  '13721': {
+    bg: '', photos: [], env: [],
+    dorm: '星湖（端州）与大旺（高新区）两个校区：宿舍为紫荆公寓、日月湖公寓、半山公寓等，统一 4–6 人间上床下桌，空调全覆盖，配独立卫浴、阳台、热水器，部分楼栋有电梯；星湖 16、17 栋为最新上床下桌楼栋。全校本专科统一住宿费 2800 元/年（2020 级旧标准为 4 人间 2000/5 人间 1900/6 人间 1800 元）。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','热水器','电梯'],
+    power: '未查到免费电量与功率上限的公开标准；宿舍无风扇但有空调，洗衣机需自购（部分楼栋）。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；按学院与专业分校区就读（经管、法学、学前、财会、医护在星湖，工科在大旺）。',
+    grade: 'A',
+    src: ['阳光高考·广东工商职业技术大学常见问题（本专科统一住宿费 2800 元/年、4–6 人间、空调热水器独立卫浴；两校区分工）',
+          '广东工商职业技术大学官微（紫荆、日月湖、半山公寓，4–6 人间上床下桌、空调全覆盖、独卫阳台热水器、部分楼栋电梯）',
+          '广东工商职业技术大学 2020 年招生计划（4 人间 2000、5 人间 1900、6 人间 1800 元）']
+  },
+  '14136': {
+    bg: '', photos: [], env: [],
+    dorm: '广州校区统一 6 人间（1700 元/年，三二分段学生 1600 元）：标准一级公寓，床 1.9×0.9m，独立卫生间与阳台，配空调、电风扇、饮水机、书桌、洗衣机，24 小时冷热水即开即用。清远校区统一 4 人间（3000 元/年）：上床下桌，干湿分离卫生间与阳台，配洗衣机、空调、风扇、饮水机。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','洗衣机','饮水机','24小时热水'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；校区有千兆主干网、10G 出口。',
+    gate: '未查到统一门禁时间；两校区均有校园穿梭车（约 5 分钟一班）。',
+    grade: 'A',
+    src: ['广州城建职业学院《2024-2026 级学生学费、住宿费标准》（广州 6 人间空调房 1700 元、清远 4 人间空调房 3000 元）',
+          '广州城建职业学院 2026 年春季招生（广州 6 人间 1700 元、独卫阳台、空调风扇饮水机书桌洗衣机、24 小时冷热水；清远 4 人间 3000 元上床下桌、干湿分离）',
+          '广州城建职业学院院校信息（住宿费 1500 元六人间/2000 元四人间口径为旧标准）']
+  },
+  '11121': {
+    bg: '', photos: [], env: [],
+    dorm: '约 15 栋宿舍楼、多为 9 层，公寓式：分两房一厅与三房一厅，小房 2 人、大房 4 人，整套按 6、8、12 人分配；每套有独立卫生间、阳台、厨房，配空调、床架书桌储物柜靠背椅、吊扇、直饮水、热水系统、校园网与洗衣机。住宿费 1600–2600 元/年（旧口径 6 人 1300 元、8 人及以上 1100 元）。',
+    tags: ['6/8/12人间','上下床','空调','独卫','阳台','厨房','直饮水','洗衣机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍配校园网；未查到统一断网时间。',
+    gate: '半封闭式管理：21:30–次日 6:30 未经允许禁止出校门，宿舍 24 小时宿管值班、男女分楼门禁；热水 18:30–23:30。',
+    grade: 'B',
+    src: ['私立华联学院宿舍介绍（每套两房一厅/三房一厅、2–4 人一房、独卫阳台厨房、空调床桌储物柜吊扇直饮水热水洗衣、按 6/8/12 人分配）',
+          '私立华联学院院校问答（半封闭管理 21:30–6:30、宿管 24 小时、门禁、热水 18:30–23:30）',
+          '广东高职高考网·民办院校对比（住宿费 1600–2600 元、南北区楼栋硬件差异、部分电梯房）']
+  },
+  '13912': {
+    bg: '', photos: [], env: [],
+    dorm: '位于广州天河区，分南、北两校区。宿舍以 6 人间为主、上床下桌（部分楼栋为 8 人间），配独立卫生间与阳台、空调、风扇、衣柜、电脑桌、饮水机、热水系统与全自动洗衣机，光纤网络覆盖全校，宿舍楼有监控、人脸识别门禁与 24 小时宿管；部分楼栋配电梯。住宿费约 1440–2200 元/年（按楼栋不同）。',
+    tags: ['6/8人间','上床下桌','空调','独卫','阳台','洗衣机','饮水机','人脸门禁'],
+    power: '未查到免费电量标准；电费约 0.70 元/度，每月有用电补贴、自来水免费。',
+    net: '校园网宽带独享，可选 2M/4M/6M 套餐；未查到统一断网时间。',
+    gate: '人脸识别门禁进出；热水校园卡刷卡按流量计费，供应约 17:00–23:30。',
+    grade: 'B',
+    src: ['广州现代信息工程职业技术学院《学生问答》（公寓式、独立阳台洗手间、空调太阳能热水直饮水风扇衣柜电脑桌洗衣机、光纤覆盖、门禁与宿管 24 小时）',
+          '学校宿舍介绍（统一 8 人间 1440 元/学年、每月用电补贴、自来水免费、每层公共洗衣机、人脸识别门禁、宽带 2/4/6M 独享）',
+          '广东高职高考信息网·广现代报考指南（6 人间上床下桌、独卫阳台空调风扇、扫码洗衣房、部分楼栋电梯、约 2200 元/年、电 0.70 元/度、热水刷卡 17:00–23:30）']
+  },
+  '12578': {
+    bg: '', photos: [], env: [],
+    dorm: '每间住 4 人（少数 6 人间），人均面积约 8 平方米：独立卫生间、冲凉房与阳台，装热水器、饮水机与互联网，配空调。住宿费 4 人间 1200 元/年、6 人间 900 元/年；宿舍按同专业报到顺序安排、床位先到先得。',
+    tags: ['4/6人间','空调','独卫','冲凉房','阳台','热水器','饮水机'],
+    power: '24 小时不断水不断电；楼层设热水供应点，用校园卡打水（收费）。',
+    net: '周日到周四 23:30 断网，周五、周六 1:00 断网。',
+    gate: '未查到统一门禁时间；宿舍楼连廊相通。',
+    grade: 'A',
+    src: ['广东体育职业技术学院院校信息·学生宿舍（4 人一间少数 6 人、独卫冲凉房阳台、热水器饮水机互联网、人均 8 平方米）',
+          '广东体育职业技术学院宿舍介绍（4 人间 1200 元/6 人间 900 元、按专业报到顺序安排、24 小时不断水电、楼层热水刷卡、周日到周四 23:30 断网周五六 1:00）']
+  },
+  '13718': {
+    bg: '', photos: [], env: [],
+    dorm: '学生公寓全部上床下桌：以 4 人间与 6 人间为主，配独立卫生间与淋浴房、空调、电脑桌、衣柜、宽带接口、直饮水。16、17 栋带电梯（6 人间 2000 元/年、4 人间 2200 元/年），18、23 栋带电梯 4 人间 2200 元/年，其他普通公寓（2、3、7 栋等）1800–1900 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','淋浴房','直饮水','电梯'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍有宽带接口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；热水刷卡（校园卡/饭卡），供应 16:30–23:00。',
+    grade: 'A',
+    src: ['惠州经济职业技术学院《收费标准》（16/17 栋带电梯 6 人间 1800→2000 元、4 人间 1900→2100 元、16/17/18/23 栋 4 人间 2000→2200 元）',
+          '惠州经济职业技术学院院校问答（新生全部在新校区、每间 4–6 人、空调宽带桌椅衣柜直饮水卫生间）',
+          '广东高职高考信息网·惠经报考指南（4/6 人间全部上床下桌、独卫淋浴房空调电脑桌衣柜直饮水、6 人间 2000 元、4 人间 2200 元、热水 16:30–23:00 刷卡）']
+  },
+  '12749': {
+    bg: '', photos: [], env: [],
+    dorm: '宿舍实行封闭式物业管理，全部配空调、网络接口与纯净水入户。广州校区以 8 人间与 6 人间为主（15#、19# 宿舍 8 人间 2300 元、6 人间 2600 元）；清远校区以 4、5、6 人间为主（4# 宿舍 4 人间 2600 元、5 人间 2300 元，其余 2100–3800 元）。宿舍由学院统一分配，按实际入住标准结算。',
+    tags: ['4/5/6/8人间','空调','网络接口','纯净水入户','封闭式物业'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '每间配网络接口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；宿舍由学院统一分配、不可自选房型。',
+    grade: 'A',
+    src: ['广东岭南职业技术学院《常见问题解答》（封闭式物业、寝室配空调网络接口纯净水入户；广州 6 人间 2800 元、清远 4–5 人间 2500–3800 元）',
+          '广东岭南职业技术学院 2025–2026 学年收费公示（广州 15#/19# 8 人间 2300 元、6 人间 2600 元；清远 4# 4 人间 2600 元、5 人间 2300 元）',
+          '广东岭南职业技术学院 2021 年新生常见问题（广州 8 人间 1200–1400 元、6 人间 1500–1700 元；清远 4–6 人间 2100 元口径为旧标准）']
+  },
+  '14125': {
+    bg: '', photos: [], env: [],
+    dorm: '标准 4 人间与 6 人间：上床下桌、配空调，有独立洗手间、冲凉房、大小阳台、网络端口，宿舍区 WIFI 全覆盖。住宿费：6 人间 3000 元/年、4 人间 4000 元/年（2021 年前旧标准为 6 人间 1500 元）。',
+    tags: ['4/6人间','上床下桌','空调','独卫','冲凉房','阳台','WIFI'],
+    power: '未查到免费电量与功率上限的公开标准；热水按 25 元/立方计量收费。',
+    net: '每间有网络端口，宿舍区 WIFI 全覆盖；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；位于增城区朱村街，广汕公路旁。',
+    grade: 'A',
+    src: ['广州松田职业学院《收费公示》（学生公寓 6 人间 3000 元、4 人间 4000 元；热水 25 元/立方）',
+          '广州松田职业学院 2025 年春季高考招生章程（住宿费 6 人间 3000 元、4 人间 4000 元/生·学年）',
+          '广州松田职业学院招生问答（4/6 人间、空调、上床下桌、独立洗手间冲凉房大小阳台网络端口、WIFI 全覆盖）']
+  },
+  '14427': {
+    bg: '', photos: [], env: [],
+    dorm: '位于肇庆市高新区大旺大道，标准 6 人间公寓：配冷暖两用空调、智能（中央）热水系统、百兆校园网络、饮水机、独立洗手间与浴室；新楼为上床下桌，旧楼部分为上下铺；已为新生配扫码支付的洗衣机。住宿费 1500 元/年。',
+    tags: ['6人间','上床下桌/上下铺','空调','独卫','饮水机','洗衣机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '百兆校园网、每床位网线接口；学生反映曾按时间段限网（周一至周四分段开放、周五至周日全天），需以当年通知为准。',
+    gate: '未查到统一门禁时间；男生 6 号楼为新楼。',
+    grade: 'B',
+    src: ['广东信息工程职业学院院校信息·学生宿舍（标准 6 人间、冷暖空调、多功能热水系统、校园宽带、独立冲凉房洗手间）',
+          '广东信息工程职业学院收费项目（住宿费 1500 元/年，冷暖空调、中央热水系统）',
+          '学生汇总（新旧楼差异、6 号楼新楼上床下桌、扫码洗衣机、按时段限网）']
+  },
+  '14265': {
+    bg: '', photos: [], env: [],
+    dorm: '江门两个校区（校本部、南校区），学生公寓分 4 人间与 6 人间，全部上床下桌：独立阳台、卫生间与冲凉房（干湿分离）、洗漱台、空调、太阳能（智能）热水系统、饮水机、光纤与 WiFi；校本部洗衣机按宿舍自购、南校区书院均配洗衣机。住宿费：校本部 4/6 人间 1600 元/年；南校区 6 人间 2500 元/年、4 人间 3200 元/年。新生可线上自选 4 或 6 人间并与好友组合舍友。',
+    tags: ['4/6人间','上床下桌','空调','独卫','干湿分离','阳台','洗衣机','自选宿舍'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '光纤网线端口、WiFi 与宿舍宽带；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；宿舍按二级学院分配、同学院同性同宿。',
+    grade: 'A',
+    src: ['广东南方职业学院《招生问答》（4/6 人间上床下桌、独立阳台卫生间冲凉房、光纤端口 WiFi、住宿费校本部 1600 元、南校区 6 人间 2500 元/4 人间 3200 元、2025 级开放线上自选宿舍）',
+          '广东南方职业学院《宿舍床位分布及配置》（四人间南校区、干湿分离、洗漱台空调洗衣机、新生自选床位）',
+          '中国教育在线·2024 春季招生（上床下桌空调宿舍、独卫小阳台、宽带、太阳能热水）']
+  },
+  '12576': {
+    bg: '', photos: [], env: [],
+    dorm: '位于珠海市金湾区红旗镇，宿舍由学校按班级分配、每 6 人一间，部分旧楼为 8 人间上下铺：每间配独立卫生间、阳台、空调、储物柜、饮水机与书桌，床 1.9×0.9m；每层楼配洗衣机、烘干机，扫码使用小程序。住宿费 1500 元/年。',
+    tags: ['6人间','上下铺/上床下桌','空调','独卫','阳台','饮水机','洗衣机'],
+    power: '未查到免费电量标准；电费自缴，欠费会停电，禁用大功率电器。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；男生旧宿舍位于半山，女生新宿舍楼条件较好（老资料）。',
+    grade: 'B',
+    src: ['珠海艺术职业学院宿舍介绍（按班级分配、6 人一间、独卫阳台空调储物柜饮水机书桌、床 1.9×0.9m、每层洗衣机烘干机扫码）',
+          '广东省招生专业目录（院校代码 12576，住宿费 1500 元/学年，办学地点校本部）',
+          '院校宿舍汇总（8 人间上下铺、独立卫生间桌子柜子饮水机空调、每层 2 台公共洗衣机）']
+  },
+  '14123': {
+    bg: '', photos: [], env: [],
+    dorm: '广州增城区增江街，学生宿舍为公寓式、每间 6 人：配冲凉房、卫生间、校园网、风扇、空调与免费使用的洗衣机；宿舍区可容纳 1 万人，生均宿舍面积约 11.5 平方米。住宿费 1500 元/年（标准间 1000 元/年，旧口径另有 1700 元）。',
+    tags: ['6人间','空调','独卫','冲凉房','洗衣机','校园网'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍有校园网；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；连续三年获广东省安全校园称号。',
+    grade: 'A',
+    src: ['阳光高考·广州珠江职业技术学院答考生问（公寓式每间 6 人、冲凉房卫生间校园网风扇空调免费洗衣机）',
+          '广州珠江职业技术学院院校信息/掌上高考（住宿费 1500 元/年、公寓配空调；标准间 1000 元）',
+          '广州珠江职业技术学院 2025 年度质量报告（宿舍总面积 71469 ㎡、生均 11.50 ㎡、可容纳 1 万人）']
+  },
+  '13716': {
+    bg: '', photos: [], env: [],
+    dorm: '位于广州从化区环市东路，学生公寓有 4 人间、新 6 人间、升级 6 人间与普通 6 人间可自选：独立卫浴、独立阳台，全部配空调、宽带、洗衣机与热水设施；4 人间与新 6 人间为上床下桌，升级与普通 6 人间为两张上下床＋两张上床下桌。住宿费：4 人间 3800 元/年、新 6 人间 3200 元、升级 6 人间 2600 元、普通 6 人间 1800 元。',
+    tags: ['4/6人间','上床下桌/上下铺','空调','独卫','阳台','洗衣机','不断网'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍不断网；校内校园 WiFi 全覆盖、移动 5G 全覆盖。',
+    gate: '未查到统一门禁时间；房号由学校统一分配、床位先到先得。',
+    grade: 'A',
+    src: ['广州南洋理工职业学院《招生问答》（4/6 人间自选、独立卫浴、空调宽带洗衣机热水；4 人间 3800、新 6 人间 3200、升级 6 人间 2600、普通 6 人间 1800 元；宿舍不断网、WiFi 5G 全覆盖）',
+          '广州南洋理工职业学院院校信息（空调 6 人间、管道热水、桶装水、独卫、独立阳台、宿管与保安）',
+          '中国教育在线·2018 招生计划（住宿费 1300 元/年，空调 6 人间口径为旧标准）']
+  },
+  '14511': {
+    bg: '', photos: [], env: [],
+    dorm: '清远校区学生公寓 4 人/6 人间，上床下桌，配空调、热水器、宽带、独立卫生间、衣柜与电脑桌，宿舍楼配小超市、自动售货机、饮水机、洗衣机与洗衣甩干机；顺德产业学院有 2 人、4 人（标准/舒适）间。2026 级收费：清远 6 人间 1800 元/年、4 人间 2200 元/年；顺德 4 人间 2200 元（标准）/2500 元（舒适）、2 人间 5200 元，均为空调房、独立阳台与卫浴、直饮水与生活冷热水。提前缴清学费住宿费可优先选房型。',
+    tags: ['2/4/6人间','上床下桌','空调','独卫','阳台','洗衣机','直饮水'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍配宽带；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；宿舍楼配专职管理老师。',
+    grade: 'A',
+    src: ['广东碧桂园职业学院 2026 春季高考录取通知说明（清远 6 人间 1800 元、4 人间 2200 元；顺德 4 人间 2200/2500 元、2 人间 5200 元，空调房独立阳台卫浴直饮水；提前缴费可优先选房型）',
+          '广东碧桂园职业学院 2024–2025 学年收费公示（6 人间 1500 元、4 人间 1800 元、2 人间 3600 元）',
+          '学院招生宣传（4/6 人间上床下桌、空调热水器宽带独卫衣柜电脑桌、宿舍楼配洗衣饮水设备）']
+  },
+  '13715': {
+    bg: '', photos: [], env: [],
+    dorm: '广州校区与佛冈校区，宿舍分 4 人间、6 人间，广州校区另设 2–3 人间、智能学生公寓与国际生公寓。收费：广州校区标准房 6 人 2300 元/年、4 人 2500 元/年、2–3 人 3600 元/年；国际生公寓与智能 6 人公寓 5000 元/年、智能 2 人公寓 6500 元/年；佛冈校区 6 人间 2300 元/年、4 人间 3000 元/年。新生完成缴费后可在本专业分配范围内线上自选宿舍类型与床号，智能公寓数量有限先选先得。',
+    tags: ['4/6人间','智能公寓','空调','自选宿舍'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；按专业相对集中原则分配宿舍。',
+    grade: 'A',
+    src: ['广州涉外经济职业技术学院《2026 级新生线上选宿教程》（广州校区标准房 6 人 2300、4 人 2500、2–3 人 3600；国际生公寓与智能 6 人 5000、智能 2 人 6500；佛冈 6 人间 2300、4 人间 3000；缴费后自选房型床号）',
+          '广州涉外经济职业技术学院 2026 年夏季招生简章（两校区、可线上选宿）']
+  },
+  '14268': {
+    bg: '', photos: [], env: [],
+    dorm: '位于广州从化区，现有 17 栋学生公寓、全部配电梯与刷脸（刷卡）门禁：4 人间与 6 人间，上床下桌或「上下床＋上床下桌」混合型；每间配空调、全自动洗衣机、两台电风扇、独立卫浴（含冲凉房）、衣柜与电脑台，每层楼设两台直饮水机，每月赠送一定水电额度。住宿费 6 人间 2000 元/年、4 人间 3600 元/年。',
+    tags: ['4/6人间','上床下桌/上下铺','空调','独卫','冲凉房','洗衣机','电梯','刷脸门禁','直饮水'],
+    power: '每月赠送一定水电额度，超出部分自付；电费按表计费。',
+    net: '在校期间免费使用 5G 校园融合专网与校园 WiFi；未查到断网时间。',
+    gate: '宿舍楼入口刷脸门禁，宿管在岗；未查到统一熄灯时间。',
+    grade: 'A',
+    src: ['广州华夏职业学院招生问答（全校标配电梯、独立卫浴、空调、热水、全自动洗衣机；四人间 3600 元/年、六人间 2000 元/年）',
+          '广州华夏职业学院 2026 年创新精英班招生计划（住宿费 6 人间 2000 元、4 人间 3600 元；所有宿舍配空调洗衣机，教室配空调；免费 5G 专网与校园 WiFi）',
+          '中国教育在线·华夏职业学院介绍（4/6 人间、上床下桌与混合型、空调洗衣机两台风扇电梯刷脸门禁、每层直饮水、2000–3600 元/年、每月水电额度补贴）']
+  },
+  '13928': {
+    bg: '', photos: [], env: [],
+    dorm: '广州增城校区与云浮校区，提供 2、3、4、6、8 人间多种房型（含套间）：空调 100% 覆盖、WiFi 全校覆盖，每人独立电脑桌、衣柜，配直饮水、阳台、卫生间与热水淋浴。广州校区：标 6 人间 2800 元/年、标 4 人间 3600–4100 元、A 区 4 人间 4100 元、3 人间 4900 元、2 人间 5100–5600 元、3 人间 6 人套房 3100–3800 元、8 人间 1700 元；云浮校区：标 6 人间 2800 元、精 6 人间 3000 元、标 4 人间 3900 元、精 4 人间 4300 元。',
+    tags: ['2/3/4/6/8人间','空调','独卫','阳台','直饮水','热水淋浴'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: 'WiFi 全校覆盖；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；两校区均在产业园区旁，校内有麦当劳、中西餐厅、健身房等配套。',
+    grade: 'A',
+    src: ['广州华立科技职业学院（广州校区）2026–2027 学年学费住宿费公示（G 栋 3 人间 4900、2 人间 5600；A 区 4 人间 4100；标 6 人间 2800；标 4 人间 3600/3900；8 人间 1700；L10-13 2 人间 5100 等）',
+          '广州华立科技职业学院（云浮校区）2025–2026 学年收费公示（标 6 人 2800、精 6 人 3000、标 4 人 3900、精 4 人 4300）',
+          '广州华立科技职业学院院校概况（2/3/4/6 人间多房型、空调 100% 覆盖、WiFi 全校、独立电脑桌衣柜直饮水阳台卫浴热水淋浴）']
+  },
+  '14266': {
+    bg: '', photos: [], env: [],
+    dorm: '广州增城校区与江门新会校区，共 6 种房型：标准 4 人间、标准 6 人间、电梯公寓 3 人间，以及公寓套间单人间/双人间/三人间。全部配空调、独立阳台、洗衣机、独立卫生间与冲凉房、光纤网线端口与个人学习区。广州校区：6 人间 2000 元/年、标准 4 人间 3000 元、电梯公寓 3 人间 4800 元、套间单人间 4980 元/双人间 3000 元/三人间 2500 元；江门校区：6 人间 2200 元、标准 6 人间 3000 元、标准 4 人间 3600 元。缴费后在「华商 E 家」自选房型并补差价。',
+    tags: ['3/4/6人间','套间','空调','独卫','阳台','洗衣机','自选宿舍'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '每间有光纤网线端口；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；专才班与菁英班统一安排电梯公寓三人间。',
+    grade: 'A',
+    src: ['广州华商职业学院 2025 年春季新生缴费须知（广州校区：六人间 2000、标准四人间 3000、电梯公寓三人间 4800 元；江门校区：六人间 2200、标准六人间 3000、标准四人间 3600 元；均配空调洗衣机）',
+          '广州华商职业学院院校信息（6 种宿舍类型、空调独立阳台洗衣机卫生间冲凉房光纤端口，所有房型均有空调；套间单/双/三人间 4980/3000/2500 元）',
+          '深圳本地宝·华商职业学院食宿条件（三种主房型与公寓套间收费标准）']
+  },
+  '14362': {
+    bg: '', photos: [], env: [],
+    dorm: '位于广州白云区帽峰山风景区东侧，学生公寓有 4、6、8 人间，分步梯与电梯公寓：配太阳能热水、空调、冷暖饮水机、电脑台、衣柜、独立卫生间、独立阳台与浴室；校园网无线 WiFi 全校覆盖、每床位一机一线高速宽带。收费：8 人间（步梯）2400 元/年、6 人间（步梯）2900 元、4 人间（步梯）3400 元、6 人间（电梯）3600 元、4 人间（电梯）3900 元。',
+    tags: ['4/6/8人间','空调','独卫','阳台','浴室','电梯','饮水机','高速宽带'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '无线 WiFi 全校覆盖，每床独立高速宽带接口，网费按规定收取；未查到断网时间。',
+    gate: '未查到统一门禁时间；校内设创意园、银行 ATM、医务室、菜鸟驿站与通学专线。',
+    grade: 'A',
+    src: ['广州东华职业学院招生问答（8 人间步梯 2400、6 人间步梯 2900、4 人间步梯 3400、6 人间电梯 3600、4 人间电梯 3900 元/年；均有空调热水器电脑台衣柜独卫阳台浴室、WiFi 全校覆盖）',
+          '广州东华职业学院 2026 年夏季招生宣传（4/6/8 人间、太阳能热水、空调、冷暖饮水机、独立阳台与卫浴、每床一机一线高速宽带）']
+  },
+  '13927': {
+    bg: '', photos: [], env: [],
+    dorm: '位于广州白云区钟落潭健康城高校园区，公寓式宿舍带电梯（二期楼栋电梯）：设宽敞 4 人间与标准 6 人间，配空调、WIFI、洗衣机、热水与独立卫浴，教室、宿舍、食堂空调全覆盖。住宿费 6 人间 3000 元/年，毕业季统一结算多退少补；在校期间补助冷水 4 吨/月/生、生活用电 8 度/月/生，超出自理。',
+    tags: ['4/6人间','空调','独卫','洗衣机','电梯','WIFI'],
+    power: '补助冷水 4 吨/月/生、生活用电 8 度/月/生，超出部分自付。',
+    net: '宿舍配 WIFI；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；地铁 14 号线钟落潭站换乘 734 路公交直达。',
+    grade: 'A',
+    src: ['广州华南商贸职业学院 2026 级新生入学须知（6 人间 3000 元/学年、补助冷水 4 吨/月、电 8 度/月、免费配床上用品）',
+          '广州华南商贸职业学院答考生问（4 人/间与标准 6 人/间、空调 WIFI 洗衣机热水齐全、二期公寓带电梯）',
+          '广州华南商贸职业学院 2026 年招生计划宣传（教室、宿舍、食堂空调全覆盖、公寓式宿舍带电梯）']
+  },
+  '14126': {
+    bg: '', photos: [], env: [],
+    dorm: '位于湛江廉江经济开发区，学生公寓 29000 个床位：普通空调 6 人间为主（上床下桌、独立卫生间与浴室、两个洗手盆，配空调、热水、高速 20M 宽带、衣柜、电脑桌），住宿费 1800 元/年（旧标准 6 人间 1400 元、无空调 1200 元、9 人间 900 元）；另设星级公寓 2 人双间与 4 人双间套房（有电梯、两房一厅，每房配大 1 匹空调、电脑台、书架衣柜、冰箱、洗衣机、饮水机、餐桌、1.2–1.5 米床与床垫、马桶），4 人间 4800 元/年。',
+    tags: ['2/4/6人间','上床下桌','空调','独卫','浴室','冰箱','洗衣机','电梯'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '普通公寓每间配高速 20M 宽带；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；各宿舍楼配专职管理员与保安。',
+    grade: 'B',
+    src: ['广东文理职业学院宿舍介绍（空调热水 20M 宽带独卫衣柜电脑桌、五六七栋套间增设冰箱洗衣机、6 人间 1800 元）',
+          '广东文理职业学院 2024 级学生收费标准公示（星级公寓四人间 4800 元，电梯两房一厅、每房空调电脑台书架衣柜冰箱洗衣机饮水机、1.2 米床与床垫）',
+          '广东文理职业学院招生章程（旧标准：空调 6 人间 1400 元、9 人间 900 元、普通 6 人间 1200 元）']
+  },
+  '12961': {
+    bg: '', photos: [], env: [],
+    dorm: '位于肇庆，宿舍提供 4 人间、5 人间、6 人间多种选择，每间配空调、风扇、洗衣机、独立卫浴与阳台。住宿费：4 人间 2600 元/年、5 人间 2200 元/年、6 人间 1800 元/年。',
+    tags: ['4/5/6人间','空调','风扇','洗衣机','独卫','阳台'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；同科类可在报到当天申请转专业。',
+    grade: 'A',
+    src: ['广东亚视演艺职业学院 2025 年招生问答（4/5/6 人间、空调风扇洗衣机独立卫浴阳台；四人间 2600、五人间 2200、六人间 1800 元/学年）',
+          '广东亚视演艺职业学院 2025 年招生简章（宿舍环境与收费标准）']
+  },
+  '14363': {
+    bg: '', photos: [], env: [],
+    dorm: '位于东莞市厚街镇生态文化教育园区，宿舍为 4 人间与 6 人间，均配空调、电梯、洗衣机、独立卫生间与独立浴室、热水器，床 0.9×1.9m；普通宿舍以 6 人间为主（1800 元/年），馨苑宿舍同为 6 人间但更宽敞，部分房型加配冰箱、双空调、沙发（2800 元/年）；由二级学院按房源统筹安排。',
+    tags: ['4/6人间','空调','电梯','洗衣机','独卫','浴室','热水器'],
+    power: '未查到免费电量与功率上限的公开标准；水电按 IC 卡充值。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；一卡通管理、24 小时监控、每栋楼宿管值班。',
+    grade: 'A',
+    src: ['广东创新科技职业学院 2026 年夏季高考招生章程（住宿费 1800–2800 元/生·学年）',
+          '广东创新科技职业学院住宿与宿舍生活（4/6 人间、空调电梯、独立浴室卫生间热水器）',
+          '院校环境解析（普通 6 人间 1800 元、馨苑 6 人间 2800 元部分配冰箱双空调沙发；床 0.9×1.9m；一卡通与 24 小时监控）']
+  },
+  '14572': {
+    bg: '', photos: [], env: [],
+    dorm: '位于东莞厚街，学生公寓按五星级酒店式标准建设，分 1 人间、2 人间、4 人间，房型有两房一厅、三房一厅、四房一厅，多数房间最多住两人；配空调、电梯、衣柜、书柜、饮水机、洗衣机、独立卫生间、生活阳台、冷热水供应、宽带与电脑桌，楼道设自动售卖机；宿舍一般按专业分配，部分年份可上网预选。住宿费未查到学校公布的统一标准，以录取通知书附带的收费说明为准。',
+    tags: ['1/2/4人间','套间','空调','电梯','独卫','阳台','洗衣机','饮水机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '宿舍配宽带；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；宿舍按专业分配，报到后按通知书通知办理。',
+    grade: 'A',
+    src: ['广东酒店管理职业技术学院《考生关心热点问题解答》（五星级酒店式公寓、2/4 人间、空调电梯衣柜书柜饮水机洗衣机独卫生活阳台冷热水宽带电脑桌；宿舍按专业分配）',
+          '广东酒店管理职业技术学院 2020 年问答（1/2/4 人间、2 房一厅/3 房一厅/4 房一厅、大部分房间最多住两人）',
+          '金羊网·院校推荐（四室一厅、2 人套间、4 人单间等多种选择，学生可自主上网预选）']
+  },
+  '14761': {
+    bg: '', photos: [], env: [],
+    dorm: '位于肇庆，宿舍以 6 人间为主、部分楼栋设 4 人间，上床下桌（或上床下柜＋书桌），配独立阳台、独立卫浴、空调与电梯；各楼层/楼栋设公共洗衣房（扫码付费洗衣机）。住宿费：6 人间 2400 元/年、4 人间 4600 元/年。',
+    tags: ['4/6人间','上床下桌','空调','独卫','阳台','电梯','洗衣房'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；热水采取校园一卡通刷卡取用。',
+    grade: 'A',
+    src: ['广东肇庆航空职业学院 2026 年招生章程（住宿费 2400–4600 元/生·学年）',
+          '广东高职高考信息网·广航职院报考指南（6 人间为主部分 4 人间、上床下桌或上床下柜＋书桌、独立阳台卫浴、空调、电梯、扫码洗衣房、六人间 2400 元/四人间 4600 元、一卡通取热水）',
+          '广东肇庆航空职业学院 2026 年春季招生简章（食宿与校园配套）']
+  },
+  '10578': {
+    bg: '', photos: [], env: [],
+    dorm: '潮州校区（校本部、韩东校区，另有潮州师范分院）：宿舍分 2–3 人间、4 人间、6 人间，均配空调。收费（2026 年新核）：2–3 人间 1300 元/年（有电梯、有空调、不含水电）、4 人间 1200 元/年、6 人间 1100 元/年；东区 EF 栋与东丽 A/D 区 1500–1600 元/年、韩东校区 1200 元/年、潮州师范分院 600 元/年。入学后按实际住宿情况结算。',
+    tags: ['2/4/6人间','空调','电梯','部分独卫'],
+    power: '部分新核宿舍收费标准不含水电，按表自行缴费；大功率电器禁用。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；韩东校区与校本部相距较近，有校车往返。',
+    grade: 'A',
+    src: ['韩山师范学院《关于我校几个区域学生宿舍收费标准征求意见的公示》（2–3 人间 1300 元有电梯有空调不含水电、4 人间 1200 元、6 人间 1100 元）',
+          '韩山师范学院《行政事业性收费公示栏》（东区 EF 栋、东丽 A/D 区 1500–1600 元、韩东校区 1200 元）',
+          '韩山师范学院招生章程（校本部及韩东校区住宿费 650–1600 元、潮州师范分院 600 元，入学后按实结算）']
+  },
+  '13720': {
+    bg: '', photos: [], env: [],
+    dorm: '肇庆高要校区与鼎湖校区，宿舍全部上床下桌、独立卫生间，配空调、直饮水机、热水供应设备、有线网络与无线 WiFi。收费：普通 6 人宿舍 2100 元/年、普通 4 人宿舍 2300 元/年、高要校区高级 4 人宿舍 3200 元/年、鼎湖校区高级 4 人公寓 3500 元/年（另配洗衣机）、鼎湖校区高级 2 人公寓 6300 元/年（电梯楼、木床带床垫）、鼎湖高级单人公寓 10300 元/年。',
+    tags: ['1/2/4/6人间','上床下桌','空调','独卫','直饮水','热水','电梯','洗衣机'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '每间配有线网络与无线 WiFi；未查到统一断网时间。',
+    gate: '未查到统一门禁时间；新生按录取专业分高要、鼎湖校区就读。',
+    grade: 'A',
+    src: ['广东理工学院《关于 2026 级学生住宿费标准的公示》（普通 6 人 2100、普通 4 人 2300、高要高级 4 人 3200、鼎湖高级 4 人公寓 3500、鼎湖高级 2 人 6300、单人 10300 元；上床下桌独卫空调直饮水热水有线网络 WiFi）',
+          '广东理工学院 2026 年专科招生计划表备注（同口径住宿费与配置说明）',
+          '广东理工学院 2026 年新生入学须知（校区与住宿安排）']
+  },
+  '13810': {
+    bg: '', photos: [], env: [],
+    dorm: '肇庆鼎湖校区与端州校区（另有新区校区）：学生公寓分 4 人间与 6 人间，内配空调，住宿费 1200–1500 元/年，按入学后实际安排的公寓类型收取。各楼栋分级收费：普通学生宿舍 500 元/年、二级学生公寓 750 元/年、引资新建公寓 1000–1200 元/年、新区校区 6 人间 1200 元/年与 4 人间 1500 元/年。',
+    tags: ['4/6人间','空调','公寓式'],
+    power: '未查到免费电量与功率上限的公开标准。',
+    net: '未查到统一断网时间；宿舍有网络接入。',
+    gate: '未查到统一门禁时间；医学类专业集中在鼎湖校区。',
+    grade: 'A',
+    src: ['肇庆医学院 2026 年夏季高考招生章程（住宿费 1200–1500 元/生·学年；鼎湖与端州校区地址）',
+          '肇庆医学院招生报考须知（学生公寓 4 人间与 6 人间、内有空调、1200–1500 元/学年，按实际安排公寓类型收取）',
+          '肇庆医学院财务处收费项目公示（普通宿舍 500 元、二级公寓 750 元、引资新建公寓 1000–1200 元、新区校区 6 人间 1200 元/4 人间 1500 元）']
   },
 };
 
@@ -1592,13 +2662,29 @@ window.CAMPUS = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk, from: 'web',
+          code: code, token: (tk === 'local' || tk === 'guest') ? '' : tk, from: 'web', devName: uaName(),
           deviceId: ((navigator.userAgent || '') + '|web').slice(0, 60)
         })
       }).catch(function () {});
     } catch (e) {}
   }
 
+  function fmtSec(ts) {
+    var n = Number(ts) || 0; if (!n) return '';
+    var d = new Date(n); if (isNaN(d.getTime())) return '';
+    function p(x){ return (x < 10 ? '0' : '') + x; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' '
+      + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function uaName() {
+    try {
+      var ua = navigator.userAgent || '';
+      var os = /iPhone|iPad/.test(ua) ? 'iPhone' : (/Android/.test(ua) ? 'Android' : (/Windows/.test(ua) ? 'Windows' : (/Macintosh/.test(ua) ? 'Mac' : '')));
+      var br = /Edg\//.test(ua) ? 'Edge' : (/MicroMessenger/.test(ua) ? '微信' : (/Firefox\//.test(ua) ? 'Firefox' : (/Chrome\//.test(ua) ? 'Chrome' : (/Safari/.test(ua) ? 'Safari' : ''))));
+      var t = [os, br].filter(Boolean).join(' · ');
+      return ((t || '浏览器') + ' 网页版').slice(0, 48);
+    } catch (e) { return '网页版'; }
+  }
   function norm(s) { return String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }
   function _get(k){ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }
   function _set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -1619,9 +2705,10 @@ window.CAMPUS = {
       if (!rmReady) { loadRemote(); return { ok: false, reason: '正在下载卡密清单，暂停 2 秒再点一次' }; }
       return { ok: false, reason: '这张卡还没登记到网页版。App「说明」页点「同步授权码到网页版」即可，或把卡密发给作者开通' };
     }
-    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'code' }));
+    var at0 = Date.now();
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at0, src: 'code' }));
     reportUse(n);
-    return { ok: true, forever: true };
+    return { ok: true, forever: true, at: at0, atStr: fmtSec(at0) };
   }
   /* 账号直通：服务端已确认这个账号有可用授权，直接放行，不再校验本地卡清单 */
   function acctActivate(code) {
@@ -1629,8 +2716,9 @@ window.CAMPUS = {
     if (n.length !== 20) return { ok: false, reason: '卡号异常' };
     var h = sha256hex(n);
     if (REV.indexOf(h) >= 0) return { ok: false, reason: '这张授权码已被作废' };
-    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: Date.now(), src: 'acct' }));
-    return { ok: true, forever: true };
+    var at1 = Date.now();
+    _set(PRO_KEY, JSON.stringify({ h: h, code: n, at: at1, src: 'acct' }));
+    return { ok: true, forever: true, at: at1, atStr: fmtSec(at1) };
   }
   function clear() { _rm(PRO_KEY); _rm(TRIAL_KEY); }
 
@@ -1638,7 +2726,7 @@ window.CAMPUS = {
   function trialGet() { return tg(); }
   function trialAdd() { var n = tg() + 1; _set(TRIAL_KEY, String(n)); return n; }
   function trialLeft() { return Math.max(0, TRIAL_MAX - tg()); }
-  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || '') } : { active: false, reason: '未激活' }; }
+  function status() { var r = proRec(); return r ? { active: true, forever: true, code: (r.code || ''), at: r.at || 0, atStr: fmtSec(r.at) } : { active: false, reason: '未激活' }; }
 
   window.LIC = {
     TRIAL_MAX: TRIAL_MAX,
@@ -1750,6 +2838,52 @@ function scoreOfRank(y,rk){
 
 /* ---------- 迷你走势 ---------- */
 var SPC={};
+function sparkFit(vals,h,color,light){
+  /* 宽度自适应容器：viewBox 固定 300 宽，按容器等比放大；横轴逐年标注 22→26 */
+  var W=300; h=h||76; color=color||'#8fb2ff';
+  var ck='F|'+(vals||[]).join(',')+'|'+h+'|'+color;
+  var hit=SPC[ck]; if(hit!==undefined) return hit;
+  var nums=[];
+  (vals||[]).forEach(function(v){ if(v!=null) nums.push(v); });
+  if(nums.length<2){ SPC[ck]=''; return ''; }
+  var lo=Math.min.apply(null,nums), hi=Math.max.apply(null,nums);
+  var loD=lo, hiD=hi; if(hi===lo) hi=lo+1;
+  var ax=38, axR=W-12, ayTop=24, ayBot=h-20;
+  var n=Math.max(1,(vals.length-1));
+  var step=(axR-ax)/n;
+  var pts=[], dots='';
+  (vals||[]).forEach(function(v,i){
+    if(v==null) return;
+    var x=ax+i*step, y=ayBot-(v-lo)/(hi-lo)*(ayBot-ayTop);
+    pts.push(x.toFixed(1)+','+y.toFixed(1));
+    dots+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3" fill="'+(light?'#b9a6ef':'#2f5cf6')+'"/>';
+  });
+  var last=pts[pts.length-1].split(',');
+  var yr=Y.slice().reverse();
+  var mid=Math.round((hiD+loD)/2);
+  var xlab='';
+  yr.forEach(function(y,i){
+    if(i>=vals.length) return;
+    var x=ax+i*step;
+    var anc=i===0?'start':(i===vals.length-1?'end':'middle');
+    var dx=i===0?(-2):(i===vals.length-1?2:0);
+    xlab+='<text x="'+(x+dx).toFixed(1)+'" y="'+(h-5)+'" font-size="10.5" fill="#aab4c4" text-anchor="'+anc+'">'+y.slice(2)+'</text>';
+  });
+  var out='<svg viewBox="0 0 '+W+' '+h+'" style="display:block;width:100%;height:auto;overflow:visible">'
+    +'<text x="2" y="12" font-size="10" fill="#c3ccdb">分数</text>'
+    +'<text x="'+(axR)+'" y="12" font-size="10" fill="#c3ccdb" text-anchor="end">年份 →</text>'
+    +'<line x1="'+ax+'" y1="'+ayTop+'" x2="'+ax+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
+    +'<line x1="'+ax+'" y1="'+ayBot+'" x2="'+axR+'" y2="'+ayBot+'" stroke="#dfe6f2" stroke-width="1.2"/>'
+    +'<line x1="'+ax+'" y1="'+((ayTop+ayBot)/2)+'" x2="'+axR+'" y2="'+((ayTop+ayBot)/2)+'" stroke="#f0f3f9" stroke-width="1" stroke-dasharray="3 4"/>'
+    +'<text x="'+(ax-7)+'" y="'+(ayTop+4)+'" font-size="11.5" fill="#98a4b8" text-anchor="end">'+hiD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+(ayBot+4)+'" font-size="11.5" fill="#98a4b8" text-anchor="end">'+loD+'</text>'
+    +'<text x="'+(ax-7)+'" y="'+((ayTop+ayBot)/2+4)+'" font-size="10" fill="#c3ccdb" text-anchor="end">'+mid+'</text>'
+    +xlab
+    +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
+    +dots
+    +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="4.2" fill="'+(light?'#8b6fd6':'#2f5cf6')+'"/></svg>';
+  SPC[ck]=out; return out;
+}
 function spark(vals,w,h,color){
   var ck=(vals||[]).join(',')+'|'+(w||0)+'x'+(h||0);
   var hit=SPC[ck]; if(hit!==undefined) return hit;
@@ -1781,6 +2915,18 @@ function spark(vals,w,h,color){
     +'<polyline class="spk" pathLength="1" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>'
     +'<circle class="spkd" cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="#2f5cf6"/></svg>';
   SPC[ck]=out; return out;
+}
+
+/* ---------- 一级导航归属与二级选项卡 ---------- */
+function topOf(v){ if(v==='zk') return 'zk'; if(v==='data'||v==='about') return 'more'; return 'sch'; }
+function subTabsHTML(){
+  var v=st.view, its=null;
+  if(v==='rank'||v==='major'||v==='bk') its=[['rank','排名'],['major','专业'],['bk','本科']];
+  else if(v==='data'||v==='about') its=[['data','数据'],['about','说明']];
+  if(!its) return '';
+  return '<div class="subtabs">'+its.map(function(it){
+    return '<button data-v="'+it[0]+'" class="'+(it[0]===v?'on':'')+'">'+it[1]+'</button>';
+  }).join('')+'</div>';
 }
 
 /* ---------- 头部年份 ---------- */
@@ -1987,13 +3133,13 @@ function rowHTML(x, bl){
   dtxt=(d>0?('线高你 '+d+' 分'):(d<0?('线低你 '+(-d)+' 分'):'与你持平'));
   if((st.major||dirActive()) && x.noGrp && x.ms==='miss'){ dcls='none'; dtxt='该校该年无此大类'; }
   var faved=st.fav.indexOf(x.code)>=0;
-  return '<div class="row'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+  return '<div class="row rankrow'+(bl?' blurme':'')+'" data-code="'+x.code+'" data-hl="'+(x.bg!=null?x.bg:'')+'">'
+    +'<div class="rowtop">'
     +'<div class="rowmain">'
       +'<div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 计划 '+x.plan+' 人'
         +(x.g2!=null?' · 其余组 '+x.g2+(x.gmax!=null&&x.gmax!==x.g2?('–'+x.gmax):'')+' 分':'')+'</div>'
       +majLine(x.code)
-      +'<div style="margin-top:5px">'+spark(trend(x.code),108,42)+'</div>'
     +'</div>'
     +'<button class="star '+(faved?'on':'')+'" data-favcode="'+x.code+'">'+(faved?'★':'☆')+'</button>'
     +'<div class="rowright">'
@@ -2003,6 +3149,8 @@ function rowHTML(x, bl){
         : '<div class="sc">'+(x.bmin!=null?x.bmin:x.min)+'</div>'
           +'<div class="rk">'+(x.bg!=null?('组 '+x.bg+' · '):'')+'排位 '+fmt(x.brank!=null?x.brank:x.rank)+'</div>')
       +'<div class="dft '+dcls+'">'+dtxt+'</div></div>'
+  +'</div>'
+  +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
   +'</div>';
 }
 function bkComp(){
@@ -2071,6 +3219,36 @@ function planCondLine(){
   return st.year+' 年 · '+(st.rank?'排位 '+fmt(st.rank):(st.score?st.score+' 分':'未填'))+' · '
     +'专业 '+(st.major?st.major:(dirActive()?dirLabel():'不限'))+' · 城市 '+cityLabel()+' · '+st.nature;
 }
+function cxCut(s,n){ s=String(s||'').replace(/\s+/g,''); if(!s) return ''; return s.length>n?(s.slice(0,n)+'…'):s; }
+function cxFee(c){ var m=String((c&&c.dorm)||'').match(/住宿费[^。；]{0,24}/); return m?m[0]:''; }
+/* 方案列表里的校情块：一行摘要 + 可展开全文，不含照片 */
+function planCampusBlock(code, bl){
+  var c=campusOf(code); if(!c) return '';
+  var tags=(c.tags||[]).slice(0,4), sum=tags.map(esc).join(' · '), fee=cxFee(c);
+  if(fee) sum+=(sum?'　':'')+esc(fee);
+  var body='';
+  if(c.dorm) body+='<div class="cxk">宿舍</div><div class="cxv">'+esc(c.dorm)+'</div>';
+  if(c.power) body+='<div class="cxk">用电 / 限电</div><div class="cxv">'+esc(c.power)+'</div>';
+  if(c.free) body+='<div class="cxk">免费电量</div><div class="cxv">'+esc(c.free)+'</div>';
+  if(c.net) body+='<div class="cxk">网络</div><div class="cxv">'+esc(c.net)+'</div>';
+  if(c.gate) body+='<div class="cxk">门禁</div><div class="cxv">'+esc(c.gate)+'</div>';
+  if(!sum && !body) return '';
+  return '<div class="planx'+(bl?' blurme':'')+'"><div class="cxhead"><span>🏠</span><span class="cxsum">'+(sum||'校情档案')+'</span>'
+    +'<span class="cxbtn">详情</span></div><div class="cxbody">'+(body||'暂未收录细节')+'</div></div>';
+}
+/* PDF/打印表用途：单行极简校情，不含照片 */
+function campusPrintLine(code){
+  var c=campusOf(code); if(!c) return '';
+  var parts=[];
+  if(c.tags&&c.tags.length) parts.push(c.tags.slice(0,6).map(esc).join('·'));
+  var fee=cxFee(c); if(fee) parts.push(esc(fee));
+  var K={power:'用电',net:'网络',gate:'门禁'};
+  ['power','net','gate'].forEach(function(k){
+    if(c[k] && c[k].indexOf('未查到')!==0 && c[k].indexOf('未查到')<0) parts.push('　'+K[k]+'：'+esc(cxCut(c[k],26)));
+  });
+  if(!parts.length) return '';
+  return '<div class="scx">🏠 '+parts.join('　')+'</div>';
+}
 function planRowsHTML(D, mode, freeLimit){
   var limit=freeLimit||0;
   var n=0,out='',lastTier='';
@@ -2089,14 +3267,10 @@ function planRowsHTML(D, mode, freeLimit){
       var mt=MT[x.code]||{};
       var majs=(MJ[x.code]||[]);
       var majTxt='';
-      if(!majs.length){ majTxt='<span class="pwarn">该校专业名单未收录，请查 '+st.year+' 年《专业目录》</span>'; }
+      if(!majs.length){ majTxt=''; }
       else{
         var dm=dirMajors(x.code)||[];
-        majTxt='<span class="pmj">'+majs.map(esc).join(' · ')+'</span>';
-        if(dirActive()){
-          majTxt=(dm.length? '<span class="pok">✔ 对口 '+dm.length+' 个：'+dm.map(esc).join('、')+'</span><br>':'<span class="pwarn">名单中未见'+esc(dirLabel())+'类专业（名单可能不全，需核实）</span><br>')
-            +'<span class="pmj">全部专业：'+majs.map(esc).join(' · ')+'</span>';
-        }
+        majTxt=(dm.length? '<span class="pok">✔ 对口 '+dm.length+' 个：'+dm.map(esc).join('、')+'</span>':(dirLabel()?'<span class="pwarn">名单中未见'+esc(dirLabel())+'类专业（名单可能不全，需核实）</span>':''));
       }
       var con=[];
       if(mt.p) con.push('☎ '+esc(mt.p));
@@ -2105,7 +3279,8 @@ function planRowsHTML(D, mode, freeLimit){
         +'<div class="sn">'+esc(x.name)+'<span class="tg '+(x.t==='公办'?'tg1':'tg2')+'">'+esc(x.t)+'</span>'
         +(x.ms==='ok'&&dirActive()?'<span class="tg tg3">名单确认</span>':'')+'</div>'
         +'<div class="smeta">'+esc(x.city||'')+' · <b>'+x.g+' 组</b> · 计划 '+x.plan+' 人 · 最低分 <b>'+x.s+'</b> · 分差 <b class="'+(d!=null&&d<0?'neg':'pos')+'">'+dtxt+'</b></div>'
-        +'<div class="smtwo">'+majTxt+'</div>'
+        +(majTxt?'<div class="smtwo">'+majTxt+'</div>':'')
+        +campusPrintLine(x.code)
         +(con.length?'<div class="scon">'+con.join('　')+'</div>':'')
         +'</td></tr>';
       return;
@@ -2121,7 +3296,8 @@ function planRowsHTML(D, mode, freeLimit){
       +'<div class="muted" style="font-size:11px;font-weight:400">'+esc(x.city||'')+' · '+x.g+' 组 · 计划 '+x.plan+' 人</div>'
       +majLine(x.code)+'</span>'
       +'<span class="sc">'+x.s+'</span>'
-      +'<span class="ds" style="color:'+(d!=null&&d<0?'#e8890c':'#0f9d58')+'">'+dtxt+'</span></div>';
+      +'<span class="ds" style="color:'+(d!=null&&d<0?'#e8890c':'#0f9d58')+'">'+dtxt+'</span></div>'
+      +planCampusBlock(x.code, bl);
   });
   if(mode==='print') return '<table class="ptab"><colgroup><col class="pcn"><col></colgroup><tbody>'+out+'</tbody></table>';
   return out;
@@ -2164,8 +3340,8 @@ function openPlan(){
       +'<button class="chip ghost" data-city="" data-jumpback="1">不限城市</button></div>';
   }
   h+=planRowsHTML(Dshow,'screen', full?0:3);
-  h+='<div class="expbar"><button class="expb pri" data-export="1">导出 PDF</button>'
-    +'<button class="expb" data-exportimg="1">存成长图</button></div>';
+  h+='<div class="expbar"><button class="expb" data-exportimg="1">保存长图</button>'
+    +'<button class="expb pri" data-export="1">导出 A4 PDF</button></div>';
   if(!full){
     h+='<div class="liclock">'
      +'<div class="lict">前 3 条免费，后面 '+Math.max(0,D.pick.length-3)+' 条已模糊</div>'
@@ -2206,15 +3382,42 @@ function planDocHTML(D){
    +planRowsHTML(D,'print')
    +'<div class="pnote"><div class="pnt">使用说明</div>'
    +'1. 「最低分」为该院校专业组 '+st.year+' 年最低投档分；分差 = 我的分数 − 最低分，负数代表冲。<br>'
-   +'2. 专业名为该校招生计划表所列全部专业，<b>具体分到哪个专业组以当年《广东省普通高校春季高考统一招生专业目录（中职生版）》为准</b>。<br>'
-   +'3. 标「该校专业名单未收录 / 名单中未见」的不代表该校不开此专业，务必自行核实。<br>'
-   +'4. 电话号码与官网来自院校公开信息，仅供参考；本表不是录取承诺。<br>'
+   +'2. 本表不逐条罗列专业，只标出与所选方向对口的确认结果；<b>具体分到哪个专业组以当年《广东省普通高校春季高考统一招生专业目录（中职生版）》为准</b>。<br>'
+   +'3. 🏠 行为校情档案摘要（宿舍、住宿费、用电、网络、门禁），来自学校官网/招生章程与在校生反馈，入学当年以学校实际执行与《学生手册》为准。<br>'
+   +'4. 标「名单中未见」的不代表该校不开此专业；电话号码与官网来自院校公开信息，仅供参考，本表不是录取承诺。<br>'
    +'数据来源：广东省教育考试院历年《普通高校春季“3+证书”录取专科投档情况》。</div>'
    +'<div class="pfoot">广东 3+证书 分数线定位 · 离线查询工具 · 生成于 '+dateStr+'</div>'
    +'</div>';
   return h;
 }
-function exportPlan(){
+/* ---------- 导出：先预览内容，确认后再导出 ---------- */
+function appBridge(){ try{ return (window.Android && window.Android.savePdf) ? window.Android : null; }catch(e){ return null; } }
+function appExportDir(){
+  var A=appBridge(); if(!A) return '浏览器下载目录';
+  var s=''; try{ s=A.exportDirLabel(); }catch(e){}
+  return s||'';
+}
+function fitPreview(){
+  var box=document.getElementById('pvBox'), fit=document.getElementById('pvFit'), sc=document.getElementById('pvScale');
+  if(!box||!sc||!fit) return;
+  var w=box.clientWidth-18;
+  var k=Math.max(0.2, Math.min(1, w/800));
+  sc.style.transform='scale('+k+')';
+  fit.style.height=Math.round(sc.offsetHeight*k)+'px';
+}
+function renderExportFiles(){
+  var box=document.getElementById('pvFiles'); if(!box) return;
+  var A=appBridge(); if(!A){ box.innerHTML=''; return; }
+  var arr=[];
+  try{ arr=JSON.parse(A.listExports()||'[]'); }catch(e){ arr=[]; }
+  if(!arr.length){ box.innerHTML='<div class="pvfnone">这个文件夹里还没有导出过 PDF</div>'; return; }
+  box.innerHTML=arr.map(function(f){
+    return '<div class="pvf"><div class="pvf-m"><div class="pvf-n">'+esc(f.n)+'</div>'
+      +'<div class="pvf-s">'+esc(f.s||'')+(f.t?' · '+esc(f.t):'')+'</div></div>'
+      +'<button class="pvf-d" data-pvdel="'+esc(f.n)+'">删除</button></div>';
+  }).join('');
+}
+function openExportPreview(){
   var D=planData();
   if(!D) return;
   if(!LIC.isPro()){
@@ -2222,19 +3425,101 @@ function exportPlan(){
       +'<button class="chip" data-golic="1" style="background:#1B3F8F;color:#fff;border-color:#1B3F8F">去输入授权码</button></div>');
     return;
   }
+  var A=appBridge();
+  var dirTxt=A?(appExportDir()||'还没选文件夹（点右边「选择」）'):'浏览器下载目录';
+  var h='<h3>导出前预览</h3>'
+   +'<div class="pvnote">下面是导出的 A4 表格实际内容，共 <b>'+D.pick.length+'</b> 条志愿。看完没问题点底部「确认导出」。</div>'
+   +'<div class="pvbox" id="pvBox"><div class="pvfit" id="pvFit"><div class="pvscale" id="pvScale">'+planDocHTML(D)+'</div></div></div>'
+   +'<div class="pvdir"><span class="dl">保存到</span><span class="dp" id="pvDirTxt">'+esc(dirTxt)+'</span>'
+   +(A?'<span class="dx" data-pvdir="1">选择</span>':'')+'</div>'
+   +'<div class="pvacts"><button class="expb" data-pvcancel="1">取消</button>'
+   +'<button class="expb pri" data-pvgo="1">确认导出 PDF</button></div>';
+  if(A){
+    h+='<div class="pvfl"><div class="pvft"><span>已导出的文件</span><span class="pvr" data-pvrefresh="1">刷新</span></div>'
+      +'<div id="pvFiles"></div>'
+      +'<div class="pvtip">列表直接读手机里的这个文件夹，你在系统「文件管理」里删掉的，这里刷新后也会同步消失；点「删除」会连手机里的原文件一起删。</div></div>';
+  }
+  openSheet(h);
+  setTimeout(fitPreview,60);
+  window.onresize=function(){ fitPreview(); };
+  if(A) renderExportFiles();
+}
+window.__onExportDir=function(label){
+  var e=document.getElementById('pvDirTxt'); if(e) e.textContent=label||'未选择';
+  toastMsg('保存位置：'+(label||'未选择'));
+  if(window.__pvPendingExport){ window.__pvPendingExport=false; setTimeout(doExportPdf,220); }
+};
+function buildPdf(el){
+  return ensurePdfLibs().then(function(){
+    return html2canvas(el,{scale:1.8,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  }).then(function(canvas){
+    _wm(canvas);
+    var JsPDF=window.jspdf.jsPDF;
+    var pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+    var PW=210,PH=297,M=10,CW=PW-M*2,CH=PH-M*2;
+    var mmPerPx=CW/canvas.width;
+    var pagePx=Math.floor(CH/mmPerPx);
+    var ratio=canvas.height/(el.offsetHeight||canvas.height);
+    var bounds=[], nodes=el.querySelectorAll('tr.prow,tr.pgap,tr.pth,.pnote,.pfoot');
+    for(var i=0;i<nodes.length;i++) bounds.push(Math.round((nodes[i].offsetTop+nodes[i].offsetHeight)*ratio));
+    bounds.sort(function(a,b){return a-b;});
+    function snap(target,minY){
+      var best=0;
+      for(var i=0;i<bounds.length;i++){ var b=bounds[i]; if(b>target) break; if(b>minY+pagePx*0.55) best=b; }
+      return best||target;
+    }
+    var y=0,first=true,guard=0;
+    while(y<canvas.height-2 && guard++<40){
+      var end=Math.min(y+pagePx,canvas.height);
+      if(end<canvas.height) end=snap(end,y);
+      var hh=end-y;
+      var cv=document.createElement('canvas');
+      cv.width=canvas.width; cv.height=hh;
+      cv.getContext('2d').drawImage(canvas,0,y,canvas.width,hh,0,0,canvas.width,hh);
+      if(!first) pdf.addPage();
+      pdf.addImage(cv.toDataURL('image/jpeg',0.88),'JPEG',M,M,CW,hh*mmPerPx,undefined,'FAST');
+      first=false; y=end;
+    }
+    var n=pdf.getNumberOfPages();
+    for(var p=1;p<=n;p++){ pdf.setPage(p); pdf.setFontSize(8); pdf.setTextColor(150); pdf.text(p+' / '+n,PW/2,PH-4,{align:'center'}); }
+    return pdf;
+  });
+}
+function doExportPdf(){
+  var D=planData(); if(!D) return;
+  var A=appBridge();
+  if(A && !appExportDir()){
+    window.__pvPendingExport=true;
+    setTimeout(function(){ window.__pvPendingExport=false; },15000);
+    try{ A.pickExportDir(); }catch(e){}
+    toastMsg('先选一个保存文件夹，选好就自动导出');
+    return;
+  }
+  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
   var el=document.getElementById('printview');
   el.innerHTML=planDocHTML(D);
   document.body.classList.add('printing');
-  var title=('广东3+证书-'+st.year+'-'+(st.major||dirLabel()||'全部专业')+'-'+cityLabel()+'-报考指引').replace(/[\\\/:*?"<>|\s]/g,'');
-  try{
-    if(window.Android && window.Android.printPage){
-      window.Android.printPage(title);
+  _pdfTip('正在生成 PDF…',true);
+  buildPdf(el.querySelector('.pdoc')).then(function(pdf){
+    if(A){
+      var data=pdf.output('datauristring');
+      var b64=data.substring(data.indexOf(',')+1);
+      var r='err';
+      try{ r=A.savePdf(title+'.pdf', b64); }catch(e){ r='err:'+e; }
+      window.__printDone();
+      if(r && r.indexOf('ok')===0){ _pdfTip('已导出：'+title+'.pdf'); renderExportFiles(); }
+      else{ _pdfTip('导出失败：'+(r||'未知错误')); }
     }else{
-      // 网页版：前端直接生成 PDF 文件并下载
-      webExportPdf(title);
+      pdf.save(title+'.pdf');
+      window.__printDone();
+      _pdfTip('PDF 已下载（'+pdf.getNumberOfPages()+' 页）');
     }
-  }catch(e){}
+  }).catch(function(){
+    window.__printDone();
+    _pdfTip('生成失败，可试试浏览器「打印 → 另存为 PDF」');
+  });
 }
+function exportPlan(){ openExportPreview(); }
 
 /* ---------- 水印 / 长图 ---------- */
 function _wm(cv){
@@ -2320,8 +3605,9 @@ var _pdfLibs=null;
 function ensurePdfLibs(){
   if(window.html2canvas && window.jspdf) return Promise.resolve();
   if(_pdfLibs) return _pdfLibs;
-  _pdfLibs=_ldjs('https://xinyu828.asia/lib/html2canvas.min.js')
-    .then(function(){ return _ldjs('https://xinyu828.asia/lib/jspdf.umd.min.js'); })
+  var _lb=(window.Android?'file:///android_asset/lib/':'https://xinyu828.asia/lib/');
+  _pdfLibs=_ldjs(_lb+'html2canvas.min.js')
+    .then(function(){ return _ldjs(_lb+'jspdf.umd.min.js'); })
     .catch(function(e){ _pdfLibs=null; throw e; });
   return _pdfLibs;
 }
@@ -2419,12 +3705,15 @@ function rankRows(){
   if(!arr.length) return '<div class="empty">没有符合条件的院校</div>';
   return arr.map(function(x,i){
     var bcls=i===0?'rkbadge t1':i===1?'rkbadge t2':i===2?'rkbadge t3':(x.t==='民办'?'rkbadge mb':'rkbadge');
-    return '<div class="row" data-code="'+x.code+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+    return '<div class="row rankrow" data-code="'+x.code+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+      +'<div class="rowtop">'
       +'<div class="'+bcls+'">'+(i+1)+'</div>'
       +'<div class="rowmain"><div class="n">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'">'+x.t+'</span></div>'
       +'<div class="m">'+x.gt+' 个专业组 · 排位 '+fmt(x.rank)+'</div></div>'
       +'<div class="rowright"><div class="sc" style="font-size:19px">'+x.min+'</div>'
-      +'<div style="margin-top:2px">'+spark(trend(x.code),92,34)+'</div></div>'
+      +'<div class="rk">最低投档分</div></div>'
+      +'</div>'
+      +'<div class="spkbox">'+sparkFit(trend(x.code),96)+'</div>'
     +'</div>';
   }).join('');
 }
@@ -2750,7 +4039,7 @@ function bkRowHTML(r,comp,noName){
   return '<div class="row" data-bk="'+esc(r.s)+'|'+esc(r.m)+'">'
     +'<div class="rowmain">'+(noName?'':'<div class="n">'+esc(r.s)+'<span class="tag '+(r.t==='公办'?'g':'m')+'">'+r.t+'</span></div>')
     +'<div class="m"'+(noName?' style="font-size:14px;font-weight:700;color:#1a2333;margin-top:0"':'')+'>'+esc(r.m)+'</div>'+tags
-    +'<div style="margin-top:5px">'+spark(r.y,100,38,'#c4b1f0')+'</div></div>'
+    +'<div class="spkbox">'+sparkFit(r.y,92,'#b39cf0',1)+'</div></div>'
     +'<div class="rowright"><div class="sc" style="color:#5a35b0">'+(r.v==null?'—':r.v)+'</div>'
     +'<div class="rk">合成总分</div><div class="dft '+dcls+'">'+dtxt+'</div></div>'
   +'</div>';
@@ -2889,13 +4178,13 @@ function viewMajor(){
     h+='<div class="card" style="padding:13px 14px">'
       +'<div class="cathead" data-cat="'+esc(c)+'"><span class="catname">'+esc(c)+'</span>'
       +(cert?'<span class="certtag">需对口证书</span>':'')
-      +'<span class="cnt" style="margin-left:auto;color:#8d97a9;font-size:12px">'+arr.length+' 个专业 '+(open?'▾':'▸')+'</span></div>';
-    if(open){
-      h+='<div class="chips">'+arr.map(function(x){
+      +'<span class="cnt" style="margin-left:auto;color:#8d97a9;font-size:12px">'+arr.length+' 个专业 <span class="arw">'+(open?'▾':'▸')+'</span></span></div>';
+    h+='<div class="catbody"'+(open?'':' style="display:none"')+'>'
+      +'<div class="chips">'+arr.map(function(x){
         return '<span class="chip" data-major="'+esc(x.n)+'">'+esc(x.n)+'<i>'+x.c+'</i></span>';
-      }).join('')+'</div>';
-      if(cert) h+='<div class="muted" style="margin-top:8px;font-size:11px">需 '+cert+'</div>';
-    }
+      }).join('')+'</div>'
+      +(cert?'<div class="muted" style="margin-top:8px;font-size:11px">需 '+cert+'</div>':'')
+      +'</div>';
     h+='</div>';
   });
   return h;
@@ -3138,9 +4427,10 @@ function licCardHTML(){
   var act=!!(stt&&stt.active);
   var h='<div class="card" id="liccard"><h2>授权码</h2>';
   if(act){
-    h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+'，完整功能已开放'))
+    h+='<div class="licon">'+(stt.forever?'永久授权，完整功能已开放':('有效期至 '+stt.exp+' 00:00，完整功能已开放'))
       +'</div>'
       +'<div class="note" style="margin-top:9px">完整 35 条志愿方案 + 导出 A4 PDF 志愿表。</div>'
+      +(stt.atStr?('<div class="note" style="margin-top:6px;font-size:11.5px;opacity:.75">激活时间 '+stt.atStr+'</div>'):'')
       +'<button class="licghost" data-licclr="1" style="margin-top:12px">清除授权码</button>';
   }else{
     h+='<div class="note">不填也能用：查分数、看冲/稳/保、院校详情、五年分数全都开放。授权码只解锁「完整 35 条方案」与「导出 PDF」。</div>'
@@ -3342,7 +4632,7 @@ function applyRedeem(code, plan, cached){
   var pc=PLAN_DAYS[plan]||{name:''};
   openSheet('<h3>领取成功</h3><div class="note" style="margin-top:12px;line-height:1.9">'
     +'套餐：<b>'+(pc.name||'')+'</b><br>'
-    +(r.forever?'有效期：<b>永久</b>':('有效期至：<b>'+r.exp+'</b>'))
+    +(r.forever?'有效期：<b>永久</b>':('有效期至：<b>'+r.exp+' 00:00</b>'))
     +'<br><br>完整方案与 PDF 导出已解锁。这张授权码以后重装也能继续用，建议截图保存：<br>'
     +'<b style="font-size:15px;letter-spacing:1px">'+esc(code)+'</b></div>'
     +'<div class="btnline"><button class="pri" data-copy="'+esc(code)+'">复制授权码</button></div>');
@@ -3366,7 +4656,7 @@ function openBuy(){
   try{ var r=LIC.status(); act=!!(r&&r.active); }catch(e){}
   if(act){
     var r0=LIC.status();
-    openSheet('<h3>你已经激活</h3><div class="note" style="margin-top:10px">'+(r0.forever?'永久授权，无需再买。':('有效期至 '+r0.exp+'。'))+'</div>');
+    openSheet('<h3>你已经激活</h3><div class="note" style="margin-top:10px">'+(r0.forever?'永久授权，无需再买。':('有效期至 '+r0.exp+' 00:00。'))+'</div>');
     return;
   }
   var h='<h3>获取授权码</h3>';
@@ -3441,7 +4731,7 @@ function licActivate(){
   function done(msgExtra){
     render();
     openSheet('<h3>激活成功</h3><div class="note" style="margin-top:10px;line-height:1.8">'
-      +(r.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+r.exp+'</b>。'))
+      +(r.forever?'永久授权，完整功能已开放。':('有效期至 <b>'+r.exp+' 00:00</b>。'))
       +(msgExtra?('<br>'+msgExtra):'')
       +'<br><br>现在可以看完整方案、导出 PDF 了。</div>');
   }
@@ -3449,7 +4739,7 @@ function licActivate(){
   openSheet('<h3>正在核对</h3><div class="note" style="margin-top:10px">正在确认这张授权码是否已被其他设备使用…</div>');
   apiPost('/api/activate',{ deviceId:devId(), code:v }, function(d){
     if(d && d.ok){
-      done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 到期。'));
+      done(d.forever?'已绑定到本机，永久有效。':('已绑定到本机，'+(d.exp||r.exp)+' 00:00 到期。'));
       return;
     }
     if(d && d.used){
@@ -3570,8 +4860,8 @@ function campusBanner(code){
 function clbList(code){
   var c=campusOf(code); if(!c) return [];
   var arr=[];
-  (c.photos||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
-  (c.env||[]).forEach(function(p){ arr.push({u:p.u,t:p.t||''}); });
+  (c.photos||[]).forEach(function(p){ if(typeof p==='string'){ arr.push({u:p,t:''}); } else { arr.push({u:(p&&(p.u||p.f))||'',t:(p&&p.t)||''}); } });
+  (c.env||[]).forEach(function(p){ if(typeof p==='string'){ arr.push({u:p,t:''}); } else { arr.push({u:(p&&(p.u||p.f))||'',t:(p&&p.t)||''}); } });
   return arr;
 }
 function clbOpen(code, idx){
@@ -3681,8 +4971,10 @@ function campusHTML(code){
     var o=label?'<div class="ck" style="margin:12px 0 6px">'+label+'</div>':'';
     o+='<div class="cstrip">'+arr.map(function(p,i){
       var gi=(offset||0)+i;
-      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+p.u+'" alt="" loading="lazy">'
-        +'<span class="czoom">⤢</span><figcaption>'+esc(p.t||'')+'</figcaption></figure>';
+      var pu=(typeof p==='string')?p:((p&&(p.u||p.f))||'');
+      var pt=(typeof p==='string')?'':((p&&p.t)||'');
+      return '<figure class="cph" onclick="clbOpen(\''+code+'\','+gi+')"><img src="'+(window.IMGBASE||'')+pu+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+        +'<span class="czoom">⤢</span><figcaption>'+esc(pt)+'</figcaption></figure>';
     }).join('')+'</div>';
     return o;
   }
@@ -3857,6 +5149,7 @@ function animateCharts(){
 }
 function render(keepY){
   renderYears();
+  var _yb=document.getElementById('yrbar'); if(_yb) _yb.classList.toggle('hide', st.view==='about'||st.view==='data');
   var h='';
   if(st.view==='zk') h=viewZK();
   else if(st.view==='major') h=viewMajor();
@@ -3865,11 +5158,11 @@ function render(keepY){
   else if(st.view==='data') h=viewData();
   else h=viewAbout();
   var _vchg=(_lastView!==st.view || _lastYear!==st.year);
-  app.innerHTML=h;
+  app.innerHTML=subTabsHTML()+h;
   _lastView=st.view; _lastYear=st.year;
   if(_vchg){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   animateCharts();
-  document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===st.view); });
+  document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===topOf(st.view)); });
   var bdn=document.getElementById('upbadge'); if(bdn) bdn.classList.toggle('on',!!newerEx());
   if(st.view==='zk') refreshRes();
   if(st.view==='major'){ var mq=document.getElementById('mqIn'); if(mq) mq.addEventListener('input',function(){ st.mq=this.value; render(); setTimeout(function(){ var e=document.getElementById('mqIn'); if(e){ e.focus(); e.setSelectionRange(e.value.length,e.value.length);} },0); }); }
@@ -3951,6 +5244,8 @@ app.addEventListener('click',function(e){
   if(cp0){ copyText(cp0.dataset.copy); return; }
   var lock0=t.closest('.blurme');
   if(lock0){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
+  var cxt=t.closest('.cxhead');
+  if(cxt){ cxt.parentNode.classList.toggle('open'); return; }
   var qb=t.closest('[data-q]');
   if(qb){ st.score=parseInt(qb.dataset.q,10); render(); return; }
   var nb=t.closest('[data-n]');
@@ -4051,7 +5346,19 @@ app.addEventListener('click',function(e){
   var pm=t.closest('[data-pickmajor]');
   if(pm){ st.major=pm.dataset.pickmajor; saveState(); closeSheet(); st.view='zk'; render(); return; }
   var cb=t.closest('[data-cat]');
-  if(cb){ var cn=cb.dataset.cat; st.catOpen[cn]=!st.catOpen[cn]; rerenderAnchored('[data-cat="'+cn+'"]'); return; }
+  if(cb){
+    var cn=cb.dataset.cat;
+    var body=cb.parentNode.querySelector('.catbody');
+    if(body){
+      var opening=body.style.display==='none';
+      body.style.display=opening?'':'none';
+      var arw=cb.querySelector('.arw');
+      if(arw) arw.textContent=opening?'▾':'▸';
+    }
+    st.catOpen[cn]=!!(body&&body.style.display!=='none');
+    saveState();
+    return;
+  }
   var mb=t.closest('[data-more]');
   if(mb){
     var k=mb.dataset.more; st.open[k]=!st.open[k];
@@ -4086,6 +5393,32 @@ app.addEventListener('click',function(e){
 });
 sheet.addEventListener('click',function(e){
   var t=e.target;
+  var scx=t.closest('.cxhead');
+  if(scx){
+    if(scx.closest('.blurme')){ toastMsg('免费版每组只见前 3 条，输入授权码解锁全部'); return; }
+    scx.parentNode.classList.toggle('open'); return;
+  }
+  var pvgo=t.closest('[data-pvgo]');
+  if(pvgo){ doExportPdf(); return; }
+  var pvc=t.closest('[data-pvcancel]');
+  if(pvc){ closeSheet(); return; }
+  var pvdir=t.closest('[data-pvdir]');
+  if(pvdir){ var _A=appBridge(); if(_A){ try{ _A.pickExportDir(); }catch(e){} } else { toastMsg('网页版保存到浏览器下载目录'); } return; }
+  var pvrf=t.closest('[data-pvrefresh]');
+  if(pvrf){ renderExportFiles(); fitPreview(); toastMsg('已刷新'); return; }
+  var pvdl=t.closest('[data-pvdel]');
+  if(pvdl){
+    var _nm=pvdl.dataset.pvdel;
+    if(!pvdl.dataset.armed){
+      pvdl.dataset.armed='1'; pvdl.textContent='确认删除？';
+      setTimeout(function(){ try{ pvdl.dataset.armed=''; pvdl.textContent='删除'; }catch(e){} },4000);
+      return;
+    }
+    var _B=appBridge(), _rr='err';
+    if(_B){ try{ _rr=_B.deleteExport(_nm); }catch(e){} }
+    toastMsg(_rr==='ok'?'已删除，手机存储里的文件也删掉了':'删除失败');
+    renderExportFiles(); return;
+  }
   var cp1=t.closest('[data-copy]');
   if(cp1){ copyText(cp1.dataset.copy); return; }
   var ssv=t.closest('[data-srvset]');
@@ -4201,9 +5534,19 @@ document.getElementById('years').addEventListener('click',function(e){
   var b=e.target.closest('button[data-y]'); if(!b) return;
   st.year=b.dataset.y; render();
 });
+document.getElementById('app').addEventListener('click',function(e){
+  var b=e.target.closest('.subtabs button[data-v]'); if(!b) return;
+  st.view=b.dataset.v; render();
+  if(st.view==='about' && !UPD.checked && !UPD.busy) checkUpdate(false);
+});
 document.getElementById('nav').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b) return;
-  st.view=b.dataset.v; render();
+  var v=b.dataset.v;
+  if(v===topOf(st.view)){ try{window.scrollTo({top:0,behavior:'smooth'});}catch(err){window.scrollTo(0,0);} return; }
+  if(v==='sch'){ if(st.view!=='rank'&&st.view!=='major'&&st.view!=='bk') st.view='rank'; }
+  else if(v==='more'){ if(st.view!=='data'&&st.view!=='about') st.view='data'; }
+  else st.view=v;
+  render();
   if(st.view==='about' && !UPD.checked && !UPD.busy) checkUpdate(false);
 });
 var upb=document.getElementById('upbtn');

@@ -1,23 +1,22 @@
 {
- "name": "广东3+证书分数线定位",
- "package": "com.gdzk.score",
- "versionName": "7.2",
- "versionCode": 66,
- "minSdk": 21,
- "targetSdk": 34,
- "apk": "gdzk-score-latest.apk",
- "size": 181253,
- "updatedAt": "2026-12-16",
- "note": "云端界面热更新 + 走势图坐标轴 + 校情 15 所",
- "apkUrl": "https://aka.doubaocdn.com/s/Zm2AYxmBPS",
- "force": false,
- "forceBelow": 40,
- "changelog": [
-  "新增云端热更新：以后小改界面不用重装 APK，打开 App 自动拉取新界面",
-  "所有走势图都加了坐标轴：纵轴标最低投档分高低，横轴标 22 年→26 年，一看就懂",
-  "校情档案扩到 15 所，新增广州城市、珠海城市、佛山职院、广州民航（含宿舍图与校园图）",
-  "详情页「专业目录」提示跟随所选年份，选 2025 就显示 2025 年",
-  "方案页底部常驻「导出 PDF / 存成长图」，都带水印和仅供参考",
-  "生成器 v3.4：使用记录分组、重复姓名与电话预警"
- ]
+  "name": "广东3+证书分数线定位",
+  "package": "com.gdzk.score",
+  "versionName": "7.10",
+  "versionCode": 74,
+  "minSdk": 21,
+  "targetSdk": 34,
+  "apk": "gdzk-score-latest.apk",
+  "size": 382105,
+  "updatedAt": "2026-12-16",
+  "note": "导出改成先预览再导出；可选手机文件夹保存；已导出 PDF 列表可删除",
+  "apkUrl": "https://aka.doubaocdn.com/s/SIilVXY3sd",
+  "force": false,
+  "forceBelow": 40,
+  "changelog": [
+    "点击「导出 A4 PDF」先看预览，确认后再生成文件",
+    "可选手机里的任意文件夹保存（系统目录选择器），记住上次选择",
+    "预览页列出该文件夹已导出的 PDF，可删除，且会连手机里的原文件一起删",
+    "在系统文件管理里删掉的，列表刷新后同步消失",
+    "导出在本地完成，不经过系统打印，文件名沿用「广东3+证书-2026-…-报考指引」"
+  ]
 }

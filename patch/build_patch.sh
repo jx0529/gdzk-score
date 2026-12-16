@@ -1,11 +1,11 @@
 #!/bin/bash
 # 生成界面热更新补丁：只含 assets 里的界面文件，不含 APK
-# 用法：./patch/build_patch.sh 6602 "这次改了什么"
+# 用法：./patch/build_patch.sh 6602 "这次改了什么" [base版本号，默认当前 versionCode]
 set -e
 cd "$(dirname "$0")/.."
 V="${1:?需要补丁号，例如 6602}"
 NOTE="${2:-界面优化}"
-CODE=$(grep -o 'android:versionCode="[0-9]*"' app/AndroidManifest.xml | grep -o '[0-9]*')
+CODE="${3:-$(grep -o 'android:versionCode="[0-9]*"' app/AndroidManifest.xml | grep -o '[0-9]*')}"
 TMP=$(mktemp -d)
 cp app/assets/index.html app/assets/account.js app/assets/license.js app/assets/campus.js app/assets/data.js "$TMP"/
 ( cd "$TMP" && zip -q -9 "../patch_v$V.zip" index.html account.js license.js campus.js data.js ) || ( cd "$TMP" && python3 -c "

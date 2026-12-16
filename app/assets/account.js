@@ -109,7 +109,7 @@
     + 'cursor:pointer;z-index:5;overflow:hidden;padding:0}'
     + '#acPill.wide{width:auto;padding:2px 3px 2px 12px;border-radius:19px;font-size:12px;gap:7px;max-width:78vw}'
     + '#acPill em.acg{display:none!important}'
-    + '.gzgreet{font-size:12.5px;color:#8a94a8;font-weight:600;margin:0 0 9px;padding:0 3px}'
+    + '.acgreet{position:absolute;right:98px;top:19px;font-size:11.5px;color:rgba(255,255,255,.88);font-weight:600;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;text-align:right}'
     + '#acPill img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block;flex:0 0 auto}'
     + '#acPill .acini{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);display:flex;'
     + 'align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:0 0 auto}'
@@ -189,14 +189,14 @@
   }
   /* 头部问候：某某某同学，你好 */
   function paintGreet() {
-    var app = document.getElementById('app');
-    if (!app) return;
+    var hd = document.querySelector('header');
+    if (!hd) return;
     var el = document.getElementById('acGreet');
     if (!el) {
-      el = document.createElement('div');
+      el = document.createElement('span');
       el.id = 'acGreet';
-      el.className = 'gzgreet';
-      app.insertBefore(el, app.firstChild);
+      el.className = 'acgreet';
+      hd.appendChild(el);
     }
     var u = getUser() || {};
     var nm = String(u.name || '').trim();
@@ -411,7 +411,7 @@
     try {
       var st = window.LIC.status();
       if (st && st.active && st.code) {
-        post('/api/activate', { code: st.code, token: tk, deviceId: devId(), from: 'app' })
+        post('/api/activate', { code: st.code, token: tk, deviceId: devId(), devName: dname(), from: 'app' })
           .then(function (d) {
             if (d && d.code === 'BOUND_OTHER') {
               toast('这张卡绑在别的账号上，本机授权已收回');
@@ -430,7 +430,7 @@
       var tryNext = function () {
         if (i >= d.list.length) return;
         var c = d.list[i++];
-        post('/api/activate', { code: c.code, token: tk, deviceId: devId(), from: 'app' }).then(function (res) {
+        post('/api/activate', { code: c.code, token: tk, deviceId: devId(), devName: dname(), from: 'app' }).then(function (res) {
           if (res && res.code === 'BOUND_OTHER') { tryNext(); return; }
           var r = null;
           try { r = window.LIC.activate(c.code); } catch (e) { r = null; }

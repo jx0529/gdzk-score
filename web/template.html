@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b3f8f">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <title>3+证书 分数线定位</title>
 <style>
+:root{color-scheme:light only;}
+html{background:#eef2f8;}
+@media (prefers-color-scheme: dark){ html,body{background:#eef2f8 !important;} }
+
 :root{
   --bg:#f2f5fa; --card:#fff; --ink:#131a26; --sub:#6b7688; --line:#e9edf5;
   --pri:#2f5cf6; --deep:#1b3f8f;
@@ -1001,18 +1007,25 @@ function buildList(){
     var gmins=d.groups.map(function(g){return g[4];}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;});
     var eq0=(st.rank?scoreOfRank(st.year,st.rank):st.score);
     var pick=d.groups, noGrp=false;
+    var hlSet=null;
     if(st.major||dirActive()){
-      var dg=dirGroups(code), gAll=yearGM()[code];
+      var dg=dirGroups(code), _gm4=groupMapOf(code), gAll=_gm4?_gm4.g:null;
       var cov=gAll?Object.keys(gAll).length:0;
-      if(dg && dg.length){ pick=d.groups.filter(function(g){ return dg.indexOf(String(g[1]))>=0; }); }
+      var partial=!!(dg&&dg.length&&cov<d.gt);   /* 组↔专业只收录了部分组 */
+      if(dg && dg.length){
+        hlSet=dg;
+        if(!partial) pick=d.groups.filter(function(g){ return dg.indexOf(String(g[1]))>=0; });
+        else { noGrp=true; ms='part'; }          /* 保留全部组，但不硬标“你要上的组” */
+      }
       else if(cov>=d.gt){ ms='miss'; noGrp=true; }
       else { ms='noData'; noGrp=true; }
     }
     var best=null;
-    pick.forEach(function(g){ if(g[4]==null) return; var dd=Math.abs(g[4]-eq0); if(!best||dd<best.dd) best={g:g,dd:dd}; });
+    var bestPool=(hlSet&&!noGrp)?pick.filter(function(g){ return hlSet.indexOf(String(g[1]))>=0; }):pick;
+    bestPool.forEach(function(g){ if(g[4]==null) return; var dd=Math.abs(g[4]-eq0); if(!best||dd<best.dd) best={g:g,dd:dd}; });
     out.push({code:code,name:sc.n,t:sc.t,min:d.min,rank:d.rank,gt:d.gt,plan:d.plan,ms:ms,
       gmin:gmins, g2:gmins.length>1?gmins[1]:null, gmax:gmins.length?gmins[gmins.length-1]:null,
-      bg:best?best.g[1]:null, bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank, noGrp:noGrp,
+      bg:(noGrp?null:(best?best.g[1]:null)), bmin:best?best.g[4]:d.min, brank:best?best.g[5]:d.rank, noGrp:noGrp,
       glo:gmins.length?gmins[0]:null, ghi:gmins.length?gmins[gmins.length-1]:null,
       lowGroup:(d.groups.filter(function(g){return g[4]===d.min;})[0]||[])[1]||null});
   });
@@ -1155,8 +1168,23 @@ function planData(){
     if(!cityHit(code)) return;
     if(st.major && (MJ[code]||[]).indexOf(st.major)<0) return;
     var ms=majState(code);
-    IX[st.year][code].groups.forEach(function(g){
-      groups.push({code:code,name:sc.n,t:sc.t,city:cityOf(code),g:g[1],plan:g[2],s:g[4],rk:g[5],ms:ms});
+    var wantG=!!(st.major||dirActive());
+    var dg=wantG?dirGroups(code):null;
+    var _mp2=wantG?groupMapOf(code):null;
+    var cov2=_mp2?Object.keys(_mp2.g).length:0;
+    var d=IX[st.year][code];
+    var partial=!!(dg&&dg.length&&cov2<(d.gt||99));
+    d.groups.forEach(function(g){
+      var gm=1;
+      if(wantG){
+        if(dg && dg.length){
+          gm = dg.indexOf(String(g[1]))>=0?1:(partial?-1:0);
+          if(gm===0) return;
+        }else{
+          gm=-1;   /* 组↔专业未收录，无法判断 */
+        }
+      }
+      groups.push({code:code,name:sc.n,t:sc.t,city:cityOf(code),g:g[1],plan:g[2],s:g[4],rk:g[5],ms:ms,gm:gm});
     });
   });
   var chong=[],wen=[],bao=[];
@@ -1250,7 +1278,7 @@ function planRowsHTML(D, mode, freeLimit){
       out+='<tr class="prow"><td class="pno">'+n+'</td><td class="psch">'
         +'<div class="sn">'+esc(x.name)+'<span class="tg '+(x.t==='公办'?'tg1':'tg2')+'">'+esc(x.t)+'</span>'
         +(x.ms==='ok'&&dirActive()?'<span class="tg tg3">名单确认</span>':'')+'</div>'
-        +'<div class="smeta">'+esc(x.city||'')+' · <b>'+x.g+' 组</b> · 计划 '+x.plan+' 人 · 最低分 <b>'+x.s+'</b> · 分差 <b class="'+(d!=null&&d<0?'neg':'pos')+'">'+dtxt+'</b></div>'
+        +'<div class="smeta">'+esc(x.city||'')+' · <b>'+x.g+' 组</b>'+(x.gm===-1?'（组未收录）':'')+' · 计划 '+x.plan+' 人 · 最低分 <b>'+x.s+'</b> · 分差 <b class="'+(d!=null&&d<0?'neg':'pos')+'">'+dtxt+'</b></div>'
         +(majTxt?'<div class="smtwo">'+majTxt+'</div>':'')
         +campusPrintLine(x.code)
         +(con.length?'<div class="scon">'+con.join('　')+'</div>':'')
@@ -1263,9 +1291,10 @@ function planRowsHTML(D, mode, freeLimit){
     }
     n++;
     var bl=(limit && n>limit) ? ' blurme' : '';
-    out+='<div class="planline'+bl+'" data-code="'+x.code+'" data-hl="'+x.g+'" data-from="plan"><span class="idx">'+n+'</span>'
+    out+='<div class="planline'+bl+'" data-code="'+x.code+'" data-hl="'+(x.gm===1?x.g:'')+'" data-from="plan"><span class="idx">'+n+'</span>'
       +'<span class="nm">'+esc(x.name)+'<span class="tag '+(x.t==='公办'?'g':'m')+'" style="margin-left:5px">'+x.t+'</span>'
-      +'<div class="muted" style="font-size:11px;font-weight:400">'+esc(x.city||'')+' · '+x.g+' 组 · 计划 '+x.plan+' 人</div>'
+      +'<div class="muted" style="font-size:11px;font-weight:400">'+esc(x.city||'')+' · '+x.g+' 组 · 计划 '+x.plan+' 人'
+      +(x.gm===-1?'<span style="color:#c07a12"> · 组未收录</span>':'')+'</div>'
       +majLine(x.code)+'</span>'
       +'<span class="sc">'+x.s+'</span>'
       +'<span class="ds" style="color:'+(d!=null&&d<0?'#e8890c':'#0f9d58')+'">'+dtxt+'</span></div>'
@@ -2244,11 +2273,20 @@ function dirMajors(code){
   if(!st.major && !dirActive()) return null;
   return codeMajors(code).filter(majHit);
 }
+/* 组↔专业映射：优先当年，缺则回退到其他年份（目前 2026 覆盖 65 所），并标记 approx */
+function groupMapOf(code){
+  var y=st.year, all=DATA.gmy||{};
+  var g=all[y]&&all[y][code];
+  if(g) return {g:g,src:y,approx:false};
+  var ys=Object.keys(all).sort().reverse();
+  for(var i=0;i<ys.length;i++){ var gg=(all[ys[i]]||{})[code]; if(gg) return {g:gg,src:ys[i],approx:true}; }
+  return null;
+}
 /* 该校符合当前专业筛选的专业组号；返回 null 表示组↔专业数据未收录 */
 function dirGroups(code){
   if(!st.major && !dirActive()) return null;
-  var g=yearGM()[code]; if(!g) return null;
-  var ok=[];
+  var mp=groupMapOf(code); if(!mp) return null;
+  var g=mp.g, ok=[];
   Object.keys(g).forEach(function(k){ var names=g[k]||[]; if(names.some(majHit)) ok.push(k); });
   return ok;
 }
@@ -2916,12 +2954,31 @@ function webEntryOpen(u){
 }
 
 /* 网页版：提供安卓安装包下载，并说明苹果不支持 */
+var DLVER={name:'7.18',code:82,size:402647,at:'2026-12-16'};
+function dlVerText(){
+  return '当前版本 v'+DLVER.name
+    +(DLVER.size?(' · '+Math.round(DLVER.size/1024)+' KB'):'')
+    +(DLVER.at?(' · 更新于 '+DLVER.at):'');
+}
+function fillDlVer(){
+  try{
+    fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+      if(!d||!d.versionName) return;
+      DLVER.name=d.versionName; DLVER.size=d.size||0;
+      DLVER.at=(d.updatedAt||'').slice(0,10)||DLVER.at;
+      var el=document.getElementById('dlver'); if(el) el.textContent=dlVerText();
+      var a=document.getElementById('dlbtn'); if(a&&d.apkUrl) a.href=d.apkUrl;
+    }).catch(function(){});
+  }catch(e){}
+}
 function dlCardHTML(){
-  var url='https://aka.doubaocdn.com/s/UkhjibXIy2';
+  var url='https://xinyu828.asia/gdzk-score-latest.apk';
   return '<div class="card"><h2>下载安卓版 App</h2>'
-    +'<a href="'+url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;'
+    +'<a id="dlbtn" href="'+url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;'
     +'background:linear-gradient(135deg,#2f5cf6,#4a7cff);color:#fff;padding:13px 0;border-radius:12px;'
-    +'font-size:15px;font-weight:800;margin:2px 0 12px;box-shadow:0 8px 20px rgba(47,92,246,.28)">下载安卓安装包</a>'
+    +'font-size:15px;font-weight:800;margin:2px 0 6px;box-shadow:0 8px 20px rgba(47,92,246,.28)">下载安卓安装包</a>'
+    +'<div style="text-align:center;font-size:11.5px;color:#7b889c;margin:0 0 12px" id="dlver">'+dlVerText()+'</div>'
+    +'<div class="note" style="font-size:11.5px;opacity:.8;margin-bottom:10px">安卓 7.0 及以上；装到手机上可离线查数据、卡密存本机、导出 PDF。</div>'
     +'<div class="note" style="line-height:1.85">'
     +'<b>安卓手机 / 平板</b>：下载后点开安装即可（系统可能提示「未知来源」，允许一次就行）。'
     +'App 能离线查数据、卡密存在本机、可导出 PDF，比网页版稳。<br><br>'
@@ -3148,7 +3205,10 @@ function infoHTML(code,kind){
 }
 function majorsHTML(code){
   var list=yearMJ()[code]; if(!list||!list.length) return '';
-  var h='<div class="muted" style="margin:18px 0 0">'+st.year+' 年招生专业（'+list.length+' 个）· 点专业可查同名专业院校</div><div class="chips" id="chipBox">';
+  var hasGrp=!!groupMapOf(code);
+  var h='<div class="muted" style="margin:18px 0 0">'+st.year+' 年招生专业（'+list.length+' 个）'
+    +(hasGrp?'': '<span style="color:#c07a12">· 该校未细分到组，以下是全部专业</span>')
+    +' · 点专业可查同名专业院校</div><div class="chips" id="chipBox">';
   list.slice(0,14).forEach(function(m){
     h+='<span class="chip" data-major="'+esc(m)+'">'+esc(m)+'</span>';
   });
@@ -3158,7 +3218,8 @@ function majorsHTML(code){
 }
 function gmLine(code,grp){
   var k=String(grp);
-  var GN=yearGN()[code]||{}, GM=yearGM()[code]||{};
+  var _mp=groupMapOf(code)||{g:{}};
+  var GN=yearGN()[code]||{}, GM=_mp.g||{};
   var gn=GN[k], gm=GM[k];
   var SRC=yearGSRC()[code]||{}, src=String(SRC[k]||'');
   if(!gn && (!gm||!gm.length)) return '<span class="pmj">该组专业明细暂未收录 · 请查看 '+st.year+' 年《招生专业目录》</span>';
@@ -3167,7 +3228,8 @@ function gmLine(code,grp){
   var max=8;
   var t=gm.slice(0,max).map(esc).join('、');
   if(gm.length>max) t+=' 等 '+gm.length+' 个';
-  return pre + '含 ' + t + (src==='1' ? '<span style="color:#6b9c6b">（学校官网计划表）</span>' : '<span style="color:#a0a8b8">（征集志愿公布，非全组）</span>');
+  var apx=_mp.approx?('<span style="color:#c07a12">（按 '+_mp.src+' 年组设置，仅供参考）</span>'):'';
+  return pre + '含 ' + t + (src==='1' ? '<span style="color:#6b9c6b">（学校官网计划表）</span>' : '<span style="color:#a0a8b8">（征集志愿公布，非全组）</span>') + apx;
 }
 function openSchool(code, hl, from){
   var sc=S[code], d=IX[st.year][code];
@@ -3205,6 +3267,9 @@ function openSchool(code, hl, from){
       h+='<div class="hlnote">已标出你要上的 <b>'+hg[1]+' 组</b>：'+st.year+' 年最低 <b>'+hg[4]+' 分</b> / 排位 <b>'+fmt(hg[5])+'</b>'
         +(st.major?('（按「'+esc(st.major)+'」所在组匹配）'):(dirActive()?('（按当前方向筛选的组匹配）'):''))+'</div>';
     }
+  }
+  if(!hl && (st.major||dirActive()) && !groupMapOf(code)){
+    h+='<div class="warnbox">该校 '+st.year+' 年的「专业组 ↔ 专业」对应关系还没收录，所以<b>无法判断哪个组属于「'+esc(st.major||dirLabel())+'」</b>。下面按分数列出全部 '+(d.gt||d.groups.length)+' 个组，具体哪个组收你这类专业，请对照当年《招生专业目录》。</div>';
   }
   h+='<div class="muted" style="margin:16px 0 2px">'+st.year+' 年各专业组投档情况（按分数排序）</div>';
   h+='<div class="grow" style="border-bottom:1px solid #eef2f9;padding:6px 0"><span class="g" style="font-size:11px;color:#8d97a9">专业组</span><span class="p" style="font-size:11px">计划 / 投档 / 满档</span><span class="s" style="font-size:11px;color:#8d97a9">最低分</span><span class="r" style="font-size:11px">最低排位</span></div>';
@@ -3302,6 +3367,7 @@ function render(keepY){
   document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===topOf(st.view)); });
   var bdn=document.getElementById('upbadge'); if(bdn) bdn.classList.toggle('on',!!newerEx());
   if(st.view==='zk') refreshRes();
+  if(st.view==='about'){ setTimeout(fillDlVer,0); }
   if(st.view==='major'){ var mq=document.getElementById('mqIn'); if(mq) mq.addEventListener('input',function(){ st.mq=this.value; render(); setTimeout(function(){ var e=document.getElementById('mqIn'); if(e){ e.focus(); e.setSelectionRange(e.value.length,e.value.length);} },0); }); }
   bindView();
   saveState();

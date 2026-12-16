@@ -1,20 +1,20 @@
 {
   "name": "广东3+证书分数线定位",
   "package": "com.gdzk.score",
-  "versionName": "7.18",
-  "versionCode": 82,
+  "versionName": "7.19",
+  "versionCode": 83,
   "minSdk": 21,
   "targetSdk": 34,
   "apk": "gdzk-score-latest.apk",
   "size": 402647,
   "updatedAt": "2026-12-16",
-  "note": "次卡授权上线（永久/自定天数/次卡），刷新授权即刻生效",
+  "note": "去掉手动同步授权码，App 与网页版登录同一账号即自动同步",
   "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
   "force": false,
   "forceBelow": 40,
   "changelog": [
-    "次卡上线：一张卡按次数用（如 20 次卡用 20 次完整方案），永久 / 自定义天数 / 次卡三种都支持",
-    "授权码页点「刷新授权」立刻去云端查询并开通，不用等一分钟",
-    "网页版登录不再把手机 App 挤下线，两端各留一台设备"
+    "授权码不用再手动同步：App 和网页版登录同一个账号，授权状态自动同步",
+    "说明页去掉「同步授权码到网页版」按钮，只保留「打开网页版」",
+    "根域名 xinyu828.asia 首页换成最新版，下载按钮给最新安装包并显示版本号"
   ]
 }

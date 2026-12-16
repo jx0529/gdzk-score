@@ -3043,17 +3043,11 @@ function licClear(){
 
 /* 网页版入口 */
 function webEntryHTML(){
-  var code='';
-  try{ var stt=LIC.status?LIC.status():null; code=(stt&&stt.code)||''; }catch(e){}
   var home='https://xinyu828.asia/';
-  var sync=home+(code?('#lic='+encodeURIComponent(code)):'');
   var h='<div class="card"><h2>网页版（不用装 App）</h2><div class="note">'
     +'手机浏览器打开 <b>xinyu828.asia</b> 就能用，界面和这里一样，数据和 App 同源更新。'
+    +'登录同一账号后授权状态自动同步，不用重复输入。'
     +'</div><div class="btnline"><a class="pri" href="'+home+'">打开网页版</a></div>';
-  if(code){
-    h+='<div class="btnline" style="margin-top:8px"><a href="'+sync+'">同步授权码到网页版</a></div>'
-      +'<div class="muted" style="margin-top:6px;font-size:11.5px">点一下会带着你的授权码打开网页版，那边自动开通，不用再输一遍。</div>';
-  }
   h+='<div class="muted" style="margin-top:10px;font-size:11.5px">按钮没反应的话，长按下面这行复制，粘到浏览器打开：<br>'
     +'<span class="pick" style="-webkit-user-select:text;user-select:text">'+home.replace('https://','')+'</span></div>';
   return h+'</div>';
@@ -3063,12 +3057,6 @@ function webEntryTap(btn,u){
   btn.textContent='正在打开…';
   webEntryOpen(u);
   setTimeout(function(){ btn.textContent=old; },1500);
-}
-function syncLicToWeb(){
-  var stt=LIC.status?LIC.status():null;
-  var code=(stt&&stt.code)||'';
-  if(!code){ toastMsg('没读到本机授权码，请在网页版手动输入'); return; }
-  webEntryOpen('https://xinyu828.asia/#lic='+encodeURIComponent(code));
 }
 function webEntryOpen(u){
   u=String(u||'');

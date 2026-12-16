@@ -102,7 +102,13 @@
       localStorage.setItem(TK, tk); localStorage.setItem(UK, JSON.stringify(user));
     } catch (e) {}
   }
-  function clearLogin() { try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {} }
+  function clearLogin() {
+    /* 授权跟着账号走：退出登录即失效，重新登录后再按手机号取回 */
+    try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
+    try { localStorage.removeItem('gzw_tk'); } catch (e1) {}
+    try { localStorage.removeItem('gzw_lic_owner'); } catch (e2) {}
+    try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {}
+  }
 
 
   /* ---------------- 4. 样式 ---------------- */

@@ -32,6 +32,10 @@
     } catch (e) {}
   }
   function clearLogin() {
+    /* 授权跟着账号走：退出登录就一起收回，换谁的号就用谁名下的卡 */
+    try { if (window.LIC && LIC.clear) LIC.clear(); } catch (e0) {}
+    try { localStorage.removeItem('gdzk_tk'); } catch (e1) {}
+    try { localStorage.removeItem('gdzk_lic_owner'); } catch (e2) {}
     try { localStorage.removeItem(TK); localStorage.removeItem(UK); } catch (e) {}
   }
   function bridge() {

@@ -1017,7 +1017,7 @@ function spark(vals,w,h,color){
 }
 
 /* ---------- 一级导航归属与二级选项卡 ---------- */
-function topOf(v){ if(v==='zk') return 'zk'; if(v==='data'||v==='about'||v==='inv') return 'more'; return 'sch'; }
+function topOf(v){ if(v==='zk') return 'zk'; if(v==='czsch') return 'sch'; if(v==='data'||v==='about'||v==='inv') return 'more'; return 'sch'; }
 function subTabsHTML(){
   var v=st.view, its=null;
   if(v==='rank'||v==='major'||v==='bk') its=[['rank','排名'],['major','专业'],['bk','本科']];
@@ -1761,6 +1761,90 @@ function czTrend(name,t){
   h+='</svg></div>';
   return h;
 }
+/* ========== 初中组 · 院校（与 3+证书 排名页同一套模板，内容随分组切换） ========== */
+function czRec(name,t,y){
+  if(parseInt(y,10)===2026) return null;
+  var H=(typeof SZ!=='undefined'&&SZ&&SZ.hist)?SZ.hist[String(y)]:null; if(!H) return null;
+  var A=(t==='zz'?H.zz:H.gz)||[];
+  for(var i=0;i<A.length;i++){ if(czNorm(A[i].n)===czNorm(name)) return A[i]; }
+  return null;
+}
+function czSeries(name,t){
+  var out=[];
+  [2022,2023,2024,2025,2026].forEach(function(y){
+    var r = (y===2026)
+      ? (function(){ var L=czBuild(2026); var A=(t==='zz'?L.zz:L.gz)||[];
+          for(var i=0;i<A.length;i++){ if(czNorm(A[i].n)===czNorm(name)) return A[i]; } return null; })()
+      : czRec(name,t,y);
+    var v=null;
+    if(r) v = (t==='zz') ? (r.hi||r.lo||null) : (r.ac||r.dc||null);
+    out.push(v);
+  });
+  return out;
+}
+function viewCZSch(){
+  var t=st.czsch||'all';
+  var LIB=czBuild(st.year);
+  var h='';
+  h+='<div class="card" style="padding:13px 14px">'
+   +'<div class="filters">'
+   +[['all','全部'],['gz','普通高中'],['zz','中职 · 技校']].map(function(p){
+      return '<button class="chip '+(t===p[0]?'on':'')+'" data-czsch="'+p[0]+'">'+p[1]+'</button>';
+    }).join('')
+   +'</div>'
+   +'<div class="filters" style="margin-top:8px">'
+   +['全部','公办','民办'].map(function(n){return '<button class="chip '+(st.nature===n?'on':'')+'" data-n="'+n+'">'+n+'</button>';}).join('')
+   +'</div>'
+   +'<div class="searchbox"><span class="si">⌕</span><input id="qIn" placeholder="搜索院校名称" value="'+esc(st.q)+'"></div>'
+   +'</div>';
+  h+='<div class="card" style="padding:14px 12px 6px">'+czSchHead(t,LIB)+'<div id="czlist">'+czSchRows(t,LIB)+'</div></div>';
+  return h;
+}
+function czSchHead(t,LIB){
+  if(!SZOK()) return '<div class="muted" style="margin:0 2px 10px">院校数据加载中…</div>';
+  var n = t==='gz'?LIB.gz.length:(t==='zz'?LIB.zz.length:(LIB.gz.length+LIB.zz.length));
+  var lbl = t==='gz'?'普通高中':(t==='zz'?'中职 · 技校':'普通高中 + 中职技校');
+  return '<div class="muted" style="margin:0 2px 10px">'+LIB.year+' 年深圳'+lbl+' · 共 '+n+' 所（公办 + 民办）</div>';
+}
+function czSchRows(t,LIB){
+  if(!SZOK()) return '<div class="empty">首次打开需要联网加载一次</div>';
+  var arr=[];
+  function push(list,kind){ (list||[]).forEach(function(x,i){
+    if(st.nature!=='全部' && x.p!==st.nature) return;
+    if(st.q && String(x.n).indexOf(st.q)<0) return;
+    arr.push({x:x,kind:kind,i:i});
+  }); }
+  if(t==='gz') push(LIB.gz,'gz');
+  else if(t==='zz') push(LIB.zz,'zz');
+  else { push(LIB.gz,'gz'); push(LIB.zz,'zz'); }
+  arr.sort(function(a,b){
+    var va=a.kind==='gz'?(a.x.ac||a.x.dc||0):(a.x.hi||a.x.lo||0);
+    var vb=b.kind==='gz'?(b.x.ac||b.x.dc||0):(b.x.hi||b.x.lo||0);
+    return vb-va;
+  });
+  if(!arr.length) return '<div class="empty">没有符合条件的院校</div>';
+  return arr.map(function(o,i){
+    var x=o.x, kind=o.kind;
+    var bcls=i===0?'rkbadge t1':i===1?'rkbadge t2':i===2?'rkbadge t3':(x.p==='民办'?'rkbadge mb':'rkbadge');
+    var score = kind==='gz'?(x.ac||x.dc||'—'):(x.hi||x.lo||'—');
+    var unit = kind==='gz'?'深户住宿线':'最高专业分';
+    var sub = kind==='gz'
+      ? ('非深户 '+(x.dc||'—')+(x.acw&&x.acw!==x.ac?(' · 走读 '+x.acw):'')+(x.plan?(' · 招 '+x.plan+' 人'):''))
+      : ('专业 '+(x.cnt||'—')+' 个 · '+((x.lo===x.hi)?('最低 '+x.lo):(x.lo+'–'+x.hi+' 分')));
+    return '<div class="row rankrow" data-czs="'+kind+':'+o.i+'" style="box-shadow:none;background:#fbfcff;margin-bottom:7px">'
+      +'<div class="rowtop">'
+      +'<div class="'+bcls+'">'+(i+1)+'</div>'
+      +'<div class="rowmain"><div class="n">'+esc(x.n)+'<span class="tag '+(x.p==='公办'?'g':'m')+'">'+(x.p||'—')+'</span>'
+      +(kind==='zz'?'<span class="tag m" style="background:#eef3ff;color:#2f5cf6">中职技校</span>':'')+'</div>'
+      +'<div class="m">'+esc(sub)+'</div></div>'
+      +'<div class="rowright"><div class="sc" style="font-size:19px">'+score+'</div>'
+      +'<div class="rk">'+unit+'</div></div>'
+      +'</div>'
+      +'<div class="spkbox">'+sparkFit(czSeries(x.n,kind),96)+'</div>'
+    +'</div>';
+  }).join('');
+}
+
 function czDetail(key){
   var p=String(key).split(':'), t=p[0], i=parseInt(p[1],10);
   var LIB=czBuild(st.year);
@@ -4218,6 +4302,7 @@ function render(keepY){
   var _yb=document.getElementById('yrbar'); if(_yb) _yb.classList.toggle('hide', st.view==='about'||st.view==='data'||st.view==='inv');
   var h='';
   if(st.view==='zk') h=viewZK();
+  else if(st.view==='czsch') h=viewCZSch();
   else if(st.view==='major') h=viewMajor();
   else if(st.view==='rank') h=viewRank();
   else if(st.view==='bk') h=viewBK();
@@ -4279,7 +4364,7 @@ function bindView(){
   if(q) q.addEventListener('input',function(){
     st.q=q.value.trim();
     if(st.view==='zk'){ var r=document.getElementById('res'); if(r) r.innerHTML=resHTML(); }
-    else { var rl=document.getElementById('ranklist'); if(rl) rl.innerHTML=rankRows(); }
+    else { var rl=document.getElementById('ranklist'); if(rl) rl.innerHTML=rankRows(); var cl=document.getElementById('czlist'); if(cl) cl.innerHTML=czSchRows(st.czsch||'all', czBuild(st.year)); }
   });
   var sk=document.getElementById('skillIn');
   if(sk) sk.addEventListener('input',function(){
@@ -4339,6 +4424,8 @@ app.addEventListener('click',function(e){
   var qb=t.closest('[data-q]');
   if(qb){ st.score=parseInt(qb.dataset.q,10); render(); return; }
   var nb=t.closest('[data-n]');
+  var css=t.closest('[data-czsch]');
+  if(css){ st.czsch=css.dataset.czsch; if(st.view!=='czsch') st.view='czsch'; render(); return; }
   if(nb){ st.nature=nb.dataset.n; render(); return; }
   var fb=t.closest('[data-fav]');
   if(fb){ st.deploy=!st.deploy; render(); return; }
@@ -4721,7 +4808,7 @@ document.getElementById('nav').addEventListener('click',function(e){
   var b=e.target.closest('button[data-v]'); if(!b) return;
   var v=b.dataset.v;
   if(v===topOf(st.view)){ try{window.scrollTo({top:0,behavior:'smooth'});}catch(err){window.scrollTo(0,0);} return; }
-  if(v==='sch'){ if((st.group||'zk')==='cz'){ st.view='zk'; } else if(st.view!=='rank'&&st.view!=='major'&&st.view!=='bk'){ st.view='rank'; } }
+  if(v==='sch'){ if((st.group||'zk')==='cz'){ st.view='czsch'; } else if(st.view!=='rank'&&st.view!=='major'&&st.view!=='bk'){ st.view='rank'; } }
   else if(v==='more'){ if(st.view!=='data'&&st.view!=='about') st.view='data'; }
   else st.view=v;
   render();

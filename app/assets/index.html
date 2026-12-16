@@ -2975,7 +2975,7 @@ function viewData(){
     h+='<tr><td class="l">'+y+' 年</td><td>'+Object.keys(s2).length+'</td><td>'+a.length+'</td></tr>';
   });
   h+='</table></div>';
-  return h;
+  return h+inviteTipHTML();
 }
 function lineChart(vals,label){
   var w=340,h=112,pad=22;
@@ -3282,6 +3282,12 @@ function licRefresh(btn){
       return;
     }
     if(r && r.net){
+      var alv=null; try{ alv=LIC.status(); }catch(e3){}
+      if(alv && alv.active){
+        try{ closeSheet(); }catch(e4){}
+        _tip('已是最新授权，网络提示可以忽略');
+        return;
+      }
       openSheet('<h3>连不上服务器</h3><div class="note" style="margin-top:10px;line-height:1.85">'
         +esc((r&&r.msg)||'') + '<br><br>主线路和备用线路都没通，一般是你这边网络的问题：换成 Wi-Fi（或换成流量）再点一次「刷新授权」。</div>'
         +'<div class="btnline"><button class="pri" data-licrefresh="1">再试一次</button>'

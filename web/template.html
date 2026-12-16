@@ -3000,7 +3000,7 @@ function viewData(){
     h+='<tr><td class="l">'+y+' 年</td><td>'+Object.keys(s2).length+'</td><td>'+a.length+'</td></tr>';
   });
   h+='</table></div>';
-  return h;
+  return h+inviteTipHTML();
 }
 function lineChart(vals,label){
   var w=340,h=112,pad=22;

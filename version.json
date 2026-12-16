@@ -1,21 +1,21 @@
 {
  "name": "择校雷达",
  "package": "com.gdzk.score",
- "versionName": "1.1.7",
- "versionCode": 115,
+ "versionName": "1.1.8",
+ "versionCode": 116,
  "minSdk": 21,
  "targetSdk": 34,
  "apk": "gdzk-score-latest.apk",
  "size": 578916,
  "updatedAt": "2026-12-16",
- "note": "特邀码入口常驻 + 修更新弹老版本号",
+ "note": "受邀码入口铺到数据页 + 修「已授权却报连不上」",
  "apkUrl": "https://xinyu828.asia/gdzk-score-latest.apk",
  "force": false,
  "forceBelow": 40,
  "changelog": [
-  "「更多」里固定有「特邀码」标签，说明页顶部也放了一个「填特邀码，自动领卡开通」按钮，不再受有没有卡影响",
-  "更新检查改为先读自己站点，并忽略历史 7.x 老版本号，不会再弹 v7.10",
-  "中职 2022–2026 逐专业分数、格致中学实景图已在内"
+  "「更多 → 数据」页底部固定一张「填特邀码，自动领卡开通」卡片，不依赖顶部标签滑不滑得到",
+  "刷新授权时如果本机已经有生效授权，网络不顺也不再弹「连不上服务器」",
+  "「更多」顶部标签固定是 数据 / 说明 / 特邀码 三个"
  ],
  "date": "2026-12-16"
 }
